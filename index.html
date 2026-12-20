@@ -807,6 +807,53 @@
     body .nav-item.create-nav:hover .create-glyph { transform: scale(1.04); }
     body .activity-badge { border-color: #161b22; background: #da3633; }
     body .side-footer a { color: #8b949e; }
+    .search-scope-bar { display: flex; gap: 7px; margin: 15px 0 0; }
+    .scope-chip {
+      min-height: 34px; padding: 0 13px; border: 1px solid rgba(240,246,252,.1); border-radius: 999px;
+      color: #9da7b3; background: rgba(22,27,34,.5); font: inherit; font-size: 12px; cursor: pointer;
+      transition: color .18s ease,background .18s ease,border-color .18s ease,transform .18s ease;
+    }
+    .scope-chip:hover { transform: translateY(-1px); color: #e6edf3; border-color: rgba(240,246,252,.2); }
+    .scope-chip.active { color: #f0f6fc; border-color: rgba(121,184,255,.36); background: rgba(56,66,79,.62); }
+    .discovery-note { margin: 9px 0 0; color: #7d8793; font-size: 11px; line-height: 1.5; }
+    .match-reason { color: #8b949e; font-size: 11px; line-height: 1.45; }
+    .search-repo-heading { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px 12px; }
+    .search-result-tools { display: flex; align-items: center; gap: 12px; }
+    .details-button {
+      padding: 4px 8px; border: 1px solid rgba(240,246,252,.12); border-radius: 7px;
+      color: #c9d1d9; background: rgba(33,40,49,.55); font: inherit; font-size: 11px; cursor: pointer;
+      transition: background .18s ease,border-color .18s ease,color .18s ease;
+    }
+    .details-button:hover { color: #f0f6fc; border-color: rgba(121,184,255,.35); background: rgba(56,66,79,.7); }
+    .repo-detail-slug { margin: 0 0 5px; color: #8b949e; font-size: 11px; }
+    .repo-detail-name { margin: 0; color: #f0f6fc; font-size: 21px; letter-spacing: -.03em; overflow-wrap: anywhere; }
+    .repo-detail-description { margin: 8px 0 14px; color: #9da7b3; font-size: 13px; line-height: 1.6; }
+    .repo-detail-stats { display: flex; flex-wrap: wrap; gap: 13px; color: #9da7b3; font-size: 11px; }
+    .repo-detail-stats span { display: inline-flex; align-items: center; gap: 5px; }
+    .repo-clone-tool { display: grid; gap: 8px; margin: 18px 0 14px; padding: 12px; border: 1px solid rgba(240,246,252,.1); border-radius: 10px; background: rgba(1,4,9,.35); }
+    .repo-tool-label { color: #8b949e; font-size: 10px; text-transform: uppercase; letter-spacing: .08em; }
+    .repo-clone-tool code { color: #c9d1d9; font: 11px/1.5 ui-monospace,SFMono-Regular,Consolas,monospace; overflow-wrap: anywhere; }
+    .repo-detail-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+    .repo-local-note { margin: 12px 0 0; color: #7d8793; font-size: 10px; }
+    .activity-note { margin: 0 0 15px; color: #8b949e; font-size: 11px; line-height: 1.5; }
+    .activity-section { margin: 0 0 18px; }
+    .activity-section-heading { display: flex; justify-content: space-between; align-items: center; margin-bottom: 5px; color: #c9d1d9; font-size: 12px; font-weight: 650; }
+    .activity-section-heading span { color: #8b949e; font-size: 10px; font-weight: 500; }
+    .activity-row { display: flex; gap: 10px; padding: 9px 0; border-top: 1px solid rgba(240,246,252,.07); }
+    .activity-mark { flex: 0 0 7px; width: 7px; height: 7px; margin-top: 5px; border-radius: 50%; background: #79b8ff; box-shadow: 0 0 8px rgba(121,184,255,.22); }
+    .activity-row div { min-width: 0; display: grid; gap: 3px; }
+    .activity-row strong { color: #e6edf3; font-size: 11px; font-weight: 600; }
+    .activity-row span { color: #8b949e; font-size: 11px; line-height: 1.45; overflow-wrap: anywhere; }
+    .activity-empty-actions { display: flex; justify-content: center; gap: 8px; margin-top: 14px; }
+    body .details-button { color: #c9d1d9; border-color: rgba(240,246,252,.13); background: rgba(33,40,49,.62); }
+    body .scope-chip { color: #9da7b3; border-color: rgba(240,246,252,.11); background: rgba(22,27,34,.58); }
+    body .scope-chip.active { color: #f0f6fc; border-color: rgba(121,184,255,.38); background: rgba(56,66,79,.65); }
+    body .search-scope-bar .scope-chip, body .repo-detail-actions .outline-button, body .activity-empty-actions .outline-button { min-height: 32px; }
+    @media (max-width: 560px) {
+      .search-result-actions { align-items: flex-start; }
+      .search-result-tools { margin-left: auto; }
+      .repo-detail-actions > * { flex: 1 1 auto; text-align: center; }
+    }
     @media (max-width: 560px) {
       body .app { width: min(100%,520px); min-height: 100vh; margin: 0 auto; padding: 9px 13px 104px; border-radius: 22px; }
       body .post { padding: 12px; }
@@ -852,7 +899,13 @@
         <div class="search-layout">
           <div class="page-heading"><div><div class="eyebrow">Find your people</div><h1 class="page-title">Search</h1><p class="page-description">Good work has a way of finding its people.</p></div></div>
           <label class="search-box glass"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.3" stroke="currentColor" stroke-width="1.7"/><path d="m15.5 15.5 4 4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg><input id="search-input" type="search" placeholder="Search people, repos, and ideas..." aria-label="Search people and repositories"><span class="search-count" id="search-count">Explore</span></label>
-          <div class="section-heading"><h2 id="search-heading">A few people to start with</h2><span class="side-subtitle">CREATORS</span></div>
+          <div class="search-scope-bar" role="group" aria-label="Filter search results">
+            <button type="button" class="scope-chip active" data-search-scope="all" aria-pressed="true">Everything</button>
+            <button type="button" class="scope-chip" data-search-scope="people" aria-pressed="false">People</button>
+            <button type="button" class="scope-chip" data-search-scope="repos" aria-pressed="false">Repositories</button>
+          </div>
+          <p class="discovery-note" id="discovery-note"></p>
+          <div class="section-heading"><h2 id="search-heading">Picks from your activity</h2><span class="side-subtitle" id="search-category">ALL</span></div>
           <div class="search-results" id="search-results"></div>
         </div>
       </section>
@@ -903,7 +956,7 @@
     <button class="nav-item active" data-page="home" aria-label="Home"><svg width="23" height="23" viewBox="0 0 24 24" fill="none"><path d="m3.5 10 8.5-7 8.5 7v9.5a1 1 0 0 1-1 1h-5.2v-6.2h-4.6v6.2H4.5a1 1 0 0 1-1-1V10Z" stroke="currentColor" stroke-width="1.65" stroke-linejoin="round"/></svg><span>Home</span></button>
     <button class="nav-item" data-page="search" aria-label="Search"><svg width="23" height="23" viewBox="0 0 24 24" fill="none"><circle cx="10.8" cy="10.8" r="6.3" stroke="currentColor" stroke-width="1.65"/><path d="m15.5 15.5 4 4" stroke="currentColor" stroke-width="1.65" stroke-linecap="round"/></svg><span>Search</span></button>
     <button class="nav-item create-nav" data-page="create" aria-label="Create post"><i class="create-glyph"><svg width="23" height="23" viewBox="0 0 24 24" fill="none"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></i><span>Create</span></button>
-    <button class="nav-item activity-nav" data-action="notifications" aria-label="Activity, 3 new"><svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M20.8 8.8c0 4.4-8.8 10.2-8.8 10.2S3.2 13.2 3.2 8.8a4.5 4.5 0 0 1 8.8-1.3 4.5 4.5 0 0 1 8.8 1.3Z" stroke="currentColor" stroke-width="1.65" stroke-linejoin="round"/></svg><i class="activity-badge">3</i><span>Activity</span></button>
+    <button class="nav-item activity-nav" data-action="notifications" aria-label="Activity"><svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M20.8 8.8c0 4.4-8.8 10.2-8.8 10.2S3.2 13.2 3.2 8.8a4.5 4.5 0 0 1 8.8-1.3 4.5 4.5 0 0 1 8.8 1.3Z" stroke="currentColor" stroke-width="1.65" stroke-linejoin="round"/></svg><span>Activity</span></button>
     <button class="nav-item" data-page="profile" aria-label="Profile"><svg width="23" height="23" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="8" r="3.5" stroke="currentColor" stroke-width="1.65"/><path d="M4.5 20a7.5 7.5 0 0 1 15 0" stroke="currentColor" stroke-width="1.65" stroke-linecap="round"/></svg><span>Profile</span></button>
   </nav>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
@@ -918,13 +971,13 @@
       const cleanHandle = value => String(value || "").replace(/^@+/, "").replace(/[^a-zA-Z0-9_-]/g, "").slice(0, 24) || "bylockkk";
       const defaultProfile = { name: "bylockkk", handle: "bylockkk", bio: "I build games and websites", avatarColor: "#111116", link: "github.com/bylockkk" };
       const people = {
-        maya: { name: "Maya Chen", handle: "@mayamakes", initials: "MC", avatar: "avatar-maya", bio: "Design engineer making the web feel a little more like home. Sharing the little details and the in-between.", followed: true },
-        theo: { name: "Theo Brooks", handle: "@theobuilds", initials: "TB", avatar: "avatar-theo", bio: "Indie maker building small things for people who care. Currently shipping something new.", followed: true },
-        jules: { name: "Jules Rivera", handle: "@jules.codes", initials: "JR", avatar: "avatar-jules", bio: "Open source maintainer. I like clean diffs, kind communities, and extremely good coffee.", followed: true },
-        rin: { name: "Rin Okafor", handle: "@rinwrites", initials: "RO", avatar: "avatar-rin", bio: "Writer and product person. Collecting useful questions and sentences worth keeping.", followed: false },
-        ari: { name: "Ari Patel", handle: "@aripixels", initials: "AP", avatar: "avatar-ari", bio: "Product designer who draws first and asks questions later. Currently designing in the open.", followed: false },
-        sam: { name: "Sam Rivera", handle: "@samandcode", initials: "SR", avatar: "avatar-sam", bio: "Frontend developer, weekend gardener, and champion of the 20-minute side project.", followed: false },
-        lena: { name: "Lena Park", handle: "@lenapark", initials: "LP", avatar: "avatar-lena", bio: "Making collaborative software at the speed of trust. Here for the little wins.", followed: true }
+        maya: { name: "Maya Chen", handle: "@mayamakes", initials: "MC", avatar: "avatar-maya", bio: "Design engineer making the web feel a little more like home. Sharing the little details and the in-between." },
+        theo: { name: "Theo Brooks", handle: "@theobuilds", initials: "TB", avatar: "avatar-theo", bio: "Indie maker building small things for people who care. Currently shipping something new." },
+        jules: { name: "Jules Rivera", handle: "@jules.codes", initials: "JR", avatar: "avatar-jules", bio: "Open source maintainer. I like clean diffs, kind communities, and extremely good coffee." },
+        rin: { name: "Rin Okafor", handle: "@rinwrites", initials: "RO", avatar: "avatar-rin", bio: "Writer and product person. Collecting useful questions and sentences worth keeping." },
+        ari: { name: "Ari Patel", handle: "@aripixels", initials: "AP", avatar: "avatar-ari", bio: "Product designer who draws first and asks questions later. Currently designing in the open." },
+        sam: { name: "Sam Rivera", handle: "@samandcode", initials: "SR", avatar: "avatar-sam", bio: "Frontend developer, weekend gardener, and champion of the 20-minute side project." },
+        lena: { name: "Lena Park", handle: "@lenapark", initials: "LP", avatar: "avatar-lena", bio: "Making collaborative software at the speed of trust. Here for the little wins." }
       };
       const myRepos = [
         { name: "Don't-Get-Caught-Game", slug: "bylockkk/Dont-Get-Caught-Game", description: "A fast little stealth game about timing, patience, and not getting caught.", language: "Lua", stars: 248, forks: 37, own: true },
@@ -940,15 +993,15 @@
       const starterPosts = [
         { id: "seed-0", author: "me", time: "8m", text: "A little progress on Pocket-Gizmo today. Nothing flashy — just making one useful thing a little more delightful. 💛", likes: 34, comments: 5, reposts: 3, liked: false, reposted: false, saved: false, media: false, repo: { name: "Pocket-Gizmo", slug: "bylockkk/Pocket-Gizmo", description: "Useful little utilities that fit right in your pocket.", language: "Python", stars: 73 }, commentList: [] },
         { id: "seed-1", author: "maya", time: "12m", text: "A tiny reminder from my morning walk: you don’t have to turn every hobby into a side project. Sometimes the thing can just be a thing. 🌱", likes: 128, comments: 14, reposts: 9, liked: false, reposted: false, saved: false, media: true, repo: null, commentList: [] },
-        { id: "seed-2", author: "theo", time: "38m", text: "shipped the smallest possible version of my idea instead of the perfect version I’ve been designing in my head for 6 months\n\nit took one afternoon. turns out \"done\" is a pretty good feature.", likes: 84, comments: 21, reposts: 12, liked: true, reposted: false, saved: false, media: true, repo: null, commentList: [] },
-        { id: "seed-3", author: "jules", time: "1h", text: "Things I wish I knew before my first open source contribution:\n\n→ You don’t need to be an expert\n→ Asking a question is a contribution\n→ Maintainers are just people with a tab problem\n\nPick a tiny issue. Say hello. You belong here.", likes: 312, comments: 37, reposts: 68, liked: false, reposted: false, saved: true, media: false, repo: { name: "friendly-first-pr", slug: "julescodes/friendly-first-pr", description: "A welcoming collection of beginner-friendly issues and contribution guides.", language: "JavaScript", stars: 1480 }, commentList: [] },
+        { id: "seed-2", author: "theo", time: "38m", text: "shipped the smallest possible version of my idea instead of the perfect version I’ve been designing in my head for 6 months\n\nit took one afternoon. turns out \"done\" is a pretty good feature.", likes: 84, comments: 21, reposts: 12, liked: false, reposted: false, saved: false, media: true, repo: null, commentList: [] },
+        { id: "seed-3", author: "jules", time: "1h", text: "Things I wish I knew before my first open source contribution:\n\n→ You don’t need to be an expert\n→ Asking a question is a contribution\n→ Maintainers are just people with a tab problem\n\nPick a tiny issue. Say hello. You belong here.", likes: 312, comments: 37, reposts: 68, liked: false, reposted: false, saved: false, media: false, repo: { name: "friendly-first-pr", slug: "julescodes/friendly-first-pr", description: "A welcoming collection of beginner-friendly issues and contribution guides.", language: "JavaScript", stars: 1480 }, commentList: [] },
         { id: "seed-4", author: "lena", time: "2h", text: "The best collaboration tool is still a team that assumes good intent. All the software in the world can’t replace a little generosity.", likes: 67, comments: 8, reposts: 11, liked: false, reposted: false, saved: false, media: false, repo: null, commentList: [] },
         { id: "seed-5", author: "rin", time: "3h", text: "What’s one small thing you learned this week that made your work easier? Mine: naming the empty state before building the happy path. Completely changed how I think about a feature.", likes: 49, comments: 26, reposts: 4, liked: false, reposted: false, saved: false, media: false, repo: null, commentList: [] },
         { id: "seed-6", author: "ari", time: "4h", text: "A little peek at the shapes and colors on my desk today. Sometimes it’s nice to make something with no brief, no metrics, and absolutely no meetings.", likes: 103, comments: 12, reposts: 18, liked: false, reposted: false, saved: false, media: true, repo: null, commentList: [] }
       ];
       const storageKey = "gitthread-luxury-v1";
-      let state = { profile: Object.assign({}, defaultProfile), posts: starterPosts, following: Object.keys(people).filter(id => people[id].followed), starred: [], ownFollowed: false, githubResults: [] };
-      let activePage = "home", feedFilter = "for-you", profileTab = "posts", searchQuery = "", postType = "normal", openComments = new Set(), toastTimer = 0;
+      let state = { profile: Object.assign({}, defaultProfile), posts: starterPosts, following: [], starred: [], ownFollowed: false, githubResults: [], activityLog: [] };
+      let activePage = "home", feedFilter = "for-you", profileTab = "posts", searchQuery = "", searchScope = "all", postType = "normal", openComments = new Set(), toastTimer = 0;
 
       function loadState() {
         try {
@@ -959,6 +1012,7 @@
           if (Array.isArray(stored.following)) state.following = stored.following.filter(id => people[id]);
           if (Array.isArray(stored.starred)) state.starred = stored.starred;
           if (Array.isArray(stored.githubResults)) state.githubResults = stored.githubResults.slice(0, 6);
+          if (Array.isArray(stored.activityLog)) state.activityLog = stored.activityLog.slice(0, 100);
           state.ownFollowed = Boolean(stored.ownFollowed);
           if (state.profile.avatarColor === "#705b34") state.profile.avatarColor = defaultProfile.avatarColor;
           const featuredPhoto = state.posts.find(post => post.id === "seed-1");
@@ -968,6 +1022,21 @@
       function saveState() {
         try { localStorage.setItem(storageKey, JSON.stringify(state)); }
         catch (error) { notify("Your browser couldn't save this change. Check local storage settings."); console.error("Could not save GITTHREAD data.", error); }
+      }
+      function recordActivity(type, details = {}) {
+        state.activityLog.unshift(Object.assign({ type, at: Date.now() }, details));
+        state.activityLog = state.activityLog.slice(0, 100);
+      }
+      function latestActivitySelection(addType, removeType, field) {
+        const selected = new Set(), seen = new Set();
+        state.activityLog.forEach(activity => {
+          if (!activity || (activity.type !== addType && activity.type !== removeType)) return;
+          const value = activity[field];
+          if (typeof value !== "string" || seen.has(value)) return;
+          seen.add(value);
+          if (activity.type === addType) selected.add(value);
+        });
+        return selected;
       }
       function notify(message) {
         const node = $("#toast"); node.textContent = message; node.classList.add("show");
@@ -1067,10 +1136,29 @@
         $$(".feed-tab").forEach(button => { const selected = button.dataset.feed === filter; button.classList.toggle("active", selected); button.setAttribute("aria-selected", String(selected)); });
         renderHome();
       }
+      function collectRepos() {
+        const candidates = myRepos.concat(trendingRepos, state.posts.map(post => post.repo).filter(Boolean), state.githubResults);
+        const unique = new Map();
+        candidates.forEach(repo => {
+          if (repo && repo.slug) unique.set(repo.slug.toLowerCase(), repo);
+        });
+        return Array.from(unique.values());
+      }
+      function repoUrl(slug) {
+        return "https://github.com/" + String(slug).split("/").map(encodeURIComponent).join("/");
+      }
+      function showRepoDetails(slug) {
+        const repo = collectRepos().find(item => item.slug.toLowerCase() === String(slug).toLowerCase());
+        if (!repo) { notify("That repository is no longer in your picks."); return; }
+        const url = repoUrl(repo.slug);
+        const cloneUrl = url + ".git";
+        const saved = state.starred.includes(repo.slug);
+        modal("Repository details", `<div class="repo-detail"><p class="repo-detail-slug">${escapeHTML(repo.slug)}</p><h3 class="repo-detail-name">${escapeHTML(repo.name)}</h3><p class="repo-detail-description">${escapeHTML(repo.description || "No description provided.")}</p><div class="repo-detail-stats"><span><i class="language-dot ${languageClass(repo.language)}"></i>${escapeHTML(repo.language || "Not specified")}</span><span>☆ ${formatCount(repo.stars)} stars</span><span>⑂ ${formatCount(repo.forks)} forks</span></div><div class="repo-clone-tool"><span class="repo-tool-label">HTTPS clone URL</span><code>${escapeHTML(cloneUrl)}</code></div><div class="repo-detail-actions"><a class="outline-button" href="${url}" target="_blank" rel="noopener noreferrer">Open on GitHub ↗</a><button type="button" class="outline-button" data-action="copy-repo-link" data-repo="${escapeHTML(repo.slug)}">Copy link</button><button type="button" class="outline-button" data-action="copy-repo-clone" data-repo="${escapeHTML(repo.slug)}">Copy clone URL</button><button type="button" class="star-button ${saved ? "starred" : ""}" data-action="star-repo" data-repo="${escapeHTML(repo.slug)}">${saved ? "Saved locally" : "Save to picks"}</button></div><p class="repo-local-note">Saves stay in this browser and don’t change GitHub stars.</p></div>`);
+      }
       function renderRepoRow(repo, isTrending) {
         const starred = state.starred.includes(repo.slug);
-        const link = "https://github.com/" + repo.slug.split("/").map(encodeURIComponent).join("/");
-        return `<article class="repo-row glass"><div class="repo-row-main"><a class="repo-row-title" href="${link}" target="_blank" rel="noopener noreferrer"><svg width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M8 3H5a2 2 0 0 0-2 2v3M16 3h3a2 2 0 0 1 2 2v3M8 21H5a2 2 0 0 1-2-2v-3m13 5h3a2 2 0 0 0 2-2v-3M8 12h8" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>${escapeHTML(repo.name)}</a><p class="repo-row-desc">${escapeHTML(repo.description)}</p><div class="repo-row-stats"><span><i class="language-dot ${languageClass(repo.language)}"></i>${escapeHTML(repo.language)}</span><span>☆ ${formatCount(repo.stars + (starred && isTrending ? 1 : 0))} stars</span><span>⑂ ${formatCount(repo.forks)} forks</span></div></div><div class="repo-row-actions">${isTrending ? `<button class="star-button ${starred ? "starred" : ""}" data-action="star-repo" data-repo="${escapeHTML(repo.slug)}" aria-label="${starred ? "Unstar" : "Star"} ${escapeHTML(repo.name)}">${starred ? "★ Starred" : "☆ Star"}</button>` : ""}<a class="open-link" href="${link}" target="_blank" rel="noopener noreferrer">Open <svg width="12" height="12" viewBox="0 0 24 24" fill="none"><path d="M7 17 17 7M7 7h10v10" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div></article>`;
+        const link = repoUrl(repo.slug);
+        return `<article class="repo-row glass"><div class="repo-row-main"><a class="repo-row-title" href="${link}" target="_blank" rel="noopener noreferrer"><svg width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M8 3H5a2 2 0 0 0-2 2v3M16 3h3a2 2 0 0 1 2 2v3M8 21H5a2 2 0 0 1-2-2v-3m13 5h3a2 2 0 0 0 2-2v-3M8 12h8" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>${escapeHTML(repo.name)}</a><p class="repo-row-desc">${escapeHTML(repo.description)}</p><div class="repo-row-stats"><span><i class="language-dot ${languageClass(repo.language)}"></i>${escapeHTML(repo.language)}</span><span>☆ ${formatCount(repo.stars)} stars</span><span>⑂ ${formatCount(repo.forks)} forks</span></div></div><div class="repo-row-actions"><button type="button" class="details-button" data-action="repo-details" data-repo="${escapeHTML(repo.slug)}">Details</button>${isTrending ? `<button class="star-button ${starred ? "starred" : ""}" data-action="star-repo" data-repo="${escapeHTML(repo.slug)}" aria-label="${starred ? "Remove from your picks" : "Save to your picks"}">${starred ? "Saved" : "Save"}</button>` : ""}<a class="open-link" href="${link}" target="_blank" rel="noopener noreferrer">Open <svg width="12" height="12" viewBox="0 0 24 24" fill="none"><path d="M7 17 17 7M7 7h10v10" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div></article>`;
       }
       function renderGitHub() {
         const initialsValue = initials(state.profile.name);
@@ -1135,23 +1223,73 @@
       }
       function renderSearch() {
         const query = searchQuery.trim().toLowerCase();
-        const creators = Object.keys(people).filter(id => {
+        const likedPostIds = latestActivitySelection("like", "unlike", "postId");
+        const followedIds = latestActivitySelection("follow", "unfollow", "personId");
+        const starredRepoSlugs = latestActivitySelection("star", "unstar", "repoSlug");
+        const likedPosts = state.posts.filter(post => likedPostIds.has(post.id));
+        const likedAuthors = new Map();
+        const likedLanguages = new Set();
+        const likedRepoSlugs = new Set();
+        likedPosts.forEach(post => {
+          likedAuthors.set(post.author, (likedAuthors.get(post.author) || 0) + 1);
+          if (post.repo && post.repo.language) likedLanguages.add(post.repo.language.toLowerCase());
+          if (post.repo && post.repo.slug) likedRepoSlugs.add(post.repo.slug.toLowerCase());
+        });
+        const followedRepoSlugs = new Set(state.posts
+          .filter(post => followedIds.has(post.author) && post.repo)
+          .map(post => post.repo.slug.toLowerCase()));
+        const scopeLabels = { all: "Everything", people: "People", repos: "Repositories" };
+        const creators = searchScope === "repos" ? [] : Object.keys(people).map(id => {
           const person = people[id];
+          const followed = state.following.includes(id);
+          const followedByActivity = followedIds.has(id);
+          const likedCount = likedAuthors.get(id) || 0;
+          return {
+            id,
+            score: likedCount * 4 + (followedByActivity ? 1.5 : 0),
+            reason: likedCount ? "You liked their posts" : followedByActivity ? "You follow this creator" : followed ? "In your following list" : "Meet a new creator"
+          };
+        }).filter(item => {
+          const person = people[item.id];
           return !query || `${person.name} ${person.handle} ${person.bio}`.toLowerCase().includes(query);
-        });
-        const repos = myRepos.concat(trendingRepos, state.githubResults).filter(repo => !query || `${repo.name} ${repo.description} ${repo.language}`.toLowerCase().includes(query));
+        }).sort((a, b) => b.score - a.score || people[a.id].name.localeCompare(people[b.id].name));
+        const repos = searchScope === "people" ? [] : collectRepos().map(repo => {
+          const slug = repo.slug.toLowerCase();
+          const saved = state.starred.includes(repo.slug) || starredRepoSlugs.has(repo.slug);
+          const sharedByFollowed = followedRepoSlugs.has(slug);
+          const likedDirectly = likedRepoSlugs.has(slug);
+          const languageLiked = repo.language && likedLanguages.has(repo.language.toLowerCase());
+          const reason = saved ? "Saved to your picks" : sharedByFollowed ? "Shared by someone you follow" : likedDirectly ? "From a post you liked" : languageLiked ? "A language you liked" : "Popular with makers";
+          const score = (saved ? 5 : 0) + (sharedByFollowed ? 3 : 0) + (likedDirectly ? 2 : 0) + (languageLiked ? 1.5 : 0) + Math.log10(Number(repo.stars) + 1) / 10;
+          return { repo, reason, score };
+        }).filter(item => {
+          const repo = item.repo;
+          return !query || `${repo.name} ${repo.slug} ${repo.description} ${repo.language}`.toLowerCase().includes(query);
+        }).sort((a, b) => b.score - a.score || Number(b.repo.stars) - Number(a.repo.stars));
         const results = [];
-        creators.forEach(id => {
-          const person = people[id], followed = state.following.includes(id);
-          results.push(`<article class="search-result glass"><div class="creator-search">${avatar(person)}<div><div class="creator-name">${escapeHTML(person.name)}</div><div class="creator-handle">${escapeHTML(person.handle)}</div></div></div><p class="search-result-text">${escapeHTML(person.bio)}</p><div class="search-result-actions"><span class="side-subtitle">CREATOR</span><button class="follow-button ${followed ? "following" : ""}" data-action="follow" data-person="${id}">${followed ? "Following" : "Follow"}</button></div></article>`);
+        creators.forEach(item => {
+          const person = people[item.id], followed = state.following.includes(item.id);
+          results.push(`<article class="search-result glass"><div class="creator-search">${avatar(person)}<div><div class="creator-name">${escapeHTML(person.name)}</div><div class="creator-handle">${escapeHTML(person.handle)}</div></div></div><p class="search-result-text">${escapeHTML(person.bio)}</p><div class="search-result-actions"><span class="match-reason">${escapeHTML(item.reason)}</span><button class="follow-button ${followed ? "following" : ""}" data-action="follow" data-person="${item.id}">${followed ? "Following" : "Follow"}</button></div></article>`);
         });
-        repos.forEach(repo => {
-          const link = "https://github.com/" + repo.slug.split("/").map(encodeURIComponent).join("/");
-          results.push(`<article class="search-result glass"><a class="repo-row-title" href="${link}" target="_blank" rel="noopener noreferrer">⌘ ${escapeHTML(repo.name)}</a><p class="search-result-text">${escapeHTML(repo.description)}</p><div class="search-result-actions"><span class="side-subtitle"><i class="language-dot ${languageClass(repo.language)}"></i>${escapeHTML(repo.language)} · ☆ ${formatCount(repo.stars)} stars</span><a class="open-link" href="${link}" target="_blank" rel="noopener noreferrer">Open ↗</a></div></article>`);
+        repos.forEach(item => {
+          const repo = item.repo, link = repoUrl(repo.slug);
+          results.push(`<article class="search-result glass"><div class="search-repo-heading"><a class="repo-row-title" href="${link}" target="_blank" rel="noopener noreferrer">⌘ ${escapeHTML(repo.name)}</a><span class="match-reason">${escapeHTML(item.reason)}</span></div><p class="search-result-text">${escapeHTML(repo.description)}</p><div class="search-result-actions"><span class="side-subtitle"><i class="language-dot ${languageClass(repo.language)}"></i>${escapeHTML(repo.language)} · ☆ ${formatCount(repo.stars)} stars</span><div class="search-result-tools"><button type="button" class="details-button" data-action="repo-details" data-repo="${escapeHTML(repo.slug)}">Details</button><a class="open-link" href="${link}" target="_blank" rel="noopener noreferrer">Open ↗</a></div></div></article>`);
         });
-        $("#search-results").innerHTML = results.length ? results.join("") : '<div class="empty-state glass" style="grid-column:1/-1"><strong>No matches just yet.</strong><p>Try a creator name, a language, or a repository keyword.</p></div>';
-        $("#search-count").textContent = query ? `${results.length} found` : "Explore";
-        $("#search-heading").textContent = query ? "Search results" : "A few people to start with";
+        const hasSignals = state.activityLog.length || state.starred.length;
+        const emptyHeading = searchScope === "people" ? "No creators found." : searchScope === "repos" ? "No repositories found." : "No matches found.";
+        const emptyHint = searchScope === "people" ? "Try a name or handle." : searchScope === "repos" ? "Try a project name, language, or owner." : "Try a creator, language, or project keyword.";
+        $("#search-results").innerHTML = results.length ? results.join("") : `<div class="empty-state glass" style="grid-column:1/-1"><strong>${emptyHeading}</strong><p>${emptyHint}</p></div>`;
+        $$(".scope-chip").forEach(button => {
+          const selected = button.dataset.searchScope === searchScope;
+          button.classList.toggle("active", selected);
+          button.setAttribute("aria-pressed", String(selected));
+        });
+        $("#discovery-note").textContent = hasSignals
+          ? "Suggestions learn from actions you take here: likes, follows, and saved repos stay on this device."
+          : "Search is local to this page; your follows, likes, and saved repos stay in this browser.";
+        $("#search-count").textContent = query ? `${results.length} match${results.length === 1 ? "" : "es"}` : `${results.length} picks`;
+        $("#search-heading").textContent = query ? `${scopeLabels[searchScope]} results` : searchScope === "all" ? "Picked from your activity" : `Explore ${scopeLabels[searchScope].toLowerCase()}`;
+        $("#search-category").textContent = scopeLabels[searchScope].toUpperCase();
       }
       function renderProfile() {
         const mine = state.posts.filter(post => post.author === "me");
@@ -1180,12 +1318,43 @@
         modal("Share something good", `<form id="modal-create-form"><div class="compose-type" role="group" aria-label="Post type"><button class="type-choice active" type="button" data-modal-type="normal">✦ &nbsp;Normal post</button><button class="type-choice" type="button" data-modal-type="repo">⌘ &nbsp;GitHub repo</button></div><label class="field-label" for="modal-post-text">Your post</label><textarea class="field-textarea" id="modal-post-text" maxlength="500" placeholder="Share a thought, a win, or a work in progress..." required></textarea><div id="modal-repo-fields" hidden><label class="field-label" for="modal-repo-name">Repository name</label><input class="field" id="modal-repo-name" maxlength="70" placeholder="your-project"><label class="field-label" for="modal-repo-desc">Description</label><input class="field" id="modal-repo-desc" maxlength="180" placeholder="A short, lovely description"><div class="form-row"><div><label class="field-label" for="modal-repo-language">Language</label><select class="field-select" id="modal-repo-language"><option>JavaScript</option><option>Python</option><option>Lua</option><option>HTML</option></select></div><div><label class="field-label" for="modal-repo-stars">Stars</label><input class="field" id="modal-repo-stars" type="number" min="0" max="999999" value="0"></div></div></div><button class="modal-submit" type="submit">Publish to your feed</button></form>`);
       }
       function postNew(text, repo) {
-        state.posts.unshift({ id: "post-" + Date.now(), author: "me", time: "now", text, likes: 0, comments: 0, reposts: 0, liked: false, reposted: false, saved: false, media: false, repo: repo || null, commentList: [] });
+        const id = "post-" + Date.now();
+        state.posts.unshift({ id, author: "me", time: "now", text, likes: 0, comments: 0, reposts: 0, liked: false, reposted: false, saved: false, media: false, repo: repo || null, commentList: [] });
+        recordActivity("post", { postId: id, text });
         saveState(); renderHome(); renderProfile(); notify("Your post is out in the world ✨"); navigate("home");
       }
       function showNotifications() {
-        const myPosts = state.posts.filter(post => post.author === "me").length;
-        modal("A little good news", `<div class="creator-row">${avatar(people.maya)}<div class="creator-info"><span class="creator-name">Maya Chen liked your corner.</span><span class="creator-handle">A new connection, just for you.</span></div></div><div class="creator-row">${avatar(people.jules)}<div class="creator-info"><span class="creator-name">Jules shared a new repo.</span><span class="creator-handle">A good one to keep an eye on.</span></div></div><div class="creator-row">${avatar({ initials: initials(state.profile.name), avatar: "avatar-me" })}<div class="creator-info"><span class="creator-name">${myPosts ? "You’re making things happen." : "Your next post is waiting."}</span><span class="creator-handle">${myPosts ? myPosts + " post" + (myPosts === 1 ? "" : "s") + " in your profile." : "Share a small thought to get things started."}</span></div></div>`);
+        const describeActivity = activity => {
+          const post = state.posts.find(item => item.id === activity.postId);
+          const person = people[activity.personId];
+          const repo = collectRepos().find(item => item.slug === activity.repoSlug);
+          const excerpt = post ? post.text : activity.text || "";
+          switch (activity.type) {
+            case "post": return { title: "You published a post", detail: excerpt };
+            case "like": return { title: "You liked a thread", detail: excerpt };
+            case "unlike": return { title: "You removed a like", detail: excerpt };
+            case "repost": return { title: "You reposted a thread", detail: excerpt };
+            case "unrepost": return { title: "You removed a repost", detail: excerpt };
+            case "save": return { title: "You saved a thread", detail: excerpt };
+            case "unsave": return { title: "You removed a saved thread", detail: excerpt };
+            case "comment": return { title: "You commented on a thread", detail: activity.text || excerpt };
+            case "follow": return { title: `You followed ${person ? person.name : activity.personId}`, detail: person ? person.handle : "Creator" };
+            case "unfollow": return { title: `You unfollowed ${person ? person.name : activity.personId}`, detail: person ? person.handle : "Creator" };
+            case "star": return { title: `You saved ${repo ? repo.name : activity.repoSlug} to your picks`, detail: repo ? repo.slug : "Repository" };
+            case "unstar": return { title: `You removed ${repo ? repo.name : activity.repoSlug} from your picks`, detail: repo ? repo.slug : "Repository" };
+            case "profile-edit": return { title: "You updated your profile", detail: state.profile.name };
+            default: return null;
+          }
+        };
+        const activityLog = state.activityLog.filter(item => item && typeof item === "object");
+        const loggedPosts = new Set(activityLog.filter(item => item.type === "post").map(item => item.postId));
+        const olderPosts = state.posts.filter(post => post.author === "me" && !String(post.id).startsWith("seed-") && !loggedPosts.has(post.id))
+          .map(post => ({ type: "post", postId: post.id, text: post.text }));
+        const entries = activityLog.concat(olderPosts).map(describeActivity).filter(Boolean).slice(0, 30);
+        const content = entries.length
+          ? `<p class="activity-note">A record of actions you take in this browser. This app doesn’t receive live notifications from GitHub or other people.</p><div class="activity-list">${entries.map(item => `<div class="activity-row"><i class="activity-mark"></i><div><strong>${escapeHTML(item.title)}</strong><span>${escapeHTML(item.detail)}</span></div></div>`).join("")}</div>`
+          : `<div class="empty-state glass"><strong>Nothing here yet.</strong><p>Your posts, likes, follows, and repo picks will appear here after you use them.</p><div class="activity-empty-actions"><button type="button" class="outline-button" data-page="create">Write a post</button><button type="button" class="outline-button" data-page="search">Explore</button></div></div>`;
+        modal("Your activity", content);
       }
       function showMenu() {
         modal("Navigate", `<div class="menu-links"><button class="menu-link" data-page="home">Home feed <span>For you</span></button><button class="menu-link" data-page="search">Search people and repos <span>Explore</span></button><button class="menu-link" data-action="github">Public GitHub discovery <span>No sign-in</span></button><button class="menu-link" data-page="profile">Your profile <span>@${escapeHTML(cleanHandle(state.profile.handle))}</span></button></div>`);
@@ -1198,6 +1367,8 @@
         if (feedButton) { setFeedFilter(feedButton.dataset.feed); return; }
         const profileTabButton = event.target.closest("[data-profile-tab]");
         if (profileTabButton) { profileTab = profileTabButton.dataset.profileTab; renderProfile(); return; }
+        const searchScopeButton = event.target.closest("[data-search-scope]");
+        if (searchScopeButton) { searchScope = searchScopeButton.dataset.searchScope; renderSearch(); return; }
         const typeButton = event.target.closest("[data-post-type]");
         if (typeButton) {
           postType = typeButton.dataset.postType;
@@ -1224,11 +1395,19 @@
         if (action === "notifications") { showNotifications(); return; }
         if (action === "close-modal") { if (event.target === actionButton || actionButton.classList.contains("modal-close")) $("#modal-root").innerHTML = ""; return; }
         if (action === "about") { event.preventDefault(); notify("A quieter corner of the internet, built for makers."); return; }
+        if (action === "repo-details") { showRepoDetails(actionButton.dataset.repo); return; }
+        if (action === "copy-repo-link" || action === "copy-repo-clone") {
+          const url = repoUrl(actionButton.dataset.repo);
+          copyText(action === "copy-repo-clone" ? url + ".git" : url, action === "copy-repo-clone" ? "HTTPS clone URL copied." : "Repository link copied.");
+          return;
+        }
         if (action === "profile-person") { if (actionButton.dataset.person === "me") navigate("profile"); else openCreatorModal(actionButton.dataset.person); return; }
         if (action === "story") { notify(`${personFor(actionButton.dataset.person).name} shared a little update.`); return; }
         if (action === "follow") {
           const id = actionButton.dataset.person;
-          if (state.following.includes(id)) state.following = state.following.filter(value => value !== id); else state.following.push(id);
+          const wasFollowing = state.following.includes(id);
+          if (wasFollowing) state.following = state.following.filter(value => value !== id); else state.following.push(id);
+          recordActivity(wasFollowing ? "unfollow" : "follow", { personId: id });
           saveState(); renderHome(); renderSearch();
           const modalFollow = $('.modal [data-action="follow"]');
           if (modalFollow && modalFollow.dataset.person === id) { modalFollow.classList.toggle("following", state.following.includes(id)); modalFollow.textContent = state.following.includes(id) ? "Following" : "Follow"; }
@@ -1239,16 +1418,19 @@
         if (action === "edit-profile") { editProfileModal(); return; }
         if (action === "star-repo") {
           const slug = actionButton.dataset.repo;
-          if (state.starred.includes(slug)) state.starred = state.starred.filter(value => value !== slug); else state.starred.push(slug);
-          saveState(); renderGitHub(); renderSearch(); const repo = trendingRepos.concat(state.githubResults).find(item => item.slug === slug);
+          const wasStarred = state.starred.includes(slug);
+          if (wasStarred) state.starred = state.starred.filter(value => value !== slug); else state.starred.push(slug);
+          recordActivity(wasStarred ? "unstar" : "star", { repoSlug: slug });
+          saveState(); renderGitHub(); renderSearch(); const repo = collectRepos().find(item => item.slug === slug);
           const repoName = repo ? repo.name : slug.split("/").pop();
-          notify(state.starred.includes(slug) ? `Starred ${repoName}. Nice find.` : `Removed your star from ${repoName}.`); return;
+          if (actionButton.closest(".modal")) showRepoDetails(slug);
+          notify(state.starred.includes(slug) ? `Saved ${repoName} to your repo picks.` : `Removed ${repoName} from your repo picks.`); return;
         }
         if (action === "like" || action === "repost" || action === "comment" || action === "share" || action === "save") {
           const post = state.posts.find(item => item.id === actionButton.dataset.id); if (!post) return;
-          if (action === "like") { post.liked = !post.liked; post.likes += post.liked ? 1 : -1; saveState(); renderHome(); renderProfile(); notify(post.liked ? "A little love sent ✨" : "Like removed."); }
-          if (action === "repost") { post.reposted = !post.reposted; post.reposts += post.reposted ? 1 : -1; saveState(); renderHome(); renderProfile(); notify(post.reposted ? "Shared to your corner." : "Repost removed."); }
-          if (action === "save") { post.saved = !post.saved; saveState(); renderHome(); renderProfile(); notify(post.saved ? "Saved to your corner." : "Removed from saved threads."); }
+          if (action === "like") { post.liked = !post.liked; post.likes += post.liked ? 1 : -1; recordActivity(post.liked ? "like" : "unlike", { postId: post.id, text: post.text }); saveState(); renderHome(); renderProfile(); renderSearch(); notify(post.liked ? "A little love sent ✨" : "Like removed."); }
+          if (action === "repost") { post.reposted = !post.reposted; post.reposts += post.reposted ? 1 : -1; recordActivity(post.reposted ? "repost" : "unrepost", { postId: post.id, text: post.text }); saveState(); renderHome(); renderProfile(); notify(post.reposted ? "Shared to your corner." : "Repost removed."); }
+          if (action === "save") { post.saved = !post.saved; recordActivity(post.saved ? "save" : "unsave", { postId: post.id, text: post.text }); saveState(); renderHome(); renderProfile(); notify(post.saved ? "Saved to your corner." : "Removed from saved threads."); }
           if (action === "comment") {
             if (openComments.has(post.id)) openComments.delete(post.id); else openComments.add(post.id);
             renderHome(); renderProfile(); const input = $(`[data-comment-form="${CSS.escape(post.id)}"] input`); if (input) input.focus();
@@ -1294,7 +1476,7 @@
           state.profile.bio = String(data.get("bio") || "").trim().slice(0, 180);
           state.profile.link = String(data.get("link") || defaultProfile.link).trim().replace(/^https?:\/\//, "").slice(0, 80);
           state.profile.avatarColor = String(data.get("color") || defaultProfile.avatarColor);
-          saveState(); $("#modal-root").innerHTML = ""; renderAll(); notify("Your profile looks lovely.");
+          recordActivity("profile-edit"); saveState(); $("#modal-root").innerHTML = ""; renderAll(); notify("Your profile looks lovely.");
           return;
         }
         const form = event.target.closest("[data-comment-form]");
@@ -1302,7 +1484,9 @@
           event.preventDefault(); const post = state.posts.find(item => item.id === form.dataset.commentForm); const input = $('input[name="comment"]', form);
           if (!post || !input || !input.value.trim()) return;
           if (!Array.isArray(post.commentList)) post.commentList = [];
-          post.commentList.push({ author: "me", text: input.value.trim().slice(0, 240) }); post.comments += 1;
+          const commentText = input.value.trim().slice(0, 240);
+          post.commentList.push({ author: "me", text: commentText }); post.comments += 1;
+          recordActivity("comment", { postId: post.id, text: commentText });
           saveState(); renderHome(); renderProfile(); openComments.add(post.id); renderHome(); notify("Your comment joined the conversation."); return;
         }
       });
