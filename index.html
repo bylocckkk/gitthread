@@ -1774,7 +1774,14 @@
         return response.json();
       }
       function readmeSummary(markdown) {
-        const lines = String(markdown || "").replace(/```[\s\S]*?```/g, " ").replace(/!\[[^\]]*\]\([^)]*\)/g, " ").split(/\r?\n/)
+        const lines = String(markdown || "")
+          .replace(/```[\s\S]*?```/g, " ")
+          .replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi, " ")
+          .replace(/<style\b[^>]*>[\s\S]*?<\/style>/gi, " ")
+          .replace(/!\[[^\]]*\]\([^)]*\)/g, " ")
+          .replace(/<[^>]*>/g, " ")
+          .replace(/&(nbsp|amp|lt|gt|quot|#39);/gi, (_, entity) => ({ nbsp: " ", amp: "&", lt: "<", gt: ">", quot: '"', "#39": "'" })[entity.toLowerCase()] || " ")
+          .split(/\r?\n/)
           .map(line => line.replace(/^\s{0,3}#{1,6}\s*/, "").replace(/^\s*[-*+]\s+/, "").replace(/^\s*>\s?/, "").replace(/\[([^\]]+)\]\([^)]*\)/g, "$1").replace(/[*_`~]/g, "").trim())
           .filter(line => line.length > 35 && !/^https?:\/\//i.test(line));
         return lines.slice(0, 3).join(" ").replace(/\s+/g, " ").slice(0, 420);
