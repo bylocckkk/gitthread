@@ -1361,6 +1361,311 @@
     @media (prefers-reduced-motion:reduce) {
       .github-mode-tab,.github-load-more,.repo-issue-link { transition:none!important; }
     }
+
+    /* Shared light-glass shell and layout corrections */
+    html, body { max-width:100%; overflow-x:hidden; }
+    body .app {
+      width:min(620px,100%);
+      max-width:620px;
+      margin:0 auto;
+      padding:10px 14px 110px;
+      overflow:hidden;
+    }
+    body main { min-width:0; }
+    body .home-layout,
+    body .search-layout,
+    body .github-layout,
+    body .activity-layout,
+    body .profile-layout {
+      width:100%;
+      max-width:620px;
+      margin-inline:auto;
+    }
+    body .topbar {
+      width:min(620px,calc(100% - 28px));
+      max-width:620px;
+      height:58px;
+      grid-template-columns:46px minmax(0,1fr) 46px;
+      gap:8px;
+      margin:0 auto 12px;
+      border:1px solid rgba(255,255,255,.55);
+      border-radius:28px;
+      background:rgba(255,255,255,.55);
+      box-shadow:0 10px 34px rgba(59,50,68,.07),inset 0 1px 0 rgba(255,255,255,.92);
+      backdrop-filter:blur(20px) saturate(180%);
+      -webkit-backdrop-filter:blur(20px) saturate(180%);
+      padding:5px 7px;
+    }
+    body .round-control {
+      width:46px;
+      height:46px;
+    }
+    body .topbar-center {
+      width:100%;
+      max-width:none;
+      min-width:0;
+      height:46px;
+      justify-content:space-between;
+      gap:7px;
+      padding:0 8px 0 10px;
+    }
+    body .brand-title {
+      min-width:0;
+      max-width:130px;
+      overflow:hidden;
+      text-overflow:ellipsis;
+      font-size:14px;
+    }
+    body .header-feed-tabs {
+      min-width:0;
+      gap:2px;
+    }
+    body .header-feed-tab {
+      min-height:32px;
+      padding-inline:7px;
+      font-size:11px;
+    }
+    body .verified,
+    body .comment .verified,
+    body .author-name .verified,
+    body .composer-author-name .verified,
+    body .profile-name .verified,
+    body .github-profile-name .verified {
+      display:inline-grid;
+      width:18px;
+      height:18px;
+      flex:0 0 18px;
+      margin-left:3px;
+      vertical-align:-4px;
+      color:inherit;
+      border:0;
+      border-radius:50%;
+      background:transparent;
+      box-shadow:none;
+    }
+    body .verified svg {
+      width:18px;
+      height:18px;
+      display:block;
+    }
+    body .profile-name .verified,
+    body .profile-name-verified {
+      width:22px;
+      height:22px;
+      flex-basis:22px;
+      vertical-align:-5px;
+    }
+    body .profile-name-verified svg { width:22px;height:22px; }
+    body .profile-avatar-verified {
+      position:absolute;
+      right:-2px;
+      bottom:-2px;
+      width:22px;
+      height:22px;
+      margin:0;
+      border:2px solid #fff;
+      border-radius:50%;
+    }
+    body .profile-avatar-verified svg { width:18px;height:18px; }
+    body .profile-avatar-verified .verified-seal { transform:scale(.82); transform-origin:center; }
+    body .avatar,
+    body .avatar-ring,
+    body .story-ring,
+    body .post-avatar-button,
+    body .post-avatar-button .avatar,
+    body .profile-avatar-wrap .avatar-ring,
+    body .github-profile-main .avatar-ring,
+    body .creator-search .avatar,
+    body .suggested-person .avatar,
+    body .composer-author .avatar,
+    body .comment .avatar {
+      border:0;
+      box-shadow:none;
+    }
+    body .avatar-ring,
+    body .profile-avatar-wrap .avatar-ring,
+    body .github-profile-main .avatar-ring,
+    body .story-ring {
+      width:70px;
+      height:70px;
+      padding:0;
+      background:transparent;
+    }
+    body .avatar-ring .avatar,
+    body .profile-avatar-wrap .avatar-ring .avatar,
+    body .github-profile-main .avatar-ring .avatar,
+    body .story-ring .avatar,
+    body .post-avatar-button .avatar,
+    body .composer-author .avatar,
+    body .comment .avatar,
+    body .creator-search .avatar,
+    body .suggested-person .avatar {
+      border:0;
+      border-radius:50%;
+      box-shadow:none;
+    }
+    body .profile-card-main { padding:18px; }
+    body .profile-header {
+      display:flex;
+      align-items:flex-start;
+      justify-content:space-between;
+      gap:16px;
+      min-height:82px;
+    }
+    body .profile-head-copy {
+      min-width:0;
+      flex:1;
+      padding-top:7px;
+    }
+    body .profile-name {
+      display:flex;
+      align-items:center;
+      min-width:0;
+      margin:0 0 3px;
+      font-size:22px;
+    }
+    body .profile-avatar-wrap {
+      position:relative;
+      width:82px;
+      height:82px;
+      flex:0 0 82px;
+    }
+    body .profile-avatar-wrap .avatar-ring,
+    body .profile-avatar-wrap .avatar-ring .avatar {
+      width:82px;
+      height:82px;
+    }
+    body .profile-buttons {
+      display:grid;
+      grid-template-columns:1fr 1fr;
+      gap:8px;
+      width:100%;
+      margin-top:14px;
+    }
+    body .profile-buttons .outline-button {
+      width:100%;
+      min-height:40px;
+      border:1px solid #dbdbdb;
+      border-radius:14px;
+      background:#efefef;
+    }
+    body .profile-tabs {
+      width:100%;
+      max-width:620px;
+      display:flex;
+      flex-wrap:nowrap;
+      justify-content:flex-start;
+      gap:18px;
+      overflow-x:auto;
+      overflow-y:hidden;
+      margin:16px 0 0;
+      padding:0;
+      scrollbar-width:none;
+      border-bottom:1px solid rgba(56,50,62,.1);
+    }
+    body .profile-tabs::-webkit-scrollbar { display:none; }
+    body .profile-tab {
+      flex:0 0 auto;
+      white-space:nowrap;
+    }
+    body .bottom-nav {
+      left:50%;
+      bottom:max(10px,env(safe-area-inset-bottom));
+      width:min(620px,calc(100% - 28px));
+      max-width:620px;
+      height:66px;
+      display:grid;
+      grid-template-columns:repeat(5,minmax(0,1fr));
+      align-items:center;
+      gap:4px;
+      transform:translateX(-50%);
+      padding:6px 8px;
+      border:1px solid rgba(255,255,255,.55);
+      border-radius:26px;
+      background:rgba(255,255,255,.55);
+      box-shadow:0 12px 42px rgba(53,44,61,.10),inset 0 1px 0 rgba(255,255,255,.92);
+      backdrop-filter:blur(20px) saturate(180%);
+      -webkit-backdrop-filter:blur(20px) saturate(180%);
+    }
+    body .bottom-nav .nav-item {
+      width:100%;
+      min-width:0;
+      height:52px;
+      min-height:52px;
+      display:grid;
+      place-items:center;
+      gap:0;
+      padding:0;
+      border:0;
+      border-radius:18px;
+      color:#777985;
+      background:transparent;
+      transform:none;
+    }
+    body .bottom-nav .nav-item span { display:none; }
+    body .bottom-nav .nav-item svg { width:24px;height:24px;stroke-width:1.8; }
+    body .bottom-nav .nav-item.active {
+      color:#17171d;
+      background:#efefef;
+      transform:none;
+    }
+    body .bottom-nav .nav-item:hover {
+      color:#17171d;
+      background:#efefef;
+      transform:none;
+    }
+    body .bottom-nav .create-nav .create-glyph,
+    body .bottom-nav .create-nav.active .create-glyph {
+      width:38px;
+      height:38px;
+      border:0;
+      border-radius:50%;
+      color:#17171d;
+      background:#dbdbdb;
+      box-shadow:none;
+    }
+    body .bottom-nav .nav-item.create-nav { color:#17171d; }
+    body .post-media,
+    body .search-box,
+    body .scope-chip,
+    body .follow-button,
+    body .outline-button,
+    body .details-button {
+      transition:none;
+    }
+    @media (max-width:600px) {
+      body .app {
+        width:100%;
+        max-width:620px;
+        padding-inline:12px;
+      }
+      body .topbar {
+        width:calc(100% - 24px);
+        max-width:620px;
+      }
+      body .brand-title {
+        max-width:118px;
+        font-size:13px;
+      }
+      body .header-feed-tab { padding-inline:6px; }
+      body .bottom-nav {
+        width:calc(100% - 24px);
+      }
+    }
+    @media (max-width:390px) {
+      body .topbar {
+        grid-template-columns:42px minmax(0,1fr) 42px;
+        gap:5px;
+      }
+      body .round-control {
+        width:42px;
+        height:42px;
+      }
+      body .topbar-center { height:42px; }
+      body .brand-title { max-width:96px;font-size:12px; }
+      body .center-divider { display:none; }
+      body .header-feed-tab { padding-inline:5px;font-size:10px; }
+    }
   </style>
 </head>
 <body>
@@ -1496,6 +1801,9 @@
       const $ = (selector, root = document) => root.querySelector(selector);
       const $$ = (selector, root = document) => Array.from(root.querySelectorAll(selector));
       const escapeHTML = value => String(value).replace(/[&<>"']/g, char => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[char]));
+      function verifiedBadge(extraClass = "") {
+        return `<span class="verified ${escapeHTML(extraClass)}" role="img" aria-label="Verified account"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="verified-seal" d="m12 1.25 2.15 1.8 2.8-.18 1.12 2.58 2.58 1.12-.18 2.8 1.8 2.15-1.8 2.15.18 2.8-2.58 1.12-1.12 2.58-2.8-.18-2.15 1.8-2.15-1.8-2.8.18-1.12-2.58-2.58-1.12.18-2.8-1.8-2.15 1.8-2.15-.18-2.8 2.58-1.12 1.12-2.58 2.8.18z" fill="#0095F6"/><path class="verified-check" d="m7.4 12.2 3.1 3.1 6.2-6.3" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>`;
+      }
       const githubUsername = "a6y9loccx-boop";
       const githubProfileUrl = "https://github.com/" + githubUsername;
       const cleanHandle = value => String(value || "").replace(/^@+/, "").replace(/[^a-zA-Z0-9_-]/g, "").slice(0, 24) || githubUsername;
@@ -1691,14 +1999,14 @@
       function postHTML(post) {
         const person = personFor(post.author);
         const comments = Array.isArray(post.commentList) ? post.commentList : [];
-        const commentRows = openComments.has(post.id) ? `<div class="comment-list">${comments.map(comment => `<div class="comment">${avatar(personFor(comment.author))}<span><b>${escapeHTML(personFor(comment.author).name)}</b>${escapeHTML(comment.text)}</span></div>`).join("")}${comments.length ? "" : '<span class="form-note">Be the first to add a thoughtful note.</span>'}</div><form class="comment-form" data-comment-form="${escapeHTML(post.id)}"><input name="comment" maxlength="240" required placeholder="Leave a kind comment..." aria-label="Write a comment"><button type="submit">Send</button></form>` : "";
+        const commentRows = openComments.has(post.id) ? `<div class="comment-list">${comments.map(comment => `<div class="comment">${avatar(personFor(comment.author))}<span><b>${escapeHTML(personFor(comment.author).name)}${comment.author === "me" ? verifiedBadge() : ""}</b>${escapeHTML(comment.text)}</span></div>`).join("")}${comments.length ? "" : '<span class="form-note">Be the first to add a thoughtful note.</span>'}</div><form class="comment-form" data-comment-form="${escapeHTML(post.id)}"><input name="comment" maxlength="240" required placeholder="Leave a kind comment..." aria-label="Write a comment"><button type="submit">Send</button></form>` : "";
         const storyBadge = post.author === "maya" ? '<span class="post-story-plus" aria-hidden="true">+</span>' : "";
         const imageSource = post.imageDataUrl || post.mediaUrl || seededMedia[post.id] || "";
         const media = (imageSource || post.media) ? `<div class="post-media">${imageSource ? `<img src="${escapeHTML(imageSource)}" alt="${escapeHTML(post.imageAlt || "Photo shared in this thread")}" loading="lazy">` : '<div class="media-fallback" role="img" aria-label="Colorful shared artwork"></div>'}</div>` : "";
         return `<article class="post" data-post="${escapeHTML(post.id)}">
           <div class="post-rail"><button class="post-avatar-button" data-action="profile-person" data-person="${escapeHTML(post.author)}" aria-label="Open ${escapeHTML(person.name)} profile">${avatar(person)}${storyBadge}</button></div>
           <div class="post-content">
-            <div class="post-head"><div class="post-meta"><div class="author-line"><button class="author-name" data-action="profile-person" data-person="${escapeHTML(post.author)}">${escapeHTML(person.name)}${post.author === "me" ? '<span class="verified" aria-label="Verified"><svg viewBox="0 0 16 16" fill="none"><path d="m3.5 8 3 3 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>' : ""}</button><span class="handle">${escapeHTML(person.handle)}</span><span class="post-time">${escapeHTML(post.time || "now")}</span></div></div><button class="icon-button" style="width:30px;height:30px" data-action="share" data-id="${escapeHTML(post.id)}" aria-label="Share thread"><svg width="17" height="17" viewBox="0 0 24 24" fill="none"><path d="M12 15V3m0 0L7.5 7.5M12 3l4.5 4.5M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>
+            <div class="post-head"><div class="post-meta"><div class="author-line"><button class="author-name" data-action="profile-person" data-person="${escapeHTML(post.author)}">${escapeHTML(person.name)}${post.author === "me" ? verifiedBadge() : ""}</button><span class="handle">${escapeHTML(person.handle)}</span><span class="post-time">${escapeHTML(post.time || "now")}</span></div></div><button class="icon-button" style="width:30px;height:30px" data-action="share" data-id="${escapeHTML(post.id)}" aria-label="Share thread"><svg width="17" height="17" viewBox="0 0 24 24" fill="none"><path d="M12 15V3m0 0L7.5 7.5M12 3l4.5 4.5M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>
             <div class="post-text">${escapeHTML(post.text)}</div>${postTagHTML(post)}${media}${pollHTML(post)}${post.repo ? repoCard(post.repo, String(post.id).startsWith("seed-")) : ""}
             <div class="post-actions">
               <button class="post-action ${post.liked ? "liked" : ""}" data-action="like" data-id="${escapeHTML(post.id)}" aria-label="${post.liked ? "Unlike" : "Like"} · ${post.likes} likes"><svg viewBox="0 0 24 24" fill="${post.liked ? "currentColor" : "none"}"><path d="M20.8 8.8c0 4.4-8.8 10.2-8.8 10.2S3.2 13.2 3.2 8.8a4.5 4.5 0 0 1 8.8-1.3 4.5 4.5 0 0 1 8.8 1.3Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg><span>${formatCount(post.likes)}</span></button>
@@ -1893,7 +2201,7 @@
           ? [githubProfileData.followers, githubProfileData.following, githubProfileData.public_repos].map(value => formatCount(Number(value) || 0))
           : ["—", "—", "—"];
         const profileStatus = githubProfileStatus === "loading" ? "Loading live public GitHub stats…" : githubProfileStatus === "error" ? `Live profile stats unavailable: ${githubProfileError}` : githubProfileData ? "Live stats from GitHub’s public API." : "Public stats load when you open this page.";
-        $("#github-profile-card").innerHTML = `<div class="github-profile-main"><span class="avatar-ring"><span class="avatar avatar-me" style="background:linear-gradient(145deg,${escapeHTML(state.profile.avatarColor)},#17120b)">${escapeHTML(initialsValue)}</span></span><div class="github-profile-copy"><h2 class="github-profile-name">${escapeHTML(state.profile.name)} <span class="verified" aria-label="Verified"><svg viewBox="0 0 16 16" fill="none"><path d="m3.5 8 3 3 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></h2><div class="github-profile-handle">@${escapeHTML(cleanHandle(state.profile.handle))}</div><div class="github-profile-bio">${escapeHTML(state.profile.bio)}</div></div></div><div class="github-profile-actions"><a class="outline-button" href="${githubProfileUrl}" target="_blank" rel="noopener noreferrer">View GitHub ↗</a><button class="outline-button" data-action="copy-profile">Copy profile link</button></div><div class="github-stats"><div class="stat"><strong>${profileStats[0]}</strong><span>Followers</span></div><div class="stat"><strong>${profileStats[1]}</strong><span>Following</span></div><div class="stat"><strong>${profileStats[2]}</strong><span>Repositories</span></div></div><p class="github-source-note">${escapeHTML(profileStatus)}</p>`;
+        $("#github-profile-card").innerHTML = `<div class="github-profile-main"><span class="avatar-ring"><span class="avatar avatar-me" style="background:linear-gradient(145deg,${escapeHTML(state.profile.avatarColor)},#17120b)">${escapeHTML(initialsValue)}</span></span><div class="github-profile-copy"><h2 class="github-profile-name">${escapeHTML(state.profile.name)} ${verifiedBadge()}</h2><div class="github-profile-handle">@${escapeHTML(cleanHandle(state.profile.handle))}</div><div class="github-profile-bio">${escapeHTML(state.profile.bio)}</div></div></div><div class="github-profile-actions"><a class="outline-button" href="${githubProfileUrl}" target="_blank" rel="noopener noreferrer">View GitHub ↗</a><button class="outline-button" data-action="copy-profile">Copy profile link</button></div><div class="github-stats"><div class="stat"><strong>${profileStats[0]}</strong><span>Followers</span></div><div class="stat"><strong>${profileStats[1]}</strong><span>Following</span></div><div class="stat"><strong>${profileStats[2]}</strong><span>Repositories</span></div></div><p class="github-source-note">${escapeHTML(profileStatus)}</p>`;
         const activityByDay = Array(364).fill(0);
         const now = Date.now();
         state.activityLog.forEach(activity => {
@@ -2147,7 +2455,7 @@
           ? myRepos.map(repo => renderRepoRow(repo, false)).join("")
           : (tabPosts[profileTab] || []).map(postHTML).join("") || `<div class="empty-state"><strong>${emptyCopy[profileTab][0]}</strong><p>${emptyCopy[profileTab][1]}</p></div>`;
         const link = state.profile.link.replace(/^https?:\/\//, "");
-        $("#profile-content").innerHTML = `<div class="page-heading"><h1 class="page-title">Profile</h1></div><div class="profile-card-main glass"><div class="profile-identity"><span class="avatar-ring">${avatar({ name: state.profile.name, initials: initials(state.profile.name), avatar: "avatar-me" })}</span><div class="profile-buttons"><button class="outline-button profile-edit" data-action="edit-profile">Edit profile</button><button class="outline-button profile-share" data-action="share-profile">Share</button></div></div><h2 class="profile-name">${escapeHTML(state.profile.name)} <span class="verified" aria-label="Verified"><svg viewBox="0 0 16 16" fill="none"><path d="m3.5 8 3 3 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></h2><div class="profile-handle">@${escapeHTML(cleanHandle(state.profile.handle))}</div><p class="profile-bio">${escapeHTML(state.profile.bio)}</p><a class="profile-link" href="https://${escapeHTML(link)}" target="_blank" rel="noopener noreferrer">↗ ${escapeHTML(link)}</a><div class="profile-stats"><span><b>0</b> Followers</span><span><b>${state.following.length}</b> Following</span><span><b>${mine.length}</b> Threads</span></div></div><div class="profile-tabs" role="tablist" aria-label="Profile content"><button class="profile-tab ${profileTab === "threads" ? "active" : ""}" data-profile-tab="threads" role="tab" aria-selected="${profileTab === "threads"}">Threads</button><button class="profile-tab ${profileTab === "replies" ? "active" : ""}" data-profile-tab="replies" role="tab" aria-selected="${profileTab === "replies"}">Replies</button><button class="profile-tab ${profileTab === "reels" ? "active" : ""}" data-profile-tab="reels" role="tab" aria-selected="${profileTab === "reels"}">Reels</button><button class="profile-tab ${profileTab === "saved" ? "active" : ""}" data-profile-tab="saved" role="tab" aria-selected="${profileTab === "saved"}">Saved</button><button class="profile-tab ${profileTab === "liked" ? "active" : ""}" data-profile-tab="liked" role="tab" aria-selected="${profileTab === "liked"}">Liked</button><button class="profile-tab ${profileTab === "repos" ? "active" : ""}" data-profile-tab="repos" role="tab" aria-selected="${profileTab === "repos"}">Repos</button></div><div class="profile-posts">${tabContent}</div>`;
+        $("#profile-content").innerHTML = `<div class="page-heading"><h1 class="page-title">Profile</h1></div><div class="profile-card-main glass"><div class="profile-header"><div class="profile-head-copy"><h2 class="profile-name">${escapeHTML(state.profile.name)} ${verifiedBadge("profile-name-verified")}</h2><div class="profile-handle">@${escapeHTML(cleanHandle(state.profile.handle))}</div></div><div class="profile-avatar-wrap"><span class="avatar-ring">${avatar({ name: state.profile.name, initials: initials(state.profile.name), avatar: "avatar-me" })}</span>${verifiedBadge("profile-avatar-verified")}</div></div><p class="profile-bio">${escapeHTML(state.profile.bio)}</p><a class="profile-link" href="https://${escapeHTML(link)}" target="_blank" rel="noopener noreferrer">↗ ${escapeHTML(link)}</a><div class="profile-stats"><span><b>0</b> Followers</span><span><b>${state.following.length}</b> Following</span><span><b>${mine.length}</b> Threads</span></div><div class="profile-buttons"><button class="outline-button profile-edit" data-action="edit-profile">Edit profile</button><button class="outline-button profile-share" data-action="share-profile">Share</button></div></div><div class="profile-tabs" role="tablist" aria-label="Profile content"><button class="profile-tab ${profileTab === "threads" ? "active" : ""}" data-profile-tab="threads" role="tab" aria-selected="${profileTab === "threads"}">Threads</button><button class="profile-tab ${profileTab === "replies" ? "active" : ""}" data-profile-tab="replies" role="tab" aria-selected="${profileTab === "replies"}">Replies</button><button class="profile-tab ${profileTab === "reels" ? "active" : ""}" data-profile-tab="reels" role="tab" aria-selected="${profileTab === "reels"}">Reels</button><button class="profile-tab ${profileTab === "saved" ? "active" : ""}" data-profile-tab="saved" role="tab" aria-selected="${profileTab === "saved"}">Saved</button><button class="profile-tab ${profileTab === "liked" ? "active" : ""}" data-profile-tab="liked" role="tab" aria-selected="${profileTab === "liked"}">Liked</button><button class="profile-tab ${profileTab === "repos" ? "active" : ""}" data-profile-tab="repos" role="tab" aria-selected="${profileTab === "repos"}">Repos</button></div><div class="profile-posts">${tabContent}</div>`;
       }
       function renderAll() { renderHome(); renderSearch(); renderGitHub(); renderProfile(); }
       function modal(title, content) {
@@ -2171,7 +2479,7 @@
         composerPollEnabled = false;
         $("#modal-root").innerHTML = `<div class="modal-layer" data-action="close-modal"><section class="modal glass composer-modal" role="dialog" aria-modal="true" aria-label="New thread"><form id="modal-create-form">
           <div class="composer-modal-top"><button class="composer-cancel" type="button" data-action="close-modal">Cancel</button><h2 class="modal-title">New thread</h2><button class="composer-submit" id="composer-submit" type="submit" disabled>Post</button></div>
-          <div class="composer-author">${avatar(personFor("me"))}<div class="composer-author-info"><div class="composer-author-name">${escapeHTML(state.profile.name)} <span class="verified" aria-label="Verified"><svg viewBox="0 0 16 16" fill="none"><path d="m3.5 8 3 3 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div><textarea class="composer-textarea" id="modal-post-text" maxlength="500" placeholder="What's new?" aria-label="Write your thread"></textarea></div></div>
+          <div class="composer-author">${avatar(personFor("me"))}<div class="composer-author-info"><div class="composer-author-name">${escapeHTML(state.profile.name)} ${verifiedBadge()}</div><textarea class="composer-textarea" id="modal-post-text" maxlength="500" placeholder="What's new?" aria-label="Write your thread"></textarea></div></div>
           <div class="composer-image-preview" id="modal-image-preview" hidden><img id="modal-image-preview-img" alt="Selected image preview"><button class="composer-image-remove" type="button" data-action="remove-image" aria-label="Remove selected image">×</button></div>
           <div class="composer-poll-fields" id="modal-poll-fields" hidden><input id="modal-poll-one" maxlength="80" placeholder="Option 1" aria-label="Poll option one"><input id="modal-poll-two" maxlength="80" placeholder="Option 2" aria-label="Poll option two"></div>
           <div class="modal-repo-fields" id="modal-repo-fields" hidden><input class="field" id="modal-repo-name" maxlength="70" placeholder="Repository name" aria-label="Repository name"><input class="field" id="modal-repo-desc" maxlength="180" placeholder="What does it do?" aria-label="Repository description"><div class="form-row"><div><label class="field-label" for="modal-repo-language">Language</label><select class="field-select" id="modal-repo-language"><option>JavaScript</option><option>Python</option><option>Lua</option><option>HTML</option></select></div><div><label class="field-label" for="modal-repo-stars">Stars</label><input class="field" id="modal-repo-stars" type="number" min="0" max="999999" value="0"></div></div></div>
