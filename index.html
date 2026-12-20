@@ -1,0 +1,1119 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f5ecfa">
+  <meta name="description" content="GITTHREAD — a private-feeling corner of the internet for creators and coders.">
+  <title>GITTHREAD — brand lockkk</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #090909;
+      --surface: rgba(22, 22, 22, .82);
+      --surface-solid: #151515;
+      --surface-soft: #1c1b19;
+      --line: rgba(218, 183, 104, .16);
+      --line-strong: rgba(218, 183, 104, .31);
+      --gold: #d7b56d;
+      --gold-bright: #f0d99c;
+      --gold-dim: #9c8049;
+      --white: #f6f3ed;
+      --muted: #9a958a;
+      --faint: #69665f;
+      --red: #f07878;
+      --green: #9acb85;
+      --radius: 18px;
+      --ease: cubic-bezier(.2, .75, .25, 1);
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", sans-serif;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; background: var(--bg); }
+    body {
+      margin: 0; min-width: 320px; min-height: 100vh; color: var(--white);
+      background: radial-gradient(ellipse at 50% -24%, rgba(166, 127, 48, .12), transparent 47%), var(--bg);
+      -webkit-font-smoothing: antialiased;
+    }
+    button, input, textarea, select { font: inherit; }
+    button { color: inherit; }
+    button:focus-visible, a:focus-visible, input:focus-visible, textarea:focus-visible, select:focus-visible {
+      outline: 2px solid var(--gold-bright); outline-offset: 3px;
+    }
+    button:disabled { opacity: .48; cursor: not-allowed !important; }
+    a { color: inherit; }
+    .app { width: min(1120px, calc(100% - 34px)); margin: 0 auto; padding-bottom: 110px; }
+    .topbar {
+      height: 72px; display: flex; align-items: center; justify-content: space-between;
+      border-bottom: 1px solid rgba(218,183,104,.11);
+    }
+    .brand { display: flex; align-items: center; gap: 11px; text-decoration: none; }
+    .brand-gem {
+      width: 34px; height: 34px; display: grid; place-items: center; border-radius: 12px;
+      color: #0c0b09; background: linear-gradient(145deg, #f3dfa9, #be984d);
+      box-shadow: 0 0 27px rgba(215,181,109,.18);
+    }
+    .brand-title { font-size: 15px; letter-spacing: 2.4px; font-weight: 780; }
+    .brand-subtitle { color: var(--faint); font-size: 9px; letter-spacing: 1.1px; margin-top: 3px; text-transform: uppercase; }
+    .topbar-actions { display: flex; gap: 9px; align-items: center; }
+    .icon-button {
+      width: 39px; height: 39px; display: inline-grid; place-items: center; position: relative;
+      color: var(--muted); background: transparent; border: 1px solid transparent;
+      border-radius: 12px; cursor: pointer; transition: .2s var(--ease);
+    }
+    .icon-button:hover { color: var(--gold-bright); background: rgba(218,183,104,.08); border-color: var(--line); }
+    .notification-dot { width: 6px; height: 6px; position: absolute; top: 8px; right: 8px; border-radius: 50%; background: var(--gold-bright); box-shadow: 0 0 8px var(--gold); }
+    .header-avatar { width: 34px; height: 34px; }
+    .avatar {
+      width: 40px; height: 40px; display: grid; place-items: center; flex: 0 0 auto;
+      border: 1px solid rgba(244,223,174,.42); border-radius: 50%;
+      color: #f3e5c4; background: linear-gradient(145deg, #57472e, #201b12 72%);
+      font-size: 11px; font-weight: 750; letter-spacing: .3px;
+      box-shadow: inset 0 0 0 2px rgba(7,7,7,.75);
+    }
+    .avatar-maya { color: #f0d7d2; background: linear-gradient(145deg, #80504c, #32201e); }
+    .avatar-theo { color: #d4dfef; background: linear-gradient(145deg, #455d7a, #1d2735); }
+    .avatar-jules { color: #ead9bd; background: linear-gradient(145deg, #81613c, #332719); }
+    .avatar-rin { color: #e4d8f6; background: linear-gradient(145deg, #66517f, #292039); }
+    .avatar-ari { color: #d5efeb; background: linear-gradient(145deg, #46776f, #1c3531); }
+    .avatar-sam { color: #f3d9e3; background: linear-gradient(145deg, #89516d, #382033); }
+    .avatar-lena { color: #e0ead3; background: linear-gradient(145deg, #59724f, #263124); }
+    .avatar-ring { width: 44px; height: 44px; padding: 2px; border: 1px solid var(--gold); background: linear-gradient(145deg, #f0d99c, #9b7733); box-shadow: 0 0 15px rgba(215,181,109,.16); }
+    .avatar-ring .avatar { width: 100%; height: 100%; border-color: #12100c; }
+    .page { display: none; animation: page-in .34s var(--ease) both; }
+    .page.active { display: block; }
+    @keyframes page-in { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+    .home-layout { display: grid; grid-template-columns: minmax(0, 670px) 285px; gap: 24px; justify-content: center; padding-top: 22px; }
+    .feed-column { min-width: 0; }
+    .page-heading { display: flex; align-items: flex-end; justify-content: space-between; gap: 10px; margin: 7px 1px 18px; }
+    .eyebrow { color: var(--gold); font-size: 9px; font-weight: 720; letter-spacing: 1.9px; text-transform: uppercase; }
+    .page-title { margin: 6px 0 0; font-size: clamp(24px, 5vw, 31px); font-weight: 620; letter-spacing: -.8px; }
+    .page-description { color: var(--muted); font-size: 12px; line-height: 1.55; margin: 7px 0 0; }
+    .live-pill { display: flex; align-items: center; gap: 7px; color: var(--muted); white-space: nowrap; font-size: 10px; padding-bottom: 4px; }
+    .live-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--gold); box-shadow: 0 0 9px rgba(215,181,109,.68); }
+    .glass {
+      border: 1px solid var(--line); border-radius: var(--radius);
+      background: linear-gradient(145deg, rgba(28,27,24,.82), rgba(15,15,14,.91));
+      box-shadow: inset 0 1px 0 rgba(255,255,255,.025), 0 10px 38px rgba(0,0,0,.2);
+      backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px);
+    }
+    .story-section { margin: 0 0 16px; }
+    .section-label { color: var(--muted); display: flex; align-items: center; justify-content: space-between; font-size: 10px; font-weight: 650; letter-spacing: .8px; text-transform: uppercase; margin: 0 2px 10px; }
+    .stories { display: flex; gap: 13px; overflow-x: auto; padding: 3px 1px 8px; scrollbar-width: none; }
+    .stories::-webkit-scrollbar { display: none; }
+    .story { width: 58px; flex: 0 0 auto; display: grid; justify-items: center; gap: 6px; padding: 0; border: 0; background: none; cursor: pointer; }
+    .story-ring { width: 48px; height: 48px; padding: 2px; border: 1px solid var(--gold-dim); border-radius: 50%; background: linear-gradient(145deg, #eed99d, #765925 80%); transition: transform .2s var(--ease), box-shadow .2s; }
+    .story:hover .story-ring { transform: scale(1.055); box-shadow: 0 0 18px rgba(215,181,109,.27); }
+    .story-ring .avatar { width: 100%; height: 100%; border-color: #15130f; }
+    .story-name { color: var(--muted); font-size: 9px; max-width: 58px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .story-add { position: relative; }
+    .story-add::after { content: "+"; position: absolute; right: -2px; bottom: -1px; width: 17px; height: 17px; display: grid; place-items: center; border: 2px solid #12110f; border-radius: 50%; color: #15120b; background: var(--gold); font-size: 13px; font-weight: 650; }
+    .composer-trigger { width: 100%; display: flex; gap: 12px; align-items: center; padding: 13px 15px; margin: 1px 0 15px; text-align: left; color: var(--muted); cursor: pointer; transition: border-color .2s, transform .2s var(--ease); }
+    .composer-trigger:hover { border-color: var(--line-strong); transform: translateY(-1px); }
+    .composer-prompt { flex: 1; font-size: 12px; }
+    .composer-plus { width: 30px; height: 30px; display: grid; place-items: center; border-radius: 10px; color: #15120b; background: linear-gradient(145deg, #f0d99c, #bd994e); box-shadow: 0 0 17px rgba(215,181,109,.14); }
+    .feed-tabs, .profile-tabs { display: flex; gap: 21px; overflow-x: auto; border-bottom: 1px solid rgba(218,183,104,.12); margin: 0 2px 13px; scrollbar-width: none; }
+    .feed-tab, .profile-tab { padding: 0 1px 11px; margin-bottom: -1px; border: 0; border-bottom: 1px solid transparent; white-space: nowrap; color: var(--faint); background: none; font-size: 11px; font-weight: 610; cursor: pointer; }
+    .feed-tab:hover, .profile-tab:hover { color: var(--white); }
+    .feed-tab.active, .profile-tab.active { color: var(--gold-bright); border-bottom-color: var(--gold); }
+    .post-list { display: grid; gap: 11px; }
+    .post { padding: 15px 15px 10px; transition: border-color .2s, transform .25s var(--ease); animation: page-in .32s var(--ease) both; }
+    .post:hover { border-color: rgba(218,183,104,.26); }
+    .post-head { display: flex; align-items: center; gap: 10px; }
+    .post-meta { min-width: 0; flex: 1; }
+    .author-line { display: flex; align-items: center; flex-wrap: wrap; gap: 6px; line-height: 1.4; }
+    .author-name { color: var(--white); border: 0; padding: 0; background: transparent; font-size: 11px; font-weight: 720; cursor: pointer; }
+    .author-name:hover { color: var(--gold-bright); }
+    .handle, .post-time { color: var(--faint); font-size: 10px; }
+    .post-time::before { content: "·"; padding-right: 6px; }
+    .verified { display: inline-grid; place-items: center; width: 13px; height: 13px; margin-left: 3px; vertical-align: -2px; color: #1a150a; background: var(--gold); border-radius: 50%; }
+    .verified svg { width: 8px; height: 8px; }
+    .post-text { color: #e5e0d6; margin: 11px 0 0 50px; font-size: 12px; line-height: 1.7; white-space: pre-wrap; overflow-wrap: anywhere; }
+    .post-media {
+      height: 195px; position: relative; overflow: hidden; margin: 12px 0 2px 50px;
+      border: 1px solid rgba(236,211,154,.14); border-radius: 13px;
+      background: radial-gradient(ellipse at 72% 20%, rgba(232,200,125,.42), transparent 24%), radial-gradient(ellipse at 25% 94%, rgba(127,99,53,.42), transparent 39%), linear-gradient(130deg, #22201a, #29251a 45%, #171a17);
+    }
+    .post-media::before { content: ""; position: absolute; width: 160px; height: 160px; top: -60px; right: 18%; border: 1px solid rgba(246,220,163,.42); border-radius: 50%; box-shadow: 0 0 0 14px rgba(246,220,163,.045), 0 0 0 29px rgba(246,220,163,.025), 0 0 45px rgba(215,181,109,.2); }
+    .post-media::after { content: ""; position: absolute; width: 125px; height: 125px; bottom: -83px; left: 30%; border: 1px solid rgba(255,255,255,.22); border-radius: 50%; box-shadow: 0 0 0 17px rgba(255,255,255,.04), 0 0 0 36px rgba(255,255,255,.025); }
+    .media-caption { position: absolute; z-index: 1; left: 18px; bottom: 17px; }
+    .media-kicker { color: #d9c28d; font-size: 8px; letter-spacing: 1.7px; text-transform: uppercase; }
+    .media-title { display: block; margin-top: 5px; font-size: 16px; letter-spacing: -.3px; font-weight: 620; }
+    .media-subtitle { color: rgba(239,231,211,.62); font-size: 9px; margin-top: 4px; }
+    .repo-card { display: block; margin: 12px 0 2px 50px; padding: 13px; color: inherit; text-decoration: none; border: 1px solid rgba(218,183,104,.24); border-radius: 12px; background: linear-gradient(145deg, rgba(39,34,24,.72), rgba(20,20,18,.87)); transition: border-color .2s, transform .2s var(--ease); }
+    .repo-card:hover { border-color: rgba(240,217,156,.55); transform: translateY(-1px); }
+    .repo-card-top { display: flex; align-items: center; gap: 8px; }
+    .repo-icon { color: var(--gold); }
+    .repo-title { color: var(--gold-bright); font-size: 11px; font-weight: 680; }
+    .repo-description { color: var(--muted); font-size: 10px; line-height: 1.5; margin: 8px 0 11px; }
+    .repo-stats { display: flex; flex-wrap: wrap; gap: 14px; color: var(--muted); font-size: 9px; }
+    .language-dot { width: 7px; height: 7px; display: inline-block; border-radius: 50%; background: #e5c07b; margin-right: 5px; }
+    .language-javascript { background: #e7cf59; }
+    .language-python { background: #6a9cdb; }
+    .language-lua { background: #7274ce; }
+    .language-html { background: #e58556; }
+    .post-actions { display: flex; gap: 3px; align-items: center; margin: 10px 0 0 45px; }
+    .post-action { min-width: 47px; height: 30px; display: inline-flex; gap: 5px; align-items: center; justify-content: center; padding: 0 7px; color: var(--faint); border: 1px solid transparent; border-radius: 9px; background: transparent; font-size: 9px; cursor: pointer; transition: .16s var(--ease); }
+    .post-action:hover { color: var(--gold-bright); background: rgba(218,183,104,.08); }
+    .post-action.liked { color: var(--red); }
+    .post-action.liked svg { filter: drop-shadow(0 0 5px rgba(240,120,120,.35)); }
+    .post-action.reposted { color: var(--green); }
+    .post-action.saved { color: var(--gold-bright); }
+    .post-action.share-action { margin-left: auto; min-width: 32px; }
+    .comment-list { display: grid; gap: 8px; margin: 11px 0 0 50px; padding-top: 10px; border-top: 1px solid rgba(218,183,104,.1); }
+    .comment { display: flex; gap: 8px; color: var(--muted); font-size: 10px; line-height: 1.5; }
+    .comment .avatar { width: 23px; height: 23px; font-size: 8px; }
+    .comment b { color: var(--white); font-weight: 650; margin-right: 4px; }
+    .comment-form { display: flex; gap: 7px; margin: 10px 0 2px 50px; }
+    .comment-form input { min-width: 0; flex: 1; border: 1px solid rgba(218,183,104,.18); border-radius: 9px; padding: 9px 10px; color: var(--white); background: rgba(5,5,5,.55); font-size: 10px; }
+    .comment-form button { border: 1px solid var(--line-strong); border-radius: 9px; padding: 0 11px; color: var(--gold-bright); background: rgba(218,183,104,.1); font-size: 10px; cursor: pointer; }
+    .empty-state { padding: 36px 20px; text-align: center; color: var(--muted); }
+    .empty-state strong { display: block; color: var(--white); font-size: 13px; margin: 9px 0 5px; }
+    .empty-state p { margin: 0; font-size: 10px; }
+    .side-column { padding-top: 10px; }
+    .side-card { padding: 15px; margin-bottom: 12px; }
+    .side-title { display: flex; justify-content: space-between; align-items: center; margin: 0 0 13px; font-size: 11px; font-weight: 700; }
+    .side-subtitle { color: var(--faint); font-size: 9px; font-weight: 450; }
+    .trend-item { display: block; width: 100%; padding: 10px 0; text-align: left; color: inherit; border: 0; border-top: 1px solid rgba(218,183,104,.1); background: none; cursor: pointer; }
+    .trend-item:first-of-type { border-top: 0; padding-top: 0; }
+    .trend-meta { color: var(--faint); font-size: 9px; }
+    .trend-name { display: block; margin: 5px 0 3px; color: var(--gold-bright); font-size: 10px; font-weight: 680; }
+    .trend-count { color: var(--muted); font-size: 9px; }
+    .creator-row { display: flex; gap: 8px; align-items: center; padding: 8px 0; }
+    .creator-row .avatar { width: 32px; height: 32px; font-size: 9px; }
+    .creator-info { min-width: 0; flex: 1; text-align: left; border: 0; padding: 0; color: inherit; background: none; cursor: pointer; }
+    .creator-name { display: block; font-size: 10px; font-weight: 650; }
+    .creator-handle { display: block; margin-top: 3px; color: var(--faint); font-size: 9px; }
+    .follow-button { flex: 0 0 auto; padding: 6px 9px; color: var(--gold-bright); border: 1px solid var(--line-strong); border-radius: 8px; background: rgba(218,183,104,.07); font-size: 9px; font-weight: 650; cursor: pointer; transition: .16s; }
+    .follow-button:hover { background: rgba(218,183,104,.15); }
+    .follow-button.following { color: var(--muted); border-color: var(--line); background: transparent; }
+    .side-footer { padding: 5px 4px; color: var(--faint); font-size: 9px; line-height: 1.9; }
+    .side-footer a { color: var(--faint); text-decoration: none; margin-right: 9px; }
+    .side-footer a:hover { color: var(--gold); }
+
+    .bottom-nav {
+      position: fixed; z-index: 10; bottom: 0; left: 50%; transform: translateX(-50%);
+      width: min(580px, calc(100% - 22px)); display: grid; grid-template-columns: repeat(5, 1fr);
+      gap: 3px; padding: 8px 9px calc(8px + env(safe-area-inset-bottom));
+      border: 1px solid rgba(218,183,104,.19); border-bottom: 0;
+      border-radius: 19px 19px 0 0; background: rgba(15,15,14,.91);
+      box-shadow: 0 -12px 45px rgba(0,0,0,.47); backdrop-filter: blur(24px); -webkit-backdrop-filter: blur(24px);
+    }
+    .nav-item { min-height: 48px; display: flex; align-items: center; justify-content: center; flex-direction: column; gap: 4px; border: 0; border-radius: 12px; color: var(--faint); background: transparent; cursor: pointer; transition: color .18s, background .18s; }
+    .nav-item span { font-size: 8px; font-weight: 560; letter-spacing: .15px; }
+    .nav-item.active { color: var(--gold-bright); background: rgba(218,183,104,.08); }
+    .nav-item.create-nav { color: #17130b; }
+    .create-nav .create-glyph { width: 32px; height: 30px; display: grid; place-items: center; border-radius: 10px; background: linear-gradient(145deg, #f0d99c, #bd994e); box-shadow: 0 0 18px rgba(215,181,109,.17); transition: transform .2s var(--ease); }
+    .create-nav:hover .create-glyph { transform: scale(1.08); }
+    .nav-item.create-nav span { color: var(--muted); }
+
+    .search-layout, .github-layout, .profile-layout { width: min(760px, 100%); margin: 0 auto; padding-top: 25px; }
+    .search-box { display: flex; align-items: center; gap: 10px; padding: 0 14px; margin: 19px 0 18px; }
+    .search-box input { flex: 1; min-width: 0; height: 48px; border: 0; outline: 0; color: var(--white); background: transparent; font-size: 13px; }
+    .search-box input::placeholder { color: var(--faint); }
+    .search-count { color: var(--faint); font-size: 9px; }
+    .search-results { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 10px; }
+    .search-result { padding: 13px; min-width: 0; }
+    .search-result-title { color: var(--gold-bright); font-size: 11px; font-weight: 690; text-decoration: none; }
+    .search-result-text { color: var(--muted); font-size: 10px; line-height: 1.55; margin: 7px 0 10px; }
+    .search-result-actions { display: flex; align-items: center; justify-content: space-between; gap: 7px; }
+    .creator-search { display: flex; align-items: center; gap: 9px; }
+    .creator-search .avatar { width: 34px; height: 34px; font-size: 9px; }
+    .repo-list { display: grid; gap: 10px; margin-top: 15px; }
+    .repo-row { display: grid; grid-template-columns: minmax(0,1fr) auto; gap: 12px; padding: 14px; align-items: center; }
+    .repo-row-main { min-width: 0; }
+    .repo-row-title { display: inline-flex; align-items: center; gap: 7px; color: var(--gold-bright); font-weight: 680; font-size: 11px; text-decoration: none; }
+    .repo-row-desc { color: var(--muted); font-size: 10px; line-height: 1.55; margin: 7px 0 9px; }
+    .repo-row-stats { display: flex; flex-wrap: wrap; gap: 13px; color: var(--faint); font-size: 9px; }
+    .repo-row-actions { display: flex; align-items: center; gap: 7px; }
+    .open-link, .outline-button { display: inline-flex; align-items: center; justify-content: center; gap: 7px; min-height: 34px; padding: 0 11px; text-decoration: none; color: var(--gold-bright); border: 1px solid var(--line-strong); border-radius: 9px; background: rgba(218,183,104,.055); font-size: 9px; font-weight: 650; cursor: pointer; transition: .18s; }
+    .open-link:hover, .outline-button:hover { background: rgba(218,183,104,.14); }
+    .star-button { display: inline-flex; align-items: center; justify-content: center; gap: 5px; min-height: 32px; padding: 0 9px; border: 1px solid var(--line); border-radius: 9px; color: var(--muted); background: rgba(255,255,255,.018); font-size: 9px; cursor: pointer; }
+    .star-button:hover, .star-button.starred { color: var(--gold-bright); border-color: var(--line-strong); }
+    .github-profile-card { position: relative; overflow: hidden; padding: 18px; margin-top: 17px; }
+    .github-profile-card::before { content: ""; position: absolute; inset: 0 0 auto; height: 95px; opacity: .5; background: radial-gradient(ellipse at 80% -20%, rgba(231,196,118,.25), transparent 58%), linear-gradient(100deg, rgba(218,183,104,.04), transparent); pointer-events: none; }
+    .github-profile-main { position: relative; display: flex; align-items: center; gap: 13px; }
+    .github-profile-main .avatar-ring { width: 64px; height: 64px; }
+    .github-profile-copy { min-width: 0; flex: 1; }
+    .github-profile-name { font-size: 17px; font-weight: 680; margin: 0; }
+    .github-profile-handle { color: var(--gold); font-size: 10px; margin-top: 4px; }
+    .github-profile-bio { color: var(--muted); font-size: 10px; margin-top: 8px; }
+    .github-profile-actions { display: flex; flex-wrap: wrap; gap: 7px; margin: 14px 0 0; }
+    .github-stats { display: grid; grid-template-columns: repeat(3, 1fr); margin-top: 16px; padding-top: 14px; border-top: 1px solid rgba(218,183,104,.12); }
+    .stat { display: grid; gap: 4px; text-align: center; }
+    .stat strong { font-size: 16px; font-weight: 650; }
+    .stat span { color: var(--faint); font-size: 9px; }
+    .github-section { margin-top: 19px; }
+    .section-heading { display: flex; align-items: center; justify-content: space-between; margin: 0 2px 10px; }
+    .section-heading h2 { font-size: 12px; font-weight: 690; margin: 0; }
+    .contribution { padding: 15px; overflow: hidden; }
+    .contribution-top { display: flex; justify-content: space-between; gap: 10px; color: var(--muted); font-size: 9px; margin-bottom: 12px; }
+    .contribution-grid { display: grid; grid-auto-flow: column; grid-template-rows: repeat(7, 1fr); gap: 3px; overflow-x: auto; padding: 2px 0 5px; scrollbar-width: thin; scrollbar-color: var(--gold-dim) transparent; }
+    .contribution-cell { width: 10px; height: 10px; border-radius: 3px; border: 1px solid rgba(218,183,104,.1); background: #1d1b17; }
+    .contribution-cell.level-1 { background: #594726; }
+    .contribution-cell.level-2 { background: #96773a; }
+    .contribution-cell.level-3 { background: #c19a49; }
+    .contribution-cell.level-4 { background: #f0d078; box-shadow: 0 0 7px rgba(240,208,120,.2); }
+    .contribution-legend { display: flex; gap: 4px; align-items: center; justify-content: flex-end; color: var(--faint); font-size: 8px; margin-top: 8px; }
+    .contribution-legend .contribution-cell { width: 9px; height: 9px; }
+
+    .creator-profile { display: flex; align-items: center; gap: 12px; }
+    .creator-profile .avatar { width: 52px; height: 52px; font-size: 13px; }
+    .creator-profile-copy { min-width: 0; }
+    .creator-profile-name { margin: 0; font-size: 14px; font-weight: 690; }
+    .creator-profile-handle { color: var(--gold); font-size: 10px; margin-top: 4px; }
+    .creator-profile-bio { color: var(--muted); font-size: 10px; line-height: 1.6; margin: 13px 0; }
+    .profile-cover { height: 148px; position: relative; overflow: hidden; border-radius: 18px 18px 0 0; background: radial-gradient(ellipse at 76% 10%, rgba(241,215,152,.35), transparent 28%), radial-gradient(ellipse at 15% 110%, rgba(178,136,54,.28), transparent 42%), linear-gradient(120deg, #201c13, #151511 47%, #252116); }
+    .profile-cover::before { content: ""; position: absolute; right: 14%; top: -100px; width: 260px; height: 260px; border: 1px solid rgba(240,217,156,.29); border-radius: 50%; box-shadow: 0 0 0 22px rgba(240,217,156,.025), 0 0 0 50px rgba(240,217,156,.02), 0 0 45px rgba(215,181,109,.13); }
+    .profile-card-main { position: relative; padding: 0 18px 17px; border-top: 0; border-radius: 0 0 18px 18px; }
+    .profile-identity { display: flex; align-items: flex-end; justify-content: space-between; gap: 10px; margin-top: -35px; }
+    .profile-identity .avatar-ring { width: 77px; height: 77px; }
+    .profile-edit { margin-bottom: 4px; }
+    .profile-name { font-size: 18px; margin: 11px 0 2px; font-weight: 690; }
+    .profile-handle { color: var(--gold); font-size: 10px; }
+    .profile-bio { color: #d2ccc0; font-size: 11px; line-height: 1.55; margin: 10px 0 7px; white-space: pre-wrap; }
+    .profile-link { color: var(--gold-bright); text-decoration: none; font-size: 10px; }
+    .profile-link:hover { text-decoration: underline; }
+    .profile-stats { display: flex; gap: 19px; margin: 12px 0 2px; color: var(--muted); font-size: 10px; }
+    .profile-stats b { color: var(--white); margin-right: 3px; }
+    .profile-tabs { margin-top: 16px; }
+    .profile-posts { display: grid; gap: 10px; }
+
+    .modal-layer { position: fixed; inset: 0; z-index: 30; display: grid; place-items: center; padding: 17px; background: rgba(0,0,0,.73); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); animation: fade-in .18s ease both; }
+    @keyframes fade-in { from { opacity: 0; } to { opacity: 1; } }
+    .modal { width: min(500px, 100%); max-height: min(90vh, 780px); overflow: auto; position: relative; padding: 20px; border-color: rgba(218,183,104,.28); box-shadow: 0 25px 90px rgba(0,0,0,.68), 0 0 45px rgba(215,181,109,.055); animation: modal-in .24s var(--ease) both; }
+    @keyframes modal-in { from { opacity: .4; transform: translateY(10px) scale(.985); } to { opacity: 1; transform: none; } }
+    .modal-top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 17px; }
+    .modal-title { margin: 0; font-size: 15px; font-weight: 680; letter-spacing: -.2px; }
+    .modal-close { width: 31px; height: 31px; }
+    .compose-type { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; margin-bottom: 14px; }
+    .type-choice { display: flex; align-items: center; gap: 8px; padding: 10px; color: var(--muted); text-align: left; border: 1px solid var(--line); border-radius: 11px; background: rgba(255,255,255,.015); font-size: 10px; cursor: pointer; }
+    .type-choice.active { color: var(--gold-bright); border-color: var(--line-strong); background: rgba(218,183,104,.09); }
+    .field-label { display: block; color: var(--muted); font-size: 9px; font-weight: 650; margin: 11px 0 6px; }
+    .field, .field-select, .field-textarea { width: 100%; padding: 11px 12px; color: var(--white); border: 1px solid rgba(218,183,104,.17); border-radius: 10px; background: rgba(5,5,5,.48); font-size: 11px; }
+    .field-textarea { min-height: 106px; resize: vertical; line-height: 1.6; }
+    .field-select { appearance: auto; }
+    .field::placeholder, .field-textarea::placeholder { color: #68645b; }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; }
+    .form-note { color: var(--faint); font-size: 9px; line-height: 1.5; margin: 8px 0; }
+    .modal-submit { width: 100%; min-height: 40px; margin-top: 14px; border: 1px solid rgba(240,217,156,.47); border-radius: 11px; color: #181309; background: linear-gradient(145deg, #f0d99c, #c19b4d); box-shadow: 0 5px 20px rgba(215,181,109,.11); font-size: 11px; font-weight: 750; cursor: pointer; transition: filter .2s, transform .2s var(--ease); }
+    .modal-submit:hover { filter: brightness(1.08); transform: translateY(-1px); }
+    .toast { position: fixed; z-index: 50; left: 50%; bottom: 82px; transform: translate(-50%, 12px); max-width: calc(100% - 32px); padding: 11px 15px; color: var(--white); border: 1px solid var(--line-strong); border-radius: 12px; background: rgba(28,26,21,.96); box-shadow: 0 9px 32px rgba(0,0,0,.5); font-size: 11px; opacity: 0; pointer-events: none; transition: opacity .2s, transform .2s var(--ease); }
+    .toast.show { opacity: 1; transform: translate(-50%, 0); }
+    .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
+
+    @media (max-width: 820px) {
+      .home-layout { grid-template-columns: minmax(0, 670px); }
+      .side-column { display: none; }
+    }
+    @media (max-width: 560px) {
+      .app { width: min(100% - 22px, 520px); padding-bottom: 99px; }
+      .topbar { height: 61px; }
+      .brand-gem { width: 31px; height: 31px; border-radius: 11px; }
+      .brand-title { font-size: 13px; letter-spacing: 2px; }
+      .brand-subtitle { font-size: 8px; }
+      .topbar-actions { gap: 3px; }
+      .home-layout { padding-top: 17px; }
+      .page-heading { margin-bottom: 14px; }
+      .page-title { font-size: 25px; }
+      .live-pill { font-size: 8px; }
+      .story-section { margin-bottom: 11px; }
+      .stories { gap: 10px; margin-right: -6px; }
+      .story { width: 52px; }
+      .story-ring { width: 44px; height: 44px; }
+      .post { padding: 12px 11px 9px; border-radius: 15px; }
+      .post-text, .post-media, .repo-card { margin-left: 45px; }
+      .post-actions { margin-left: 40px; gap: 0; }
+      .post-action { min-width: 40px; padding: 0 5px; gap: 4px; font-size: 8px; }
+      .post-action svg { width: 14px; height: 14px; }
+      .post-media { height: 164px; }
+      .post-time { font-size: 9px; }
+      .handle { font-size: 9px; }
+      .search-layout, .github-layout, .profile-layout { padding-top: 19px; }
+      .search-results { grid-template-columns: 1fr; }
+      .github-profile-card { padding: 14px; }
+      .github-profile-actions { gap: 6px; }
+      .outline-button, .open-link { min-height: 32px; padding: 0 9px; font-size: 8px; }
+      .repo-row { padding: 11px; gap: 8px; }
+      .repo-row-actions { flex-direction: column; align-items: stretch; }
+      .repo-row-actions .open-link { min-width: 62px; }
+      .profile-cover { height: 124px; }
+      .profile-card-main { padding: 0 13px 14px; }
+      .profile-stats { gap: 12px; }
+      .modal-layer { padding: 10px; }
+      .modal { padding: 16px; border-radius: 16px; }
+      .comment-list, .comment-form { margin-left: 44px; }
+      .toast { bottom: 78px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+    }
+  </style>
+  <style id="liquid-glass-theme">
+    :root {
+      color-scheme: light;
+      --bg: #f5f2fa;
+      --surface: rgba(255,255,255,.58);
+      --surface-solid: #fff;
+      --surface-soft: rgba(255,255,255,.42);
+      --line: rgba(77,83,105,.14);
+      --line-strong: rgba(77,83,105,.24);
+      --gold: #e85aaf;
+      --gold-bright: #16161d;
+      --gold-dim: #b7c8e8;
+      --white: #18181e;
+      --muted: #777985;
+      --faint: #9698a3;
+      --red: #e83f79;
+      --green: #559c78;
+      --radius: 22px;
+      --ease: cubic-bezier(.2,.8,.2,1);
+    }
+    html { background: #e9edf4; }
+    body {
+      color-scheme: light; color: #18181e; background: radial-gradient(ellipse at 12% 8%, #f8dfee 0, transparent 40%),
+        radial-gradient(ellipse at 90% 86%, #d9efff 0, transparent 38%), #edf0f7;
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", sans-serif;
+    }
+    body .app {
+      width: min(1120px,100%); min-height: 100vh; margin: 0 auto; padding: 12px 18px 112px;
+      overflow: hidden; color: #18181e;
+      background: linear-gradient(145deg, #f8e3ee 0%, #f7f6fc 46%, #e1f3ff 100%);
+      border: 0; border-radius: 0; box-shadow: none;
+    }
+    body .glass {
+      border: 1px solid rgba(255,255,255,.72); border-radius: 20px;
+      color: #18181e; background: rgba(255,255,255,.48);
+      box-shadow: 0 10px 32px rgba(83,92,120,.075), inset 0 1px 0 rgba(255,255,255,.82);
+      backdrop-filter: blur(24px) saturate(145%); -webkit-backdrop-filter: blur(24px) saturate(145%);
+    }
+    body .topbar {
+      height: 58px; position: sticky; z-index: 15; top: 10px;
+      display: grid; grid-template-columns: 48px minmax(0,1fr) 48px; gap: 12px;
+      align-items: center; margin: 4px auto 18px; border: 0;
+    }
+    body .round-control {
+      width: 48px; height: 48px; display: grid; place-items: center; padding: 0;
+      color: #17171d; border: 1px solid rgba(255,255,255,.85); border-radius: 50%;
+      background: rgba(255,255,255,.66); box-shadow: 0 7px 22px rgba(94,103,127,.09), inset 0 1px 0 #fff;
+      backdrop-filter: blur(22px); -webkit-backdrop-filter: blur(22px);
+      cursor: pointer; transition: transform .2s var(--ease), background .2s;
+    }
+    body .round-control:hover { transform: translateY(-1px); background: rgba(255,255,255,.84); }
+    body .topbar-center {
+      height: 48px; min-width: 0; display: flex; align-items: center; justify-content: center; gap: 12px;
+      padding: 0 17px; color: #19191e; border: 1px solid rgba(255,255,255,.85); border-radius: 28px;
+      background: rgba(255,255,255,.54); box-shadow: 0 7px 24px rgba(94,103,127,.065), inset 0 1px 0 #fff;
+      backdrop-filter: blur(24px); -webkit-backdrop-filter: blur(24px); cursor: pointer;
+    }
+    body .brand-title { color: #17171c; font-size: 15px; font-weight: 720; letter-spacing: -.3px; white-space: nowrap; }
+    body .center-divider { width: 1px; height: 22px; background: rgba(31,32,39,.2); }
+    body .brand-subtitle { display: block; margin: 0; color: #8a8b94; font-size: 14px; font-weight: 450; letter-spacing: 0; text-transform: none; white-space: nowrap; }
+    body .topbar-actions, body .brand-gem { display: none; }
+    body .home-layout { width: min(925px,100%); grid-template-columns: minmax(0,620px) 245px; gap: 25px; margin: 0 auto; padding-top: 0; }
+    body .home-layout .page-heading { display: none; }
+    body .feed-column { min-width: 0; }
+    body .story-section { margin: 0 0 8px; }
+    body .section-label { margin: 0 0 5px 58px; color: #8c8d96; font-size: 9px; letter-spacing: .45px; text-transform: none; }
+    body .stories { gap: 11px; margin-left: 52px; padding: 2px 0 9px; }
+    body .story { width: 46px; gap: 4px; }
+    body .story-ring { width: 39px; height: 39px; padding: 2px; border: 1px solid #fff; background: linear-gradient(140deg,#ed5ab2,#9a88ee 60%,#7bc6ee); box-shadow: 0 2px 8px rgba(129,99,170,.15); }
+    body .story-name { color: #72737d; font-size: 8px; }
+    body .composer-trigger { min-height: 58px; margin: 0 0 8px 60px; padding: 9px 13px; border-radius: 18px; color: #858691; text-align: left; }
+    body .composer-trigger:hover { border-color: rgba(255,255,255,.95); transform: translateY(-1px); }
+    body .composer-trigger > .avatar { width: 31px; height: 31px; border: 0; box-shadow: none; }
+    body .composer-prompt { font-size: 11px; }
+    body .composer-plus { width: 30px; height: 30px; color: #272731; border-radius: 50%; background: rgba(255,255,255,.72); box-shadow: none; }
+    body .feed-tabs { gap: 22px; margin: 0 0 2px 60px; border-bottom-color: rgba(77,83,105,.12); }
+    body .feed-tab { padding: 8px 1px 10px; color: #8b8c96; border-bottom-width: 2px; font-size: 11px; }
+    body .feed-tab.active { color: #17171d; border-bottom-color: #17171d; }
+    body .post-list { display: block; }
+    body .post {
+      position: relative; display: grid; grid-template-columns: 48px minmax(0,1fr); gap: 10px;
+      padding: 13px 0 16px; border: 0 !important; border-radius: 0; background: transparent !important;
+      box-shadow: none !important; animation: page-in .28s var(--ease) both;
+    }
+    body .post-rail { position: relative; display: flex; justify-content: center; min-height: 100%; }
+    body .post-rail::after {
+      content: ""; position: absolute; z-index: 0; top: 47px; bottom: -16px; left: 50%;
+      width: 2px; transform: translateX(-50%);
+      background: linear-gradient(180deg,rgba(169,171,186,.38),rgba(169,171,186,.12));
+    }
+    body .post:last-child .post-rail::after { display: none; }
+    body .post-avatar-button { position: relative; z-index: 1; align-self: start; padding: 0; border: 0; border-radius: 50%; background: transparent; cursor: pointer; }
+    body .post-avatar-button .avatar { width: 44px; height: 44px; border: 0; box-shadow: none; font-size: 15px; }
+    body .avatar { color: #fff; background: #17171b; border-color: rgba(255,255,255,.6); }
+    body .avatar-me { color: #fff; background: #111116; }
+    body .avatar-maya { color: #fff; background: linear-gradient(145deg,#ec32a9,#b41382); }
+    body .avatar-theo { color: #fff; background: linear-gradient(145deg,#5b8ee7,#3558a0); }
+    body .avatar-jules { color: #fff; background: linear-gradient(145deg,#ea9b42,#bf603b); }
+    body .avatar-rin { color: #fff; background: linear-gradient(145deg,#a878e3,#6244a0); }
+    body .avatar-ari { color: #fff; background: linear-gradient(145deg,#58bda8,#327e91); }
+    body .avatar-sam { color: #fff; background: linear-gradient(145deg,#e85a8e,#a43876); }
+    body .avatar-lena { color: #fff; background: linear-gradient(145deg,#76a96d,#477a65); }
+    body .avatar-ring { border-color: rgba(255,255,255,.8); background: linear-gradient(145deg,#ef66bd,#8fa7f3); box-shadow: 0 2px 9px rgba(116,109,173,.14); }
+    body .avatar-ring .avatar { border-color: #fff; }
+    body .story-ring .avatar { border: 0; }
+    body .post-story-plus { position: absolute; z-index: 2; right: -3px; bottom: -1px; width: 18px; height: 18px; display: grid; place-items: center; border: 2px solid #f5f2fa; border-radius: 50%; color: #17171d; background: #fff; font-size: 15px; line-height: 1; font-weight: 600; box-shadow: 0 1px 4px rgba(20,20,30,.16); }
+    body .post-content { min-width: 0; }
+    body .post-head { display: flex; align-items: center; gap: 8px; }
+    body .post-meta { min-width: 0; flex: 1; padding: 0; }
+    body .author-line { gap: 7px; }
+    body .author-name { color: #17171d; font-size: 13px; font-weight: 680; }
+    body .author-name:hover { color: #667ac7; }
+    body .handle { display: none; }
+    body .post-time { color: #888a95; font-size: 11px; }
+    body .post-time::before { display: none; }
+    body .verified { width: 15px; height: 15px; margin-left: 3px; color: #fff; background: #2698e6; }
+    body .verified svg { width: 9px; height: 9px; }
+    body .post-head > .icon-button { width: 30px !important; height: 30px !important; color: #858691; }
+    body .post-text { margin: 7px 0 0; color: #1c1c22; font-size: 15px; line-height: 1.5; letter-spacing: -.1px; white-space: pre-wrap; overflow-wrap: anywhere; }
+    body .post-media {
+      height: auto; aspect-ratio: 1.64; position: relative; overflow: hidden; margin: 13px 0 3px;
+      border: 1px solid rgba(255,255,255,.78); border-radius: 20px;
+      background: linear-gradient(137deg,#ffe24d 0%,#ffb13c 32%,#ff633f 63%,#ef3c7d 82%,#984be7 100%);
+      box-shadow: 0 8px 22px rgba(222,94,123,.12);
+    }
+    body .post-media::before { content: ""; position: absolute; width: min(154px,28vw); height: min(154px,28vw); left: 50%; top: 30%; transform: translateX(-50%); border: 7px solid rgba(255,255,255,.94); border-radius: 8px; background: linear-gradient(#7777a7 0 42%,#fdad48 43% 65%,#f48255 66%); box-shadow: 0 5px 20px rgba(86,57,79,.16); }
+    body .post-media::after { content: ""; position: absolute; width: 37px; height: 37px; left: calc(50% - 18px); top: calc(30% + 61px); border-radius: 50%; background: #ffe568; box-shadow: 0 0 22px rgba(255,232,114,.9); }
+    body .media-center { position: absolute; z-index: 1; top: 30%; left: 50%; width: min(142px,26vw); height: min(142px,26vw); transform: translateX(-50%); }
+    body .media-center svg { width: 100%; height: 100%; }
+    body .media-caption { left: 15px; bottom: 14px; }
+    body .media-kicker, body .media-subtitle { display: none; }
+    body .media-title { display: inline-flex; margin: 0; padding: 7px 12px; border: 1px solid rgba(255,255,255,.55); border-radius: 18px; color: #fff; background: rgba(80,51,84,.18); font-size: 12px; letter-spacing: 0; font-weight: 500; backdrop-filter: blur(8px); }
+    body .repo-card { margin: 13px 0 3px; padding: 14px; border: 1px solid rgba(100,111,145,.12); border-radius: 15px; background: rgba(255,255,255,.58); box-shadow: 0 5px 15px rgba(78,89,120,.06); }
+    body .repo-title, body .repo-card .repo-icon { color: #4d66aa; }
+    body .repo-description { color: #696b76; }
+    body .repo-stats { color: #7d7e87; }
+    body .post-actions { display: flex; gap: 11px; align-items: center; margin: 9px 0 0; }
+    body .post-action { width: 34px; min-width: 34px; height: 34px; padding: 0; color: #191920; border: 0; border-radius: 50%; background: transparent; }
+    body .post-action:hover { color: #4e5e9d; background: rgba(255,255,255,.52); }
+    body .post-action.liked { color: #e64575; }
+    body .post-action.reposted, body .post-action.saved { color: #567fb7; }
+    body .post-action span { display: none; }
+    body .post-action svg { width: 24px; height: 24px; }
+    body .post-action.share-action { min-width: 34px; margin-left: 0; }
+    body .post-summary { margin: 2px 0 0; color: #878994; font-size: 12px; line-height: 1.4; }
+    body .comment-list, body .comment-form { margin-left: 0; }
+    body .comment-list { border-top-color: rgba(70,74,94,.12); }
+    body .comment-form input { color: #21212a; border-color: rgba(89,96,123,.18); background: rgba(255,255,255,.6); }
+    body .comment-form button { color: #32384a; border-color: rgba(89,96,123,.2); background: rgba(255,255,255,.58); }
+    body .side-column { padding-top: 6px; }
+    body .side-card { border-color: rgba(255,255,255,.78); background: rgba(255,255,255,.45); box-shadow: 0 7px 25px rgba(77,91,125,.065); }
+    body .side-title, body .side-card-title { color: #22232a; }
+    body .side-subtitle, body .trend-meta, body .trend-count, body .creator-handle, body .side-footer { color: #82848e; }
+    body .trend-name, body .subtle-link { color: #4b64a3; }
+    body .trend-item { border-top-color: rgba(75,81,104,.11); }
+    body .creator-name { color: #24242b; }
+    body .follow-button { color: #3c599b; border-color: rgba(84,101,149,.24); background: rgba(255,255,255,.56); }
+    body .follow-button.following { color: #81838d; border-color: rgba(90,95,111,.18); background: rgba(255,255,255,.3); }
+    body .page-title { color: #1a1a20; }
+    body .page-description, body .eyebrow { color: #777985; }
+    body .search-box, body .search-result, body .github-profile-card, body .contribution, body .repo-row, body .profile-card-main {
+      border-color: rgba(255,255,255,.75); background: rgba(255,255,255,.52); box-shadow: 0 8px 24px rgba(81,89,115,.07), inset 0 1px 0 #fff;
+    }
+    body .search-box input, body .field, body .field-select, body .field-textarea { color: #202027; background: rgba(255,255,255,.64); border-color: rgba(79,86,109,.18); }
+    body .search-box input::placeholder, body .field::placeholder, body .field-textarea::placeholder { color: #9697a1; }
+    body .search-count, body .search-result-text, body .repo-row-desc, body .repo-row-stats, body .profile-bio, body .github-profile-bio { color: #777985; }
+    body .repo-row-title, body .github-profile-handle, body .profile-handle, body .profile-link { color: #536da9; }
+    body .open-link, body .outline-button, body .star-button { color: #354c81; border-color: rgba(73,91,140,.22); background: rgba(255,255,255,.58); }
+    body .open-link:hover, body .outline-button:hover, body .star-button:hover, body .star-button.starred { color: #273e74; background: rgba(255,255,255,.9); }
+    body .github-profile-name, body .stat strong, body .section-heading h2, body .profile-name { color: #202027; }
+    body .stat span, body .contribution-top, body .contribution-legend { color: #7e808b; }
+    body .contribution-cell { border-color: rgba(85,101,138,.08); background: #e7eaf3; }
+    body .contribution-cell.level-1 { background: #d7cdf2; }
+    body .contribution-cell.level-2 { background: #b9c9f3; }
+    body .contribution-cell.level-3 { background: #8fa9e7; }
+    body .contribution-cell.level-4 { background: #e971b9; box-shadow: 0 0 6px rgba(233,113,185,.2); }
+    body .profile-cover { background: radial-gradient(ellipse at 75% 4%,rgba(244,181,224,.8),transparent 33%),linear-gradient(125deg,#f7d8ec,#e7edff 58%,#d1efff); }
+    body .profile-cover::before { border-color: rgba(255,255,255,.48); box-shadow: 0 0 0 22px rgba(255,255,255,.13),0 0 0 50px rgba(255,255,255,.1); }
+    body .profile-stats, body .profile-stats b { color: #6f717b; }
+    body .profile-tabs { border-bottom-color: rgba(72,79,103,.13); }
+    body .profile-tab { color: #868893; }
+    body .profile-tab.active { color: #252630; border-bottom-color: #252630; }
+    body .modal-layer { background: rgba(68,73,93,.22); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); }
+    body .modal { border-color: rgba(255,255,255,.82); background: rgba(255,255,255,.78); box-shadow: 0 25px 80px rgba(75,80,103,.2),inset 0 1px 0 #fff; }
+    body .modal-title, body .creator-profile-name { color: #202027; }
+    body .menu-links { display: grid; gap: 7px; }
+    body .menu-link { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 13px; color: #292a32; text-align: left; border: 1px solid rgba(78,86,111,.12); border-radius: 13px; background: rgba(255,255,255,.55); font-size: 11px; cursor: pointer; }
+    body .menu-link:hover { background: rgba(255,255,255,.9); }
+    body .menu-link span { color: #888a94; font-size: 9px; }
+    body .type-choice { color: #737681; border-color: rgba(74,82,108,.14); background: rgba(255,255,255,.43); }
+    body .type-choice.active { color: #314c86; border-color: rgba(81,100,154,.25); background: rgba(255,255,255,.82); }
+    body .field-label, body .form-note, body .creator-profile-bio { color: #747681; }
+    body .modal-submit { color: #fff; border: 1px solid rgba(83,99,151,.15); background: linear-gradient(115deg,#db58ac,#8d91e9 55%,#64b5df); box-shadow: 0 6px 18px rgba(144,105,183,.2); }
+    body .toast { color: #282832; border-color: rgba(255,255,255,.8); background: rgba(255,255,255,.83); box-shadow: 0 9px 32px rgba(85,91,115,.19); backdrop-filter: blur(20px); }
+    body .empty-state { color: #797b86; }
+    body .empty-state strong { color: #25252c; }
+    body .github-search { display: flex; align-items: center; gap: 10px; padding: 0 13px; margin: 15px 0 2px; }
+    body .github-search > svg { flex: 0 0 auto; color: #777985; }
+    body .github-search input { flex: 1; min-width: 0; height: 46px; color: #202027; border: 0; outline: 0; background: transparent; font-size: 12px; }
+    body .github-search input::placeholder { color: #9697a1; }
+    body .github-search-button { min-height: 32px; padding: 0 11px; color: #fff; border: 0; border-radius: 11px; background: linear-gradient(115deg,#db58ac,#798be1); font-size: 10px; font-weight: 650; cursor: pointer; }
+    body .api-status { min-height: 18px; margin: 7px 3px 11px; color: #7d7f89; font-size: 10px; line-height: 1.45; }
+    body .api-status.loading::before { content: ""; width: 10px; height: 10px; display: inline-block; margin-right: 7px; border: 1.5px solid rgba(91,108,162,.22); border-top-color: #6c7fce; border-radius: 50%; vertical-align: -1px; animation: spin .7s linear infinite; }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    body .bottom-nav {
+      position: fixed; z-index: 25; left: 50%; bottom: max(13px,env(safe-area-inset-bottom)); transform: translateX(-50%);
+      width: min(500px,calc(100% - 28px)); display: grid; grid-template-columns: repeat(5,minmax(0,1fr)); gap: 3px;
+      padding: 7px 8px; border: 1px solid rgba(255,255,255,.86); border-radius: 34px;
+      color: #747680; background: rgba(255,255,255,.64); box-shadow: 0 12px 36px rgba(73,82,112,.16),inset 0 1px 0 #fff;
+      backdrop-filter: blur(26px) saturate(155%); -webkit-backdrop-filter: blur(26px) saturate(155%);
+    }
+    body .nav-item { min-width: 0; min-height: 55px; position: relative; gap: 3px; padding: 4px 2px; color: #858791; border: 0; border-radius: 26px; background: transparent; }
+    body .nav-item span { max-width: 100%; overflow: hidden; color: inherit; font-size: 8px; font-weight: 560; }
+    body .nav-item.active { color: #111116; background: rgba(98,102,118,.12); }
+    body .nav-item.create-nav { color: #777985; }
+    body .nav-item.create-nav span { color: inherit; }
+    body .create-glyph { width: 30px; height: 28px; display: grid; place-items: center; color: #626671; border: 0; border-radius: 0; background: transparent; box-shadow: none; }
+    body .create-nav.active { color: #16161d; }
+    body .activity-badge { position: absolute; top: 1px; left: calc(50% + 5px); min-width: 15px; height: 15px; padding: 0 4px; display: grid; place-items: center; border: 1.5px solid rgba(255,255,255,.9); border-radius: 9px; color: #fff; background: #ed4e67; font-size: 8px; font-style: normal; font-weight: 700; }
+    body .search-layout, body .github-layout, body .profile-layout { width: min(700px,100%); padding-top: 10px; }
+    body .profile-layout { margin: 0 auto; }
+    body .creator-row { border-top-color: rgba(76,84,108,.1); }
+    body .post-summary, body .api-status { font-variant-numeric: tabular-nums; }
+    @media (min-width: 720px) {
+      body .app { width: min(1080px,calc(100% - 48px)); min-height: calc(100vh - 40px); margin: 20px auto; padding: 16px 24px 116px; border: 1px solid rgba(255,255,255,.66); border-radius: 30px; box-shadow: 0 24px 80px rgba(88,97,128,.11); }
+      body .topbar { top: 14px; margin-bottom: 22px; }
+    }
+    @media (max-width: 820px) {
+      body .home-layout { grid-template-columns: minmax(0,620px); }
+      body .side-column { display: none; }
+    }
+    @media (max-width: 560px) {
+      body .app { width: min(100%,520px); min-height: 100vh; padding: 9px 13px 104px; border: 1px solid rgba(255,255,255,.62); border-radius: 28px; background: rgba(255,255,255,.12); box-shadow: 0 16px 54px rgba(84,91,119,.09); }
+      body .topbar { top: 7px; grid-template-columns: 44px minmax(0,1fr) 44px; gap: 9px; margin: 2px auto 13px; }
+      body .round-control { width: 44px; height: 44px; }
+      body .topbar-center { height: 44px; gap: 9px; padding: 0 10px; }
+      body .brand-title { font-size: 14px; }
+      body .brand-subtitle { font-size: 13px; }
+      body .home-layout { padding-top: 0; }
+      body .section-label { margin-left: 53px; }
+      body .stories { margin-left: 48px; gap: 9px; }
+      body .story { width: 43px; }
+      body .story-ring { width: 37px; height: 37px; }
+      body .composer-trigger { margin-left: 57px; padding: 8px 10px; }
+      body .feed-tabs { margin-left: 57px; }
+      body .post { grid-template-columns: 43px minmax(0,1fr); gap: 8px; padding: 12px 0 14px; }
+      body .post-avatar-button .avatar { width: 40px; height: 40px; }
+      body .post-rail::after { top: 43px; bottom: -14px; }
+      body .post-text { font-size: 14px; }
+      body .post-media { aspect-ratio: 1.64; border-radius: 17px; }
+      body .post-media::after { top: calc(30% + 34px); }
+      body .post-actions { gap: 7px; }
+      body .post-action { width: 31px; min-width: 31px; height: 31px; }
+      body .post-action svg { width: 23px; height: 23px; }
+      body .search-layout, body .github-layout, body .profile-layout { padding-top: 8px; }
+      body .search-results { grid-template-columns: 1fr; }
+      body .repo-row { padding: 12px; }
+      body .repo-row-actions { flex-direction: row; align-items: center; }
+      body .profile-stats { gap: 12px; }
+      body .bottom-nav { width: calc(100% - 28px); bottom: max(10px,env(safe-area-inset-bottom)); }
+      body .nav-item { min-height: 53px; }
+      body .toast { bottom: 80px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <button class="round-control glass" data-action="github" aria-label="Explore public GitHub repositories">
+        <svg width="23" height="23" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.8"/><path d="M3.3 12h17.4M12 3a14.8 14.8 0 0 1 0 18M12 3a14.8 14.8 0 0 0 0 18M4.9 7.5h14.2M4.9 16.5h14.2" stroke="currentColor" stroke-width="1.5"/></svg>
+      </button>
+      <button class="topbar-center glass" data-action="home" aria-label="brand lockkk, For you">
+        <span class="brand-title">brand lockkk</span><span class="center-divider"></span><span class="brand-subtitle">For you</span>
+      </button>
+      <button class="round-control glass" data-action="menu" aria-label="Open menu">
+        <svg width="23" height="23" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 6.5h16M4 12h16M4 17.5h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      </button>
+    </header>
+
+    <main>
+      <section class="page active" id="page-home" aria-label="Home feed">
+        <div class="home-layout">
+          <div class="feed-column">
+            <div class="page-heading"><div><div class="eyebrow">The good corner</div><h1 class="page-title">Home</h1><p class="page-description">A little inspiration from your people.</p></div><div class="live-pill"><i class="live-dot"></i> your circle is here</div></div>
+            <section class="story-section" aria-label="Stories">
+              <div class="section-label"><span>Stories</span><span>Fresh perspectives</span></div>
+              <div class="stories" id="stories"></div>
+            </section>
+            <button class="composer-trigger glass" data-action="create"><span class="avatar" data-user-initials>BL</span><span class="composer-prompt">Share what you’re building...</span><span class="composer-plus"><svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span></button>
+            <div class="feed-tabs" role="tablist" aria-label="Feed filter"><button class="feed-tab active" role="tab" aria-selected="true" data-feed="for-you">For you</button><button class="feed-tab" role="tab" aria-selected="false" data-feed="following">Following</button><button class="feed-tab" role="tab" aria-selected="false" data-feed="latest">Latest</button></div>
+            <div class="post-list" id="home-posts" aria-live="polite"></div>
+          </div>
+          <aside class="side-column">
+            <section class="side-card glass"><h2 class="side-title">Creators to know <span class="side-subtitle">GOOD PEOPLE</span></h2><div id="suggestions"></div></section>
+            <section class="side-card glass"><h2 class="side-title">Making waves <span class="side-subtitle">AROUND HERE</span></h2><button class="trend-item" data-action="search-tag" data-search-tag="open source"><span class="trend-meta">Open source · 2.4k notes</span><span class="trend-name">#buildinpublic</span><span class="trend-count">People sharing the messy middle.</span></button><button class="trend-item" data-action="search-tag" data-search-tag="small tools"><span class="trend-meta">Makers · 842 notes</span><span class="trend-name">Small tools, big joy</span><span class="trend-count">A good week for tiny launches.</span></button><button class="trend-item" data-action="search-tag" data-search-tag="design"><span class="trend-meta">Design · 618 notes</span><span class="trend-name">#indiehackers</span><span class="trend-count">Making things on your own terms.</span></button></section>
+            <div class="side-footer"><a href="#" data-action="about">About</a><a href="#" data-action="about">Community</a><a href="#" data-action="about">Privacy</a><br>© 2025 GITTHREAD · Made for the makers.</div>
+          </aside>
+        </div>
+      </section>
+
+      <section class="page" id="page-search" aria-label="Search">
+        <div class="search-layout">
+          <div class="page-heading"><div><div class="eyebrow">Find your people</div><h1 class="page-title">Search</h1><p class="page-description">Good work has a way of finding its people.</p></div></div>
+          <label class="search-box glass"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.3" stroke="currentColor" stroke-width="1.7"/><path d="m15.5 15.5 4 4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg><input id="search-input" type="search" placeholder="Search people, repos, and ideas..." aria-label="Search people and repositories"><span class="search-count" id="search-count">Explore</span></label>
+          <div class="section-heading"><h2 id="search-heading">A few people to start with</h2><span class="side-subtitle">CREATORS</span></div>
+          <div class="search-results" id="search-results"></div>
+        </div>
+      </section>
+
+      <section class="page" id="page-create" aria-label="Create a post">
+        <div class="search-layout">
+          <div class="page-heading"><div><div class="eyebrow">Put it out there</div><h1 class="page-title">Create</h1><p class="page-description">Share a thought, a project, or a little progress.</p></div></div>
+          <div class="glass" style="padding:18px">
+            <form id="create-form">
+              <div class="compose-type" role="group" aria-label="Post type"><button class="type-choice active" type="button" data-post-type="normal"><svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M5 6h14M5 12h10M5 18h7" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>Normal post</button><button class="type-choice" type="button" data-post-type="repo"><svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M8 3H5a2 2 0 0 0-2 2v3M16 3h3a2 2 0 0 1 2 2v3M8 21H5a2 2 0 0 1-2-2v-3m13 5h3a2 2 0 0 0 2-2v-3M8 12h8" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>GitHub repo</button></div>
+              <label class="field-label" for="create-text">Your post</label><textarea class="field-textarea" id="create-text" maxlength="500" placeholder="What are you working on? The first draft counts..." required></textarea>
+              <div id="repo-fields" hidden>
+                <label class="field-label" for="repo-name">Repository name</label><input class="field" id="repo-name" maxlength="70" placeholder="your-project">
+                <label class="field-label" for="repo-description">What does it do?</label><input class="field" id="repo-description" maxlength="180" placeholder="A short, lovely description">
+                <div class="form-row"><div><label class="field-label" for="repo-language">Language</label><select class="field-select" id="repo-language"><option>JavaScript</option><option>Python</option><option>Lua</option><option>HTML</option></select></div><div><label class="field-label" for="repo-stars">Stars</label><input class="field" id="repo-stars" type="number" min="0" max="999999" value="0"></div></div>
+              </div>
+              <p class="form-note">Your post stays right here in your browser. No account, no backend — just your corner of the internet.</p>
+              <button class="modal-submit" type="submit">Publish to GITTHREAD</button>
+            </form>
+          </div>
+        </div>
+      </section>
+
+      <section class="page" id="page-github" aria-label="GitHub">
+        <div class="github-layout">
+          <div class="page-heading"><div><div class="eyebrow">Explore in the open</div><h1 class="page-title">GitHub</h1><p class="page-description">Discover public projects, no account needed.</p></div></div>
+          <form class="github-search glass" id="github-search-form">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.3" stroke="currentColor" stroke-width="1.7"/><path d="m15.5 15.5 4 4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+            <input id="github-repo-query" type="search" maxlength="100" placeholder="Search public repositories..." aria-label="Search public GitHub repositories" required>
+            <button type="submit" class="github-search-button">Find repos</button>
+          </form>
+          <p class="api-status" id="github-search-status" role="status">Search GitHub’s public repo directory. Your featured repos work offline too.</p>
+          <section class="github-section" id="github-search-section" hidden><div class="section-heading"><h2 id="github-results-title">GitHub results</h2><span class="side-subtitle">PUBLIC REPOSITORIES</span></div><div class="repo-list" id="github-results"></div></section>
+          <div class="github-profile-card glass" id="github-profile-card"></div>
+          <section class="github-section"><div class="section-heading"><h2>Contribution rhythm</h2><span class="side-subtitle">A YEAR OF LITTLE WINS</span></div><div class="contribution glass"><div class="contribution-top"><span id="contribution-total"></span><span>Less → more</span></div><div class="contribution-grid" id="contribution-grid" aria-label="Contribution activity over the past year"></div><div class="contribution-legend"><span>Less</span><i class="contribution-cell"></i><i class="contribution-cell level-1"></i><i class="contribution-cell level-2"></i><i class="contribution-cell level-3"></i><i class="contribution-cell level-4"></i><span>More</span></div></div></section>
+          <section class="github-section"><div class="section-heading"><h2>My repositories</h2><span class="side-subtitle">4 PROJECTS</span></div><div class="repo-list" id="my-repositories"></div></section>
+          <section class="github-section"><div class="section-heading"><h2>Trending repos</h2><span class="side-subtitle">MAKER FAVORITES</span></div><div class="repo-list" id="trending-repositories"></div></section>
+        </div>
+      </section>
+
+      <section class="page" id="page-profile" aria-label="Profile">
+        <div class="profile-layout" id="profile-content"></div>
+      </section>
+    </main>
+  </div>
+
+  <nav class="bottom-nav glass" aria-label="Main navigation">
+    <button class="nav-item active" data-page="home" aria-label="Home"><svg width="23" height="23" viewBox="0 0 24 24" fill="none"><path d="m3.5 10 8.5-7 8.5 7v9.5a1 1 0 0 1-1 1h-5.2v-6.2h-4.6v6.2H4.5a1 1 0 0 1-1-1V10Z" stroke="currentColor" stroke-width="1.65" stroke-linejoin="round"/></svg><span>Home</span></button>
+    <button class="nav-item" data-page="search" aria-label="Search"><svg width="23" height="23" viewBox="0 0 24 24" fill="none"><circle cx="10.8" cy="10.8" r="6.3" stroke="currentColor" stroke-width="1.65"/><path d="m15.5 15.5 4 4" stroke="currentColor" stroke-width="1.65" stroke-linecap="round"/></svg><span>Search</span></button>
+    <button class="nav-item create-nav" data-page="create" aria-label="Create post"><i class="create-glyph"><svg width="23" height="23" viewBox="0 0 24 24" fill="none"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></i><span>Create</span></button>
+    <button class="nav-item activity-nav" data-action="notifications" aria-label="Activity, 3 new"><svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M20.8 8.8c0 4.4-8.8 10.2-8.8 10.2S3.2 13.2 3.2 8.8a4.5 4.5 0 0 1 8.8-1.3 4.5 4.5 0 0 1 8.8 1.3Z" stroke="currentColor" stroke-width="1.65" stroke-linejoin="round"/></svg><i class="activity-badge">3</i><span>Activity</span></button>
+    <button class="nav-item" data-page="profile" aria-label="Profile"><svg width="23" height="23" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="8" r="3.5" stroke="currentColor" stroke-width="1.65"/><path d="M4.5 20a7.5 7.5 0 0 1 15 0" stroke="currentColor" stroke-width="1.65" stroke-linecap="round"/></svg><span>Profile</span></button>
+  </nav>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <div id="modal-root"></div>
+
+  <script>
+    (() => {
+      "use strict";
+      const $ = (selector, root = document) => root.querySelector(selector);
+      const $$ = (selector, root = document) => Array.from(root.querySelectorAll(selector));
+      const escapeHTML = value => String(value).replace(/[&<>"']/g, char => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[char]));
+      const cleanHandle = value => String(value || "").replace(/^@+/, "").replace(/[^a-zA-Z0-9_-]/g, "").slice(0, 24) || "bylockkk";
+      const defaultProfile = { name: "bylockkk", handle: "bylockkk", bio: "I build games and websites", avatarColor: "#111116", link: "github.com/bylockkk" };
+      const people = {
+        maya: { name: "Maya Chen", handle: "@mayamakes", initials: "MC", avatar: "avatar-maya", bio: "Design engineer making the web feel a little more like home. Sharing the little details and the in-between.", followed: true },
+        theo: { name: "Theo Brooks", handle: "@theobuilds", initials: "TB", avatar: "avatar-theo", bio: "Indie maker building small things for people who care. Currently shipping something new.", followed: true },
+        jules: { name: "Jules Rivera", handle: "@jules.codes", initials: "JR", avatar: "avatar-jules", bio: "Open source maintainer. I like clean diffs, kind communities, and extremely good coffee.", followed: true },
+        rin: { name: "Rin Okafor", handle: "@rinwrites", initials: "RO", avatar: "avatar-rin", bio: "Writer and product person. Collecting useful questions and sentences worth keeping.", followed: false },
+        ari: { name: "Ari Patel", handle: "@aripixels", initials: "AP", avatar: "avatar-ari", bio: "Product designer who draws first and asks questions later. Currently designing in the open.", followed: false },
+        sam: { name: "Sam Rivera", handle: "@samandcode", initials: "SR", avatar: "avatar-sam", bio: "Frontend developer, weekend gardener, and champion of the 20-minute side project.", followed: false },
+        lena: { name: "Lena Park", handle: "@lenapark", initials: "LP", avatar: "avatar-lena", bio: "Making collaborative software at the speed of trust. Here for the little wins.", followed: true }
+      };
+      const myRepos = [
+        { name: "Don't-Get-Caught-Game", slug: "bylockkk/Dont-Get-Caught-Game", description: "A fast little stealth game about timing, patience, and not getting caught.", language: "Lua", stars: 248, forks: 37, own: true },
+        { name: "Lock-Arena", slug: "bylockkk/Lock-Arena", description: "A tiny arena game with big energy. Built for friends and friendly rivalries.", language: "JavaScript", stars: 184, forks: 22, own: true },
+        { name: "brandlockkk", slug: "bylockkk/brandlockkk", description: "A home for visual experiments, brand systems, and bits of the process.", language: "HTML", stars: 96, forks: 11, own: true },
+        { name: "Pocket-Gizmo", slug: "bylockkk/Pocket-Gizmo", description: "Useful little utilities that fit right in your pocket.", language: "Python", stars: 73, forks: 9, own: true }
+      ];
+      const trendingRepos = [
+        { name: "tiny-ship", slug: "sarahdev/tiny-ship", description: "A minimal launch checklist for indie makers who'd rather build than plan.", language: "JavaScript", stars: 1824, forks: 118 },
+        { name: "soft-focus", slug: "julescodes/soft-focus", description: "A gentle focus timer for people who forget to take their break.", language: "Python", stars: 931, forks: 67 },
+        { name: "pixel-garden", slug: "mayachen/pixel-garden", description: "Grow a tiny pixel garden while you work through your open tabs.", language: "HTML", stars: 672, forks: 51 }
+      ];
+      const starterPosts = [
+        { id: "seed-0", author: "me", time: "8m", text: "A little progress on Pocket-Gizmo today. Nothing flashy — just making one useful thing a little more delightful. 💛", likes: 34, comments: 5, reposts: 3, liked: false, reposted: false, saved: false, media: false, repo: { name: "Pocket-Gizmo", slug: "bylockkk/Pocket-Gizmo", description: "Useful little utilities that fit right in your pocket.", language: "Python", stars: 73 }, commentList: [] },
+        { id: "seed-1", author: "maya", time: "12m", text: "A tiny reminder from my morning walk: you don’t have to turn every hobby into a side project. Sometimes the thing can just be a thing. 🌱", likes: 128, comments: 14, reposts: 9, liked: false, reposted: false, saved: false, media: true, repo: null, commentList: [] },
+        { id: "seed-2", author: "theo", time: "38m", text: "shipped the smallest possible version of my idea instead of the perfect version I’ve been designing in my head for 6 months\n\nit took one afternoon. turns out \"done\" is a pretty good feature.", likes: 84, comments: 21, reposts: 12, liked: true, reposted: false, saved: false, media: true, repo: null, commentList: [] },
+        { id: "seed-3", author: "jules", time: "1h", text: "Things I wish I knew before my first open source contribution:\n\n→ You don’t need to be an expert\n→ Asking a question is a contribution\n→ Maintainers are just people with a tab problem\n\nPick a tiny issue. Say hello. You belong here.", likes: 312, comments: 37, reposts: 68, liked: false, reposted: false, saved: true, media: false, repo: { name: "friendly-first-pr", slug: "julescodes/friendly-first-pr", description: "A welcoming collection of beginner-friendly issues and contribution guides.", language: "JavaScript", stars: 1480 }, commentList: [] },
+        { id: "seed-4", author: "lena", time: "2h", text: "The best collaboration tool is still a team that assumes good intent. All the software in the world can’t replace a little generosity.", likes: 67, comments: 8, reposts: 11, liked: false, reposted: false, saved: false, media: false, repo: null, commentList: [] },
+        { id: "seed-5", author: "rin", time: "3h", text: "What’s one small thing you learned this week that made your work easier? Mine: naming the empty state before building the happy path. Completely changed how I think about a feature.", likes: 49, comments: 26, reposts: 4, liked: false, reposted: false, saved: false, media: false, repo: null, commentList: [] },
+        { id: "seed-6", author: "ari", time: "4h", text: "A little peek at the shapes and colors on my desk today. Sometimes it’s nice to make something with no brief, no metrics, and absolutely no meetings.", likes: 103, comments: 12, reposts: 18, liked: false, reposted: false, saved: false, media: true, repo: null, commentList: [] }
+      ];
+      const storageKey = "gitthread-luxury-v1";
+      let state = { profile: Object.assign({}, defaultProfile), posts: starterPosts, following: Object.keys(people).filter(id => people[id].followed), starred: [], ownFollowed: false, githubResults: [] };
+      let activePage = "home", feedFilter = "for-you", profileTab = "posts", searchQuery = "", postType = "normal", openComments = new Set(), toastTimer = 0;
+
+      function loadState() {
+        try {
+          const stored = JSON.parse(localStorage.getItem(storageKey) || "null");
+          if (!stored || typeof stored !== "object") { saveState(); return; }
+          if (stored.profile && typeof stored.profile === "object") state.profile = Object.assign({}, defaultProfile, stored.profile);
+          if (Array.isArray(stored.posts)) state.posts = stored.posts;
+          if (Array.isArray(stored.following)) state.following = stored.following.filter(id => people[id]);
+          if (Array.isArray(stored.starred)) state.starred = stored.starred;
+          if (Array.isArray(stored.githubResults)) state.githubResults = stored.githubResults.slice(0, 6);
+          state.ownFollowed = Boolean(stored.ownFollowed);
+          if (state.profile.avatarColor === "#705b34") state.profile.avatarColor = defaultProfile.avatarColor;
+          const featuredPhoto = state.posts.find(post => post.id === "seed-1");
+          if (featuredPhoto) featuredPhoto.media = true;
+        } catch (error) { console.warn("Saved GITTHREAD data could not be read; using the included sample content.", error); }
+      }
+      function saveState() {
+        try { localStorage.setItem(storageKey, JSON.stringify(state)); }
+        catch (error) { notify("Your browser couldn't save this change. Check local storage settings."); console.error("Could not save GITTHREAD data.", error); }
+      }
+      function notify(message) {
+        const node = $("#toast"); node.textContent = message; node.classList.add("show");
+        window.clearTimeout(toastTimer); toastTimer = window.setTimeout(() => node.classList.remove("show"), 2300);
+      }
+      function personFor(id) {
+        if (id === "me") return { name: state.profile.name, handle: "@" + cleanHandle(state.profile.handle), initials: initials(state.profile.name), avatar: "avatar-me", bio: state.profile.bio };
+        return people[id] || people.maya;
+      }
+      function initials(value) {
+        const parts = String(value || "BL").trim().split(/\s+/);
+        return (parts.length > 1 ? parts[0][0] + parts[1][0] : parts[0].slice(0, 2)).toUpperCase();
+      }
+      function avatar(person, extra = "") {
+        const custom = person.avatar === "avatar-me" ? ` style="background:linear-gradient(145deg,${escapeHTML(state.profile.avatarColor)},#17171b);border-color:rgba(255,255,255,.82)"` : "";
+        return `<span class="avatar ${escapeHTML(person.avatar || "avatar-me")} ${extra}"${custom} aria-hidden="true">${escapeHTML(person.initials)}</span>`;
+      }
+      function formatCount(number) { return Number(number) >= 1000 ? (Number(number) / 1000).toFixed(Number(number) % 1000 === 0 ? 0 : 1) + "k" : String(number); }
+      function languageClass(language) { return "language-" + String(language || "other").toLowerCase().replace(/[^a-z]/g, ""); }
+      function openExternal(url) { window.open(url, "_blank", "noopener,noreferrer"); }
+      async function copyText(text, successMessage) {
+        try {
+          if (navigator.clipboard && window.isSecureContext) await navigator.clipboard.writeText(text);
+          else {
+            const field = document.createElement("textarea"); field.value = text; field.style.position = "fixed"; field.style.opacity = "0";
+            document.body.appendChild(field); field.select();
+            const copied = document.execCommand("copy"); field.remove();
+            if (!copied) throw new Error("Clipboard access is unavailable.");
+          }
+          notify(successMessage);
+        } catch (error) { notify("Copy is unavailable here. You can select and copy the link manually."); }
+      }
+      async function sharePost(post) {
+        const content = `${personFor(post.author).name} on GITTHREAD:\n${post.text}`;
+        if (navigator.share) {
+          try { await navigator.share({ title: "GITTHREAD thread", text: content }); notify("Your thread is ready to share."); return; }
+          catch (error) { if (error && error.name === "AbortError") return; }
+        }
+        await copyText(content, "Thread text copied to share.");
+      }
+      function navigate(page) {
+        if (!["home", "search", "create", "github", "profile"].includes(page)) return;
+        activePage = page;
+        $$(".page").forEach(section => section.classList.toggle("active", section.id === "page-" + page));
+        $$(".nav-item").forEach(button => button.classList.toggle("active", button.dataset.page === page));
+        if (page === "create") $("#create-text").focus({ preventScroll: true });
+        if (page === "profile") renderProfile();
+        if (page === "search") renderSearch();
+        if (page === "github") renderGitHub();
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+      function repoCard(repo) {
+        const slug = repo.slug || "bylockkk/" + repo.name;
+        return `<a class="repo-card" href="https://github.com/${encodeURIComponent(slug).replace(/%2F/g, "/")}" target="_blank" rel="noopener noreferrer" aria-label="Open ${escapeHTML(repo.name)} on GitHub"><div class="repo-card-top"><svg class="repo-icon" width="15" height="15" viewBox="0 0 24 24" fill="none"><path d="M8 3H5a2 2 0 0 0-2 2v3M16 3h3a2 2 0 0 1 2 2v3M8 21H5a2 2 0 0 1-2-2v-3m13 5h3a2 2 0 0 0 2-2v-3M8 12h8" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg><span class="repo-title">${escapeHTML(repo.name)}</span><svg style="margin-left:auto;color:var(--faint)" width="13" height="13" viewBox="0 0 24 24" fill="none"><path d="M7 17 17 7M7 7h10v10" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></div><p class="repo-description">${escapeHTML(repo.description)}</p><div class="repo-stats"><span><i class="language-dot ${languageClass(repo.language)}"></i>${escapeHTML(repo.language)}</span><span>☆ ${formatCount(repo.stars)} stars</span></div></a>`;
+      }
+      function postHTML(post) {
+        const person = personFor(post.author);
+        const comments = Array.isArray(post.commentList) ? post.commentList : [];
+        const commentRows = openComments.has(post.id) ? `<div class="comment-list">${comments.map(comment => `<div class="comment">${avatar(personFor(comment.author))}<span><b>${escapeHTML(personFor(comment.author).name)}</b>${escapeHTML(comment.text)}</span></div>`).join("")}${comments.length ? "" : '<span class="form-note">Be the first to add a thoughtful note.</span>'}</div><form class="comment-form" data-comment-form="${escapeHTML(post.id)}"><input name="comment" maxlength="240" required placeholder="Leave a kind comment..." aria-label="Write a comment"><button type="submit">Send</button></form>` : "";
+        const storyBadge = post.author === "maya" ? '<span class="post-story-plus" aria-hidden="true">+</span>' : "";
+        const media = post.media ? '<div class="post-media" role="img" aria-label="Colorful Big Sur sunset artwork"><div class="media-center" aria-hidden="true"><svg viewBox="0 0 56 56" fill="none"><path d="M8 36h40M14 36a14 14 0 0 1 28 0" stroke="#fff4d8" stroke-width="2.5" stroke-linecap="round"/><path d="M28 10v5M12 18l4 4m28-4-4 4M6 29h5m34 0h5" stroke="#fff4d8" stroke-width="2" stroke-linecap="round"/></svg></div><div class="media-caption"><span class="media-title">Big Sur, California</span></div></div>' : "";
+        return `<article class="post" data-post="${escapeHTML(post.id)}">
+          <div class="post-rail"><button class="post-avatar-button" data-action="profile-person" data-person="${escapeHTML(post.author)}" aria-label="Open ${escapeHTML(person.name)} profile">${avatar(person)}${storyBadge}</button></div>
+          <div class="post-content">
+            <div class="post-head"><div class="post-meta"><div class="author-line"><button class="author-name" data-action="profile-person" data-person="${escapeHTML(post.author)}">${escapeHTML(person.name)}${post.author === "me" ? '<span class="verified" aria-label="Verified"><svg viewBox="0 0 16 16" fill="none"><path d="m3.5 8 3 3 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>' : ""}</button><span class="handle">${escapeHTML(person.handle)}</span><span class="post-time">${escapeHTML(post.time || "now")}</span></div></div><button class="icon-button" style="width:30px;height:30px" data-action="share" data-id="${escapeHTML(post.id)}" aria-label="Share thread"><svg width="17" height="17" viewBox="0 0 24 24" fill="none"><path d="M12 15V3m0 0L7.5 7.5M12 3l4.5 4.5M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>
+            <div class="post-text">${escapeHTML(post.text)}</div>${media}${post.repo ? repoCard(post.repo) : ""}
+            <div class="post-actions">
+              <button class="post-action ${post.liked ? "liked" : ""}" data-action="like" data-id="${escapeHTML(post.id)}" aria-label="${post.liked ? "Unlike" : "Like"} · ${post.likes} likes"><svg viewBox="0 0 24 24" fill="${post.liked ? "currentColor" : "none"}"><path d="M20.8 8.8c0 4.4-8.8 10.2-8.8 10.2S3.2 13.2 3.2 8.8a4.5 4.5 0 0 1 8.8-1.3 4.5 4.5 0 0 1 8.8 1.3Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg><span>${formatCount(post.likes)}</span></button>
+              <button class="post-action" data-action="comment" data-id="${escapeHTML(post.id)}" aria-label="Comment · ${post.comments} comments"><svg viewBox="0 0 24 24" fill="none"><path d="M20 11.6a7.8 7.8 0 0 1-8 7.6 8.8 8.8 0 0 1-3.3-.7L4 20l1.5-3.4a7.2 7.2 0 0 1-1.5-4.5 7.8 7.8 0 0 1 8-7.6 7.8 7.8 0 0 1 8 7.1Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg><span>${formatCount(post.comments)}</span></button>
+              <button class="post-action ${post.reposted ? "reposted" : ""}" data-action="repost" data-id="${escapeHTML(post.id)}" aria-label="${post.reposted ? "Undo repost" : "Repost"} · ${post.reposts} reposts"><svg viewBox="0 0 24 24" fill="none"><path d="m17 2 4 4-4 4M3 11V9a3 3 0 0 1 3-3h15M7 22l-4-4 4-4m14-1v2a3 3 0 0 1-3 3H3" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg><span>${formatCount(post.reposts)}</span></button>
+              <button class="post-action ${post.saved ? "saved" : ""}" data-action="save" data-id="${escapeHTML(post.id)}" aria-label="${post.saved ? "Remove saved thread" : "Save thread"}"><svg viewBox="0 0 24 24" fill="${post.saved ? "currentColor" : "none"}"><path d="M6 4.8A1.8 1.8 0 0 1 7.8 3h8.4A1.8 1.8 0 0 1 18 4.8V21l-6-4-6 4V4.8Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg></button>
+              <button class="post-action share-action" data-action="share" data-id="${escapeHTML(post.id)}" aria-label="Share thread"><svg viewBox="0 0 24 24" fill="none"><path d="M12 15V3m0 0L7.5 7.5M12 3l4.5 4.5M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+            </div><div class="post-summary">${formatCount(post.comments)} replies · ${formatCount(post.likes)} likes</div>${commentRows}
+          </div>
+        </article>`;
+      }
+      function filteredPosts(filter) {
+        let visible = state.posts.filter(post => filter === "following" ? post.author === "me" || state.following.includes(post.author) : true);
+        if (filter === "latest") visible = visible.slice().reverse();
+        return visible;
+      }
+      function renderHome() {
+        $("#home-posts").innerHTML = filteredPosts(feedFilter).map(postHTML).join("") || '<div class="empty-state glass"><strong>A quiet moment.</strong><p>Share a thought or follow a creator to bring this feed to life.</p></div>';
+        const storyPeople = ["me", "maya", "theo", "jules", "ari", "rin", "lena"];
+        $("#stories").innerHTML = storyPeople.map((id, index) => {
+          const person = personFor(id);
+          return `<button class="story" data-action="${id === "me" ? "create" : "story"}" data-person="${escapeHTML(id)}" aria-label="${id === "me" ? "Add your story" : "View " + escapeHTML(person.name) + " story"}"><span class="story-ring ${id === "me" ? "story-add" : ""}">${avatar(person)}</span><span class="story-name">${id === "me" ? "Your story" : escapeHTML(person.name.split(" ")[0])}</span></button>`;
+        }).join("");
+        const suggestions = ["rin", "ari", "sam"].map(id => {
+          const person = people[id], isFollowing = state.following.includes(id);
+          return `<div class="creator-row">${avatar(person)}<button class="creator-info" data-action="profile-person" data-person="${id}"><span class="creator-name">${escapeHTML(person.name)}</span><span class="creator-handle">${escapeHTML(person.handle)}</span></button><button class="follow-button ${isFollowing ? "following" : ""}" data-action="follow" data-person="${id}">${isFollowing ? "Following" : "Follow"}</button></div>`;
+        }).join("");
+        $("#suggestions").innerHTML = suggestions;
+      }
+      function setFeedFilter(filter) {
+        feedFilter = filter;
+        $$(".feed-tab").forEach(button => { const selected = button.dataset.feed === filter; button.classList.toggle("active", selected); button.setAttribute("aria-selected", String(selected)); });
+        renderHome();
+      }
+      function renderRepoRow(repo, isTrending) {
+        const starred = state.starred.includes(repo.slug);
+        const link = "https://github.com/" + repo.slug.split("/").map(encodeURIComponent).join("/");
+        return `<article class="repo-row glass"><div class="repo-row-main"><a class="repo-row-title" href="${link}" target="_blank" rel="noopener noreferrer"><svg width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M8 3H5a2 2 0 0 0-2 2v3M16 3h3a2 2 0 0 1 2 2v3M8 21H5a2 2 0 0 1-2-2v-3m13 5h3a2 2 0 0 0 2-2v-3M8 12h8" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>${escapeHTML(repo.name)}</a><p class="repo-row-desc">${escapeHTML(repo.description)}</p><div class="repo-row-stats"><span><i class="language-dot ${languageClass(repo.language)}"></i>${escapeHTML(repo.language)}</span><span>☆ ${formatCount(repo.stars + (starred && isTrending ? 1 : 0))} stars</span><span>⑂ ${formatCount(repo.forks)} forks</span></div></div><div class="repo-row-actions">${isTrending ? `<button class="star-button ${starred ? "starred" : ""}" data-action="star-repo" data-repo="${escapeHTML(repo.slug)}" aria-label="${starred ? "Unstar" : "Star"} ${escapeHTML(repo.name)}">${starred ? "★ Starred" : "☆ Star"}</button>` : ""}<a class="open-link" href="${link}" target="_blank" rel="noopener noreferrer">Open <svg width="12" height="12" viewBox="0 0 24 24" fill="none"><path d="M7 17 17 7M7 7h10v10" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div></article>`;
+      }
+      function renderGitHub() {
+        const initialsValue = initials(state.profile.name);
+        $("#github-profile-card").innerHTML = `<div class="github-profile-main"><span class="avatar-ring"><span class="avatar avatar-me" style="background:linear-gradient(145deg,${escapeHTML(state.profile.avatarColor)},#17120b)">${escapeHTML(initialsValue)}</span></span><div class="github-profile-copy"><h2 class="github-profile-name">${escapeHTML(state.profile.name)} <span class="verified" aria-label="Verified"><svg viewBox="0 0 16 16" fill="none"><path d="m3.5 8 3 3 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></h2><div class="github-profile-handle">@${escapeHTML(cleanHandle(state.profile.handle))}</div><div class="github-profile-bio">${escapeHTML(state.profile.bio)}</div></div></div><div class="github-profile-actions"><button class="outline-button" data-action="follow-own">${state.ownFollowed ? "Following" : "Follow"}</button><a class="outline-button" href="https://github.com/bylockkk" target="_blank" rel="noopener noreferrer">View GitHub ↗</a><button class="outline-button" data-action="copy-profile">Copy profile link</button></div><div class="github-stats"><div class="stat"><strong>1.2k</strong><span>Followers</span></div><div class="stat"><strong>248</strong><span>Following</span></div><div class="stat"><strong>${myRepos.length}</strong><span>Repositories</span></div></div>`;
+        $("#contribution-total").textContent = "437 contributions in the last year";
+        const levels = Array.from({ length: 364 }, (_, i) => ((i * 13 + Math.floor(i / 7) * 3 + (i % 19)) % 11 < 3 ? 0 : (i * 7 + Math.floor(i / 5)) % 4 + 1));
+        $("#contribution-grid").innerHTML = levels.map((level, index) => `<i class="contribution-cell ${level ? "level-" + level : ""}" title="${Math.floor(index / 7) + 1} weeks ago: ${level * 2} contributions"></i>`).join("");
+        $("#my-repositories").innerHTML = myRepos.map(repo => renderRepoRow(repo, false)).join("");
+        $("#trending-repositories").innerHTML = trendingRepos.map(repo => renderRepoRow(repo, true)).join("");
+        const searchSection = $("#github-search-section");
+        searchSection.hidden = !state.githubResults.length;
+        $("#github-results").innerHTML = state.githubResults.map(repo => renderRepoRow(repo, true)).join("");
+      }
+      let githubSearchToken = 0;
+      async function searchGitHubRepos(query) {
+        const token = ++githubSearchToken;
+        const button = $("#github-search-form button[type=submit]");
+        const status = $("#github-search-status");
+        const phrase = query.trim();
+        if (!phrase) return;
+        button.disabled = true;
+        status.classList.add("loading");
+        status.textContent = `Looking for “${phrase}” on GitHub…`;
+        try {
+          const endpoint = `https://api.github.com/search/repositories?q=${encodeURIComponent(phrase)}&sort=stars&order=desc&per_page=6`;
+          const response = await fetch(endpoint, { headers: { Accept: "application/vnd.github+json" }, cache: "no-store" });
+          if (token !== githubSearchToken) return;
+          if (response.status === 403 || response.status === 429) {
+            const resetAt = Number(response.headers.get("X-RateLimit-Reset"));
+            const resetHint = resetAt ? ` Try again after ${new Date(resetAt * 1000).toLocaleTimeString([], { hour: "numeric", minute: "2-digit" })}.` : "";
+            throw new Error(`GitHub’s public API is rate-limiting this browser.${resetHint}`);
+          }
+          if (!response.ok) throw new Error(`GitHub returned HTTP ${response.status}.`);
+          const payload = await response.json();
+          if (!Array.isArray(payload.items)) throw new Error("GitHub returned an unexpected repository response.");
+          state.githubResults = payload.items.slice(0, 6).map(item => ({
+            name: item.full_name,
+            slug: item.full_name,
+            description: item.description || "A public GitHub repository.",
+            language: item.language || "Not specified",
+            stars: Number(item.stargazers_count) || 0,
+            forks: Number(item.forks_count) || 0
+          }));
+          saveState();
+          renderGitHub();
+          renderSearch();
+          status.textContent = state.githubResults.length
+            ? `Showing ${state.githubResults.length} public repositories, sorted by stars.`
+            : "No public repositories matched. Your featured repositories are still below.";
+        } catch (error) {
+          if (token !== githubSearchToken) return;
+          const reason = error && error.message ? error.message : "The request could not be completed.";
+          status.textContent = state.githubResults.length
+            ? `${reason} Showing your last results and featured repos.`
+            : `${reason} Your featured and trending repos are still available offline below.`;
+        } finally {
+          if (token === githubSearchToken) {
+            button.disabled = false;
+            status.classList.remove("loading");
+          }
+        }
+      }
+      function renderSearch() {
+        const query = searchQuery.trim().toLowerCase();
+        const creators = Object.keys(people).filter(id => {
+          const person = people[id];
+          return !query || `${person.name} ${person.handle} ${person.bio}`.toLowerCase().includes(query);
+        });
+        const repos = myRepos.concat(trendingRepos, state.githubResults).filter(repo => !query || `${repo.name} ${repo.description} ${repo.language}`.toLowerCase().includes(query));
+        const results = [];
+        creators.forEach(id => {
+          const person = people[id], followed = state.following.includes(id);
+          results.push(`<article class="search-result glass"><div class="creator-search">${avatar(person)}<div><div class="creator-name">${escapeHTML(person.name)}</div><div class="creator-handle">${escapeHTML(person.handle)}</div></div></div><p class="search-result-text">${escapeHTML(person.bio)}</p><div class="search-result-actions"><span class="side-subtitle">CREATOR</span><button class="follow-button ${followed ? "following" : ""}" data-action="follow" data-person="${id}">${followed ? "Following" : "Follow"}</button></div></article>`);
+        });
+        repos.forEach(repo => {
+          const link = "https://github.com/" + repo.slug.split("/").map(encodeURIComponent).join("/");
+          results.push(`<article class="search-result glass"><a class="repo-row-title" href="${link}" target="_blank" rel="noopener noreferrer">⌘ ${escapeHTML(repo.name)}</a><p class="search-result-text">${escapeHTML(repo.description)}</p><div class="search-result-actions"><span class="side-subtitle"><i class="language-dot ${languageClass(repo.language)}"></i>${escapeHTML(repo.language)} · ☆ ${formatCount(repo.stars)} stars</span><a class="open-link" href="${link}" target="_blank" rel="noopener noreferrer">Open ↗</a></div></article>`);
+        });
+        $("#search-results").innerHTML = results.length ? results.join("") : '<div class="empty-state glass" style="grid-column:1/-1"><strong>No matches just yet.</strong><p>Try a creator name, a language, or a repository keyword.</p></div>';
+        $("#search-count").textContent = query ? `${results.length} found` : "Explore";
+        $("#search-heading").textContent = query ? "Search results" : "A few people to start with";
+      }
+      function renderProfile() {
+        const mine = state.posts.filter(post => post.author === "me");
+        const liked = state.posts.filter(post => post.liked);
+        const tabContent = profileTab === "posts" ? mine.map(postHTML).join("") || '<div class="empty-state glass"><strong>Your first post starts here.</strong><p>Share a project or a thought with your corner of the internet.</p></div>' : profileTab === "liked" ? liked.map(postHTML).join("") || '<div class="empty-state glass"><strong>No liked posts yet.</strong><p>When a post speaks to you, tap the heart and it’ll show up here.</p></div>' : myRepos.map(repo => renderRepoRow(repo, false)).join("");
+        $("#profile-content").innerHTML = `<div class="page-heading"><div><div class="eyebrow">Your corner of the internet</div><h1 class="page-title">Profile</h1></div></div><div class="profile-cover"></div><div class="profile-card-main glass"><div class="profile-identity"><span class="avatar-ring">${avatar({ name: state.profile.name, initials: initials(state.profile.name), avatar: "avatar-me" })}</span><button class="outline-button profile-edit" data-action="edit-profile">Edit profile</button></div><h2 class="profile-name">${escapeHTML(state.profile.name)} <span class="verified" aria-label="Verified"><svg viewBox="0 0 16 16" fill="none"><path d="m3.5 8 3 3 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></h2><div class="profile-handle">@${escapeHTML(cleanHandle(state.profile.handle))}</div><p class="profile-bio">${escapeHTML(state.profile.bio)}</p><a class="profile-link" href="https://${escapeHTML(state.profile.link.replace(/^https?:\/\//, ""))}" target="_blank" rel="noopener noreferrer">↗ ${escapeHTML(state.profile.link)}</a><div class="profile-stats"><span><b>${mine.length}</b> posts</span><span><b>1.2k</b> followers</span><span><b>248</b> following</span></div></div><div class="profile-tabs" role="tablist" aria-label="Profile content"><button class="profile-tab ${profileTab === "posts" ? "active" : ""}" data-profile-tab="posts" role="tab" aria-selected="${profileTab === "posts"}">Posts</button><button class="profile-tab ${profileTab === "repos" ? "active" : ""}" data-profile-tab="repos" role="tab" aria-selected="${profileTab === "repos"}">Repos</button><button class="profile-tab ${profileTab === "liked" ? "active" : ""}" data-profile-tab="liked" role="tab" aria-selected="${profileTab === "liked"}">Liked</button></div><div class="profile-posts">${tabContent}</div>`;
+      }
+      function renderAll() { renderHome(); renderSearch(); renderGitHub(); renderProfile(); }
+      function modal(title, content) {
+        $("#modal-root").innerHTML = `<div class="modal-layer" data-action="close-modal"><section class="modal glass" role="dialog" aria-modal="true" aria-label="${escapeHTML(title)}"><div class="modal-top"><h2 class="modal-title">${escapeHTML(title)}</h2><button class="icon-button modal-close" data-action="close-modal" aria-label="Close dialog"><svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="m6 6 12 12M18 6 6 18" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button></div>${content}</section></div>`;
+        const first = $("input,textarea,button", $(".modal")); if (first) first.focus({ preventScroll: true });
+      }
+      function openCreatorModal(id) {
+        const person = people[id];
+        if (!person) return;
+        const isFollowing = state.following.includes(id);
+        modal("Creator profile", `<div class="creator-profile">${avatar(person)}<div class="creator-profile-copy"><h3 class="creator-profile-name">${escapeHTML(person.name)}</h3><div class="creator-profile-handle">${escapeHTML(person.handle)}</div></div></div><p class="creator-profile-bio">${escapeHTML(person.bio)}</p><p class="form-note">A thoughtful voice in your maker community.</p><button class="follow-button ${isFollowing ? "following" : ""}" style="width:100%;min-height:36px" data-action="follow" data-person="${escapeHTML(id)}">${isFollowing ? "Following" : "Follow"}</button>`);
+      }
+      function editProfileModal() {
+        const colors = ["#111116", "#e643a8", "#5a88df", "#8d66c1", "#e0794a"];
+        const colorNames = ["Ink", "Rose", "Sky", "Iris", "Coral"];
+        modal("Edit your profile", `<form id="edit-profile-form"><label class="field-label" for="edit-name">Display name</label><input class="field" id="edit-name" name="name" maxlength="32" value="${escapeHTML(state.profile.name)}" required><label class="field-label" for="edit-bio">Bio</label><textarea class="field-textarea" id="edit-bio" name="bio" maxlength="180" required>${escapeHTML(state.profile.bio)}</textarea><label class="field-label" for="edit-link">Profile link</label><input class="field" id="edit-link" name="link" maxlength="80" value="${escapeHTML(state.profile.link)}"><label class="field-label" for="edit-color">Avatar color</label><select class="field-select" id="edit-color" name="color">${colors.map((color, index) => `<option value="${color}" ${state.profile.avatarColor === color ? "selected" : ""}>${colorNames[index]}</option>`).join("")}</select><button class="modal-submit" type="submit">Save changes</button></form>`);
+      }
+      function createModal() {
+        modal("Share something good", `<form id="modal-create-form"><div class="compose-type" role="group" aria-label="Post type"><button class="type-choice active" type="button" data-modal-type="normal">✦ &nbsp;Normal post</button><button class="type-choice" type="button" data-modal-type="repo">⌘ &nbsp;GitHub repo</button></div><label class="field-label" for="modal-post-text">Your post</label><textarea class="field-textarea" id="modal-post-text" maxlength="500" placeholder="Share a thought, a win, or a work in progress..." required></textarea><div id="modal-repo-fields" hidden><label class="field-label" for="modal-repo-name">Repository name</label><input class="field" id="modal-repo-name" maxlength="70" placeholder="your-project"><label class="field-label" for="modal-repo-desc">Description</label><input class="field" id="modal-repo-desc" maxlength="180" placeholder="A short, lovely description"><div class="form-row"><div><label class="field-label" for="modal-repo-language">Language</label><select class="field-select" id="modal-repo-language"><option>JavaScript</option><option>Python</option><option>Lua</option><option>HTML</option></select></div><div><label class="field-label" for="modal-repo-stars">Stars</label><input class="field" id="modal-repo-stars" type="number" min="0" max="999999" value="0"></div></div></div><button class="modal-submit" type="submit">Publish to your feed</button></form>`);
+      }
+      function postNew(text, repo) {
+        state.posts.unshift({ id: "post-" + Date.now(), author: "me", time: "now", text, likes: 0, comments: 0, reposts: 0, liked: false, reposted: false, saved: false, media: false, repo: repo || null, commentList: [] });
+        saveState(); renderHome(); renderProfile(); notify("Your post is out in the world ✨"); navigate("home");
+      }
+      function showNotifications() {
+        const myPosts = state.posts.filter(post => post.author === "me").length;
+        modal("A little good news", `<div class="creator-row">${avatar(people.maya)}<div class="creator-info"><span class="creator-name">Maya Chen liked your corner.</span><span class="creator-handle">A new connection, just for you.</span></div></div><div class="creator-row">${avatar(people.jules)}<div class="creator-info"><span class="creator-name">Jules shared a new repo.</span><span class="creator-handle">A good one to keep an eye on.</span></div></div><div class="creator-row">${avatar({ initials: initials(state.profile.name), avatar: "avatar-me" })}<div class="creator-info"><span class="creator-name">${myPosts ? "You’re making things happen." : "Your next post is waiting."}</span><span class="creator-handle">${myPosts ? myPosts + " post" + (myPosts === 1 ? "" : "s") + " in your profile." : "Share a small thought to get things started."}</span></div></div>`);
+      }
+      function showMenu() {
+        modal("Navigate", `<div class="menu-links"><button class="menu-link" data-page="home">Home feed <span>For you</span></button><button class="menu-link" data-page="search">Search people and repos <span>Explore</span></button><button class="menu-link" data-action="github">Public GitHub discovery <span>No sign-in</span></button><button class="menu-link" data-page="profile">Your profile <span>@${escapeHTML(cleanHandle(state.profile.handle))}</span></button></div>`);
+      }
+
+      document.addEventListener("click", event => {
+        const pageButton = event.target.closest("[data-page]");
+        if (pageButton) { $("#modal-root").innerHTML = ""; if (pageButton.dataset.page === "create") createModal(); else navigate(pageButton.dataset.page); return; }
+        const feedButton = event.target.closest("[data-feed]");
+        if (feedButton) { setFeedFilter(feedButton.dataset.feed); return; }
+        const profileTabButton = event.target.closest("[data-profile-tab]");
+        if (profileTabButton) { profileTab = profileTabButton.dataset.profileTab; renderProfile(); return; }
+        const typeButton = event.target.closest("[data-post-type]");
+        if (typeButton) {
+          postType = typeButton.dataset.postType;
+          $$("[data-post-type]").forEach(button => button.classList.toggle("active", button.dataset.postType === postType));
+          $("#repo-fields").hidden = postType !== "repo";
+          $("#repo-name").required = postType === "repo"; $("#repo-description").required = postType === "repo";
+          return;
+        }
+        const modalType = event.target.closest("[data-modal-type]");
+        if (modalType) {
+          $$("[data-modal-type]").forEach(button => button.classList.toggle("active", button.dataset.modalType === modalType.dataset.modalType));
+          $("#modal-repo-fields").hidden = modalType.dataset.modalType !== "repo";
+          $("#modal-repo-name").required = modalType.dataset.modalType === "repo"; $("#modal-repo-desc").required = modalType.dataset.modalType === "repo";
+          return;
+        }
+        const actionButton = event.target.closest("[data-action]");
+        if (!actionButton) return;
+        const action = actionButton.dataset.action;
+        if (action === "home") { event.preventDefault(); $("#modal-root").innerHTML = ""; navigate("home"); return; }
+        if (action === "github") { $("#modal-root").innerHTML = ""; navigate("github"); $("#github-repo-query").focus({ preventScroll: true }); return; }
+        if (action === "menu") { showMenu(); return; }
+        if (action === "profile") { $("#modal-root").innerHTML = ""; navigate("profile"); return; }
+        if (action === "create") { createModal(); return; }
+        if (action === "notifications") { showNotifications(); return; }
+        if (action === "close-modal") { if (event.target === actionButton || actionButton.classList.contains("modal-close")) $("#modal-root").innerHTML = ""; return; }
+        if (action === "about") { event.preventDefault(); notify("A quieter corner of the internet, built for makers."); return; }
+        if (action === "profile-person") { if (actionButton.dataset.person === "me") navigate("profile"); else openCreatorModal(actionButton.dataset.person); return; }
+        if (action === "story") { notify(`${personFor(actionButton.dataset.person).name} shared a little update.`); return; }
+        if (action === "follow") {
+          const id = actionButton.dataset.person;
+          if (state.following.includes(id)) state.following = state.following.filter(value => value !== id); else state.following.push(id);
+          saveState(); renderHome(); renderSearch();
+          const modalFollow = $('.modal [data-action="follow"]');
+          if (modalFollow && modalFollow.dataset.person === id) { modalFollow.classList.toggle("following", state.following.includes(id)); modalFollow.textContent = state.following.includes(id) ? "Following" : "Follow"; }
+          notify(state.following.includes(id) ? `You’re following ${people[id].name}.` : `You unfollowed ${people[id].name}.`); return;
+        }
+        if (action === "follow-own") { state.ownFollowed = !state.ownFollowed; saveState(); renderGitHub(); notify(state.ownFollowed ? "You’re following this GitHub profile." : "You unfollowed this GitHub profile."); return; }
+        if (action === "copy-profile") { copyText("https://github.com/bylockkk", "GitHub profile link copied."); return; }
+        if (action === "edit-profile") { editProfileModal(); return; }
+        if (action === "star-repo") {
+          const slug = actionButton.dataset.repo;
+          if (state.starred.includes(slug)) state.starred = state.starred.filter(value => value !== slug); else state.starred.push(slug);
+          saveState(); renderGitHub(); renderSearch(); const repo = trendingRepos.concat(state.githubResults).find(item => item.slug === slug);
+          const repoName = repo ? repo.name : slug.split("/").pop();
+          notify(state.starred.includes(slug) ? `Starred ${repoName}. Nice find.` : `Removed your star from ${repoName}.`); return;
+        }
+        if (action === "like" || action === "repost" || action === "comment" || action === "share" || action === "save") {
+          const post = state.posts.find(item => item.id === actionButton.dataset.id); if (!post) return;
+          if (action === "like") { post.liked = !post.liked; post.likes += post.liked ? 1 : -1; saveState(); renderHome(); renderProfile(); notify(post.liked ? "A little love sent ✨" : "Like removed."); }
+          if (action === "repost") { post.reposted = !post.reposted; post.reposts += post.reposted ? 1 : -1; saveState(); renderHome(); renderProfile(); notify(post.reposted ? "Shared to your corner." : "Repost removed."); }
+          if (action === "save") { post.saved = !post.saved; saveState(); renderHome(); renderProfile(); notify(post.saved ? "Saved to your corner." : "Removed from saved threads."); }
+          if (action === "comment") {
+            if (openComments.has(post.id)) openComments.delete(post.id); else openComments.add(post.id);
+            renderHome(); renderProfile(); const input = $(`[data-comment-form="${CSS.escape(post.id)}"] input`); if (input) input.focus();
+          }
+          if (action === "share") sharePost(post);
+          return;
+        }
+        if (action === "search-tag") { navigate("search"); $("#search-input").value = actionButton.dataset.searchTag; searchQuery = actionButton.dataset.searchTag; renderSearch(); return; }
+      });
+
+      document.addEventListener("input", event => {
+        if (event.target.id === "search-input") { searchQuery = event.target.value; renderSearch(); }
+      });
+      document.addEventListener("submit", event => {
+        if (event.target.id === "github-search-form") {
+          event.preventDefault();
+          searchGitHubRepos($("#github-repo-query").value);
+          return;
+        }
+        if (event.target.id === "create-form" || event.target.id === "modal-create-form") {
+          event.preventDefault();
+          const inModal = event.target.id === "modal-create-form";
+          const get = name => $(inModal ? "#modal-" + name : "#" + name);
+          const text = get("post-text") ? get("post-text").value.trim() : $("#create-text").value.trim();
+          const type = inModal ? ($('[data-modal-type].active') || {}).dataset?.modalType || "normal" : postType;
+          let repo = null;
+          if (type === "repo") {
+            const name = get("repo-name").value.trim(), description = get(inModal ? "repo-desc" : "repo-description").value.trim();
+            const language = get("repo-language").value, stars = Math.max(0, Number(get("repo-stars").value) || 0);
+            if (!name || !description) { notify("Add a repository name and description first."); return; }
+            const slug = name.includes("/") ? name : "bylockkk/" + name.replace(/\s+/g, "-");
+            repo = { name, slug, description, language, stars };
+          }
+          if (!text) { notify("Write a little something before you publish."); return; }
+          postNew(text, repo);
+          if (inModal) $("#modal-root").innerHTML = "";
+          else { event.target.reset(); postType = "normal"; $("#repo-fields").hidden = true; $$("[data-post-type]").forEach(button => button.classList.toggle("active", button.dataset.postType === "normal")); }
+          return;
+        }
+        if (event.target.id === "edit-profile-form") {
+          event.preventDefault(); const data = new FormData(event.target);
+          state.profile.name = String(data.get("name") || defaultProfile.name).trim().slice(0, 32);
+          state.profile.bio = String(data.get("bio") || "").trim().slice(0, 180);
+          state.profile.link = String(data.get("link") || defaultProfile.link).trim().replace(/^https?:\/\//, "").slice(0, 80);
+          state.profile.avatarColor = String(data.get("color") || defaultProfile.avatarColor);
+          saveState(); $("#modal-root").innerHTML = ""; renderAll(); notify("Your profile looks lovely.");
+          return;
+        }
+        const form = event.target.closest("[data-comment-form]");
+        if (form) {
+          event.preventDefault(); const post = state.posts.find(item => item.id === form.dataset.commentForm); const input = $('input[name="comment"]', form);
+          if (!post || !input || !input.value.trim()) return;
+          if (!Array.isArray(post.commentList)) post.commentList = [];
+          post.commentList.push({ author: "me", text: input.value.trim().slice(0, 240) }); post.comments += 1;
+          saveState(); renderHome(); renderProfile(); openComments.add(post.id); renderHome(); notify("Your comment joined the conversation."); return;
+        }
+      });
+
+      document.addEventListener("keydown", event => { if (event.key === "Escape") $("#modal-root").innerHTML = ""; });
+      loadState();
+      document.querySelectorAll("[data-user-initials]").forEach(node => { node.textContent = initials(state.profile.name); node.style.background = `linear-gradient(145deg,${state.profile.avatarColor},#17120b)`; });
+      renderAll();
+    })();
+  </script>
+</body>
+</html>
