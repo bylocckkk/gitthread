@@ -3,22 +3,22 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#f5ecfa">
+  <meta name="theme-color" content="#ffffff">
   <meta name="description" content="GITTHREAD — a private-feeling corner of the internet for creators and coders.">
   <title>GITTHREAD — brand lockkk</title>
   <style>
     :root {
       color-scheme: dark;
-      --bg: #090909;
+      --bg: #ffffff;
       --surface: rgba(22, 22, 22, .82);
       --surface-solid: #151515;
       --surface-soft: #1c1b19;
       --line: rgba(218, 183, 104, .16);
       --line-strong: rgba(218, 183, 104, .31);
-      --gold: #d7b56d;
+      --gold: #000000;
       --gold-bright: #f0d99c;
       --gold-dim: #9c8049;
-      --white: #f6f3ed;
+      --white: #000000;
       --muted: #9a958a;
       --faint: #69665f;
       --red: #f07878;
@@ -617,7 +617,7 @@
   </style>
   <style id="github-dark-theme">
     :root {
-      color-scheme: dark;
+      color-scheme: light;
       --bg: #0d1117;
       --surface: rgba(22,27,34,.76);
       --surface-solid: #161b22;
@@ -1666,21 +1666,769 @@
       body .center-divider { display:none; }
       body .header-feed-tab { padding-inline:5px;font-size:10px; }
     }
+
+    :root {
+      color-scheme:light;
+      --bg:#fff;
+      --surface:#fff;
+      --surface-solid:#fff;
+      --surface-soft:#f7f7f7;
+      --line:rgba(0,0,0,.08);
+      --line-strong:#dbdbdb;
+      --gold:#000;
+      --gold-bright:#000;
+      --gold-dim:#737373;
+      --white:#000;
+      --muted:#737373;
+      --faint:#737373;
+      --red:#ff3040;
+      --green:#159447;
+      font-family:-apple-system,system-ui,"Segoe UI",Helvetica,Arial,sans-serif;
+    }
+    html,body {
+      width:100%;
+      max-width:100%;
+      min-width:320px;
+      min-height:100%;
+      overflow-x:hidden;
+      color:#000;
+      background:#f4f4f4;
+      color-scheme:light;
+      font-family:-apple-system,system-ui,"Segoe UI",Helvetica,Arial,sans-serif;
+      -webkit-font-smoothing:antialiased;
+    }
+    body .app {
+      width:min(620px,100%);
+      max-width:620px;
+      min-height:100vh;
+      margin:0 auto;
+      padding:0 0 calc(100px + env(safe-area-inset-bottom));
+      overflow:hidden;
+      color:#000;
+      background:#fff;
+      border:0;
+      border-radius:0;
+      box-shadow:none;
+    }
+    body main { min-width:0;padding:0; }
+    body .page { display:none;animation:none; }
+    body .page.active { display:block; }
+    body .page-heading { margin:16px 0 14px; }
+    body .page-title {
+      margin:0;
+      color:#000;
+      font-size:25px;
+      line-height:1.2;
+      font-weight:720;
+      letter-spacing:-.7px;
+    }
+    body .eyebrow,body .page-description,body .live-pill,body .side-subtitle { color:#737373; }
+    body .glass {
+      color:#000;
+      border:1px solid rgba(0,0,0,.08);
+      border-radius:12px;
+      background:#fff;
+      box-shadow:none;
+      backdrop-filter:none;
+      -webkit-backdrop-filter:none;
+    }
+    body .topbar {
+      position:sticky;
+      z-index:20;
+      top:0;
+      width:100%;
+      max-width:620px;
+      height:60px;
+      display:grid;
+      grid-template-columns:40px minmax(70px,1fr) max-content;
+      align-items:center;
+      gap:6px;
+      margin:0 auto;
+      padding:0 10px;
+      border:0;
+      border-bottom:1px solid #dbdbdb;
+      border-radius:0;
+      color:#000;
+      background:rgba(255,255,255,.92);
+      box-shadow:none;
+      backdrop-filter:blur(16px);
+      -webkit-backdrop-filter:blur(16px);
+    }
+    body .round-control {
+      width:38px;
+      height:38px;
+      display:grid;
+      place-items:center;
+      padding:0;
+      border:0;
+      border-radius:50%;
+      color:#000;
+      background:transparent;
+      box-shadow:none;
+      transition:none;
+    }
+    body .round-control:hover { color:#000;background:#efefef;transform:none; }
+    body .topbar-brand-wrap {
+      position:absolute;
+      top:50%;
+      left:50%;
+      min-width:0;
+      display:flex;
+      justify-content:center;
+      transform:translate(-50%,-50%);
+    }
+    body .brand-title {
+      max-width:132px;
+      min-height:32px;
+      padding:0 14px;
+      overflow:hidden;
+      border:0;
+      border-radius:999px;
+      color:#fff;
+      background:#000;
+      font-size:12px;
+      font-weight:680;
+      letter-spacing:.1px;
+      text-overflow:ellipsis;
+      white-space:nowrap;
+    }
+    body .brand-title:hover { color:#fff;background:#000; }
+    body .header-feed-tabs {
+      min-width:0;
+      display:flex;
+      align-items:center;
+      justify-content:flex-end;
+      gap:2px;
+      white-space:nowrap;
+    }
+    body .header-feed-tab {
+      min-height:34px;
+      padding:0 8px;
+      border:0;
+      border-radius:999px;
+      color:#737373;
+      background:transparent;
+      font-size:11px;
+      font-weight:560;
+      white-space:nowrap;
+      transition:none;
+    }
+    body .header-feed-tab.active {
+      color:#000;
+      background:#efefef;
+      font-weight:700;
+    }
+    body .header-feed-tab:hover { color:#000;background:#f7f7f7; }
+    body .home-layout,
+    body .search-layout,
+    body .github-layout,
+    body .activity-layout,
+    body .reels-layout,
+    body .profile-layout {
+      width:100%;
+      max-width:620px;
+      margin:0 auto;
+      padding:0 12px;
+    }
+    body .home-layout { display:block;padding-top:0; }
+    body .home-layout .page-heading,
+    body .side-column { display:none; }
+    body .feed-column { min-width:0; }
+    body .story-section { margin:9px 0 7px; }
+    body .stories { gap:13px;margin:0;padding:3px 1px 9px; }
+    body .story { width:60px;gap:4px; }
+    body .story-ring {
+      width:56px;
+      height:56px;
+      padding:2px;
+      border:0;
+      border-radius:50%;
+      background:linear-gradient(45deg,#feda75 0%,#fa7e1e 28%,#d62976 58%,#962fbf 78%,#4f5bd5 100%);
+      box-shadow:none;
+      transition:none;
+    }
+    body .story:hover .story-ring { transform:none;box-shadow:none; }
+    body .story-ring .avatar {
+      width:100%;
+      height:100%;
+      border:2px solid #fff;
+      border-radius:50%;
+      box-shadow:none;
+    }
+    body .story-name { max-width:58px;color:#737373;font-size:10px; }
+    body .story-add::after {
+      right:-2px;
+      bottom:0;
+      width:19px;
+      height:19px;
+      border:2px solid #fff;
+      color:#fff;
+      background:#0095f6;
+      font-size:14px;
+      box-shadow:none;
+    }
+    body .composer-trigger {
+      width:100%;
+      min-height:54px;
+      display:flex;
+      align-items:center;
+      gap:11px;
+      margin:0 0 5px;
+      padding:8px 0;
+      border:0;
+      border-bottom:1px solid #efefef;
+      border-radius:0;
+      color:#737373;
+      background:#fff;
+      box-shadow:none;
+      text-align:left;
+      transform:none;
+      transition:none;
+    }
+    body .composer-trigger:hover { border-color:#efefef;background:#fff;transform:none; }
+    body .composer-trigger>.avatar { width:36px;height:36px;flex:0 0 36px; }
+    body .composer-prompt { color:#737373;font-size:13px; }
+    body .composer-plus { width:32px;height:32px;border-radius:50%;color:#000;background:#efefef;box-shadow:none; }
+    body .post-list { display:block; }
+    body .post {
+      position:relative;
+      display:block;
+      min-width:0;
+      padding:14px 0 13px 50px;
+      border:0!important;
+      border-bottom:1px solid #efefef!important;
+      border-radius:0;
+      color:#000;
+      background:#fff!important;
+      box-shadow:none!important;
+      animation:none;
+      transform:none;
+    }
+    body .post:hover { border-color:#efefef!important; }
+    body .post-rail {
+      position:absolute;
+      top:14px;
+      left:0;
+      width:40px;
+      height:40px;
+      min-height:0;
+      display:block;
+      margin:0;
+    }
+    body .post-rail::after { display:none; }
+    body .post-avatar-button,
+    body .post-avatar-button .avatar {
+      width:40px;
+      height:40px;
+      border:0;
+      border-radius:50%;
+      box-shadow:none;
+      font-size:12px;
+    }
+    body .post-content { min-width:0;margin:0; }
+    body .post-head { min-height:40px;display:flex;align-items:center;gap:8px; }
+    body .post-meta { min-width:0;flex:1;padding:0; }
+    body .author-line { min-width:0;display:flex;align-items:center;gap:5px;line-height:1.25; }
+    body .author-name {
+      display:inline-flex;
+      align-items:center;
+      min-width:0;
+      padding:0;
+      color:#000;
+      font-size:14px;
+      font-weight:700;
+      text-decoration:none;
+      white-space:nowrap;
+    }
+    body .author-name:hover { color:#000; }
+    body .handle { display:inline;overflow:hidden;color:#737373;font-size:12px;text-overflow:ellipsis;white-space:nowrap; }
+    body .post-time { flex:0 0 auto;color:#737373;font-size:12px; }
+    body .post-time::before { display:none; }
+    body .verified { width:18px;height:18px;flex:0 0 18px;margin-left:2px;vertical-align:-4px;background:transparent;box-shadow:none; }
+    body .verified svg { display:block;width:18px;height:18px; }
+    body .post-more { width:32px!important;height:32px!important;flex:0 0 32px;color:#000;border-radius:50%; }
+    body .post-more:hover { color:#000;background:#efefef; }
+    body .post-text {
+      margin:5px 0 9px;
+      color:#000;
+      font-size:14px;
+      line-height:1.45;
+      letter-spacing:0;
+      white-space:pre-wrap;
+      overflow-wrap:anywhere;
+    }
+    body .post-tags { margin:4px 0 8px; }
+    body .post-tags button { padding:0 5px 0 0;color:#00376b;background:transparent; }
+    body .post-media {
+      width:100%;
+      height:auto;
+      min-height:0;
+      aspect-ratio:1/1;
+      position:relative;
+      overflow:hidden;
+      margin:9px 0 7px;
+      border:1px solid rgba(0,0,0,.08);
+      border-radius:12px;
+      background:linear-gradient(145deg,#e7d6df,#b9c9dd 53%,#f0d7b4);
+      box-shadow:none;
+    }
+    body .post-media::before,body .post-media::after { display:none!important;content:none!important; }
+    body .post-media img { display:block;width:100%;height:100%;object-fit:cover; }
+    body .post-actions {
+      display:flex;
+      align-items:center;
+      gap:13px;
+      margin:7px 0 0 -3px;
+    }
+    body .post-action {
+      min-width:32px;
+      height:34px;
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
+      gap:5px;
+      padding:0 3px;
+      border:0;
+      border-radius:8px;
+      color:#000;
+      background:transparent;
+      font-size:12px;
+      transition:none;
+    }
+    body .post-action svg { width:23px;height:23px;stroke-width:1.8; }
+    body .post-action:hover { color:#000;background:#f7f7f7; }
+    body .post-action.liked { color:#ff3040; }
+    body .post-action.liked svg { fill:#ff3040; }
+    body .post-action.reposted { color:#159447; }
+    body .post-action.saved { color:#000; }
+    body .post-action.share-action { margin-left:auto; }
+    body .post-summary { display:none; }
+    body .comment-list,body .comment-form { margin-left:0; }
+    body .comment { color:#262626; }
+    body .comment b { color:#000; }
+    body .comment-form input { color:#000;border:1px solid #dbdbdb;background:#fff; }
+    body .comment-form button { color:#000;border:1px solid #dbdbdb;background:#efefef; }
+    body .search-layout>.page-heading { margin:18px 0 14px; }
+    body .search-layout>.page-heading .page-title { font-size:25px; }
+    body .search-box {
+      min-height:44px;
+      padding:0 14px;
+      border:0;
+      border-radius:999px;
+      color:#737373;
+      background:#efefef;
+      box-shadow:none;
+    }
+    body .search-box input { color:#000;background:transparent; }
+    body .search-count { display:none; }
+    body .search-scope-bar { display:flex;gap:7px;overflow-x:auto;margin:13px 0 16px;scrollbar-width:none; }
+    body .search-scope-bar::-webkit-scrollbar { display:none; }
+    body .scope-chip {
+      min-height:34px;
+      flex:0 0 auto;
+      padding:0 13px;
+      border:0;
+      border-radius:999px;
+      color:#262626;
+      background:#efefef;
+      font-size:12px;
+      font-weight:550;
+      transition:none;
+    }
+    body .scope-chip.active { color:#000;background:#dbdbdb;font-weight:700; }
+    body .scope-chip:hover { background:#e5e5e5; }
+    body .explore-heading { margin-bottom:5px; }
+    body .explore-heading h2 { color:#000;font-size:16px;font-weight:700; }
+    body .explore-heading>span { color:#737373;font-size:11px; }
+    body .trending-list { border-top:1px solid #efefef; }
+    body .trending-row {
+      min-height:54px;
+      gap:14px;
+      padding:10px 0;
+      border-bottom:1px solid #efefef;
+      color:#000;
+      background:#fff;
+      text-align:left;
+    }
+    body .trending-row:hover { background:#fff; }
+    body .trend-rank { width:22px;color:#737373;font-size:13px;font-weight:550; }
+    body .trend-tag { color:#000;font-size:14px;font-weight:650; }
+    body .trend-description { color:#737373;font-size:11px; }
+    body .trend-arrow { color:#737373; }
+    body .suggested-person { border-color:#efefef; }
+    body .suggested-name,body .creator-name { color:#000; }
+    body .suggested-handle,body .suggested-bio,body .creator-handle { color:#737373; }
+    body .follow-button {
+      min-height:32px;
+      padding:0 14px;
+      border:1px solid #dbdbdb;
+      border-radius:9px;
+      color:#000;
+      background:#efefef;
+      font-size:12px;
+      font-weight:650;
+      transition:none;
+    }
+    body .follow-button:hover,body .follow-button.following { color:#000;border-color:#dbdbdb;background:#efefef; }
+    body .search-result,body .repo-row,body .github-profile-card,body .contribution,body .search-result.glass {
+      color:#000;
+      border-color:rgba(0,0,0,.08);
+      background:#fff;
+      box-shadow:none;
+    }
+    body .github-layout>.page-heading,body .activity-layout>.page-heading { margin:18px 0 14px; }
+    body .github-profile-card,body .contribution,body .github-section { margin-top:14px; }
+    body .github-profile-name,body .repo-row-title,body .repo-detail-name,body .repo-title,body .section-heading h2 { color:#000; }
+    body .github-profile-handle,body .github-profile-bio,body .repo-row-desc,body .repo-row-stats,body .github-source-note,body .repo-detail-description { color:#737373; }
+    body .github-profile-actions .outline-button,body .repo-row-actions .open-link,body .repo-row-actions .star-button,body .repo-detail-actions .outline-button,body .github-user-actions .open-link {
+      min-height:34px;
+      border:1px solid #dbdbdb;
+      border-radius:9px;
+      color:#000;
+      background:#efefef;
+      box-shadow:none;
+    }
+    body .github-profile-actions .outline-button:hover,body .repo-row-actions .open-link:hover,body .repo-row-actions .star-button:hover,body .repo-row-actions .star-button.starred,body .repo-detail-actions .outline-button:hover,body .github-user-actions .open-link:hover {
+      color:#000;
+      border-color:#dbdbdb;
+      background:#e5e5e5;
+      transform:none;
+    }
+    body .contribution-cell { border-color:rgba(0,0,0,.04);background:#ebedf0; }
+    body .contribution-cell.level-1 { background:#9be9a8; }
+    body .contribution-cell.level-2 { background:#40c463; }
+    body .contribution-cell.level-3 { background:#30a14e; }
+    body .contribution-cell.level-4 { background:#216e39; }
+    body .profile-layout>.page-heading { display:none; }
+    body .profile-card-main {
+      padding:18px 0 13px;
+      border:0;
+      border-bottom:1px solid #dbdbdb;
+      border-radius:0;
+      color:#000;
+      background:#fff;
+      box-shadow:none;
+    }
+    body .profile-header { min-height:100px;display:flex;align-items:center;gap:16px; }
+    body .profile-head-copy { min-width:0;flex:1;padding:0; }
+    body .profile-name {
+      display:flex;
+      align-items:center;
+      flex-wrap:wrap;
+      gap:2px;
+      margin:0 0 3px;
+      color:#000;
+      font-size:22px;
+      line-height:1.2;
+      font-weight:750;
+      letter-spacing:-.5px;
+    }
+    body .profile-name-verified { width:22px;height:22px;flex:0 0 22px; }
+    body .profile-name-verified svg { width:22px;height:22px; }
+    body .profile-handle { color:#737373;font-size:13px; }
+    body .profile-bio { margin:9px 0 0;color:#000;font-size:13px;line-height:1.4; }
+    body .profile-avatar-wrap { position:relative;width:100px;height:100px;flex:0 0 100px; }
+    body .profile-avatar-wrap>.avatar {
+      width:100px;
+      height:100px;
+      border:0;
+      border-radius:50%;
+      color:#fff;
+      font-size:24px;
+      background:#737373;
+      box-shadow:none;
+    }
+    body .profile-avatar-verified {
+      right:0;
+      bottom:0;
+      width:25px;
+      height:25px;
+      border:2px solid #fff;
+      border-radius:50%;
+      background:#fff;
+    }
+    body .profile-avatar-verified svg { width:22px;height:22px; }
+    body .profile-stats {
+      display:flex;
+      justify-content:flex-start;
+      gap:23px;
+      margin:13px 0;
+      color:#737373;
+      font-size:12px;
+    }
+    body .profile-stats>span { display:grid;gap:2px; }
+    body .profile-stats b { color:#000;font-size:14px;font-weight:700; }
+    body .profile-stats small { color:#737373;font-size:11px; }
+    body .profile-buttons { width:100%;display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:12px 0 0; }
+    body .profile-buttons .outline-button {
+      width:100%;
+      min-height:38px;
+      border:0;
+      border-radius:10px;
+      color:#000;
+      background:#efefef;
+      font-size:13px;
+      font-weight:700;
+    }
+    body .profile-buttons .outline-button:hover { color:#000;background:#e5e5e5; }
+    body .profile-dashboard {
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:12px;
+      margin-top:13px;
+      padding:12px;
+      border:1px solid rgba(0,0,0,.04);
+      border-radius:12px;
+      color:#000;
+      background:#f6f6f6;
+    }
+    body .profile-dashboard>div { display:grid;gap:4px; }
+    body .profile-dashboard strong { font-size:13px; }
+    body .profile-dashboard span { color:#737373;font-size:11px; }
+    body .profile-dashboard button {
+      border:0;
+      color:#000;
+      background:transparent;
+      font-size:12px;
+      font-weight:650;
+      white-space:nowrap;
+    }
+    body .profile-dashboard button:hover { color:#262626;background:#eaeaea; }
+    body .profile-link { display:inline-block;margin-top:8px;color:#00376b;font-size:12px;text-decoration:none; }
+    body .profile-tabs {
+      display:flex;
+      flex-wrap:nowrap;
+      justify-content:flex-start;
+      gap:0;
+      overflow-x:auto;
+      overflow-y:hidden;
+      margin:0;
+      padding:0;
+      border-bottom:1px solid #dbdbdb;
+      scrollbar-width:none;
+    }
+    body .profile-tabs::-webkit-scrollbar { display:none; }
+    body .profile-tab {
+      min-width:0;
+      flex:1 0 33.333%;
+      padding:13px 18px 12px;
+      margin:0 0 -1px;
+      border:0;
+      border-bottom:2px solid transparent;
+      color:#737373;
+      background:transparent;
+      font-size:12px;
+      font-weight:650;
+      text-align:center;
+      transition:none;
+    }
+    body .profile-tab:hover { color:#000;background:#fafafa; }
+    body .profile-tab.active { color:#000;border-bottom-color:#000; }
+    body .profile-posts { padding-top:2px; }
+    body .post-profile-grid,body .reels-grid {
+      display:grid;
+      grid-template-columns:repeat(3,minmax(0,1fr));
+      gap:2px;
+      padding:2px 0 0;
+    }
+    body .profile-grid-tile {
+      position:relative;
+      width:100%;
+      aspect-ratio:1/1;
+      overflow:hidden;
+      padding:0;
+      border:0;
+      border-radius:0;
+      background:#efefef;
+      cursor:pointer;
+    }
+    body .profile-grid-tile img { width:100%;height:100%;display:block;object-fit:cover; }
+    body .profile-grid-art {
+      width:100%;height:100%;display:flex;align-items:center;justify-content:center;padding:15px;
+      color:#262626;background:linear-gradient(145deg,#f5f5f5,#e5e5e5);font-size:12px;line-height:1.35;text-align:center;
+    }
+    body .profile-grid-count {
+      position:absolute;right:7px;bottom:7px;display:flex;align-items:center;gap:4px;
+      padding:4px 7px;border-radius:999px;color:#fff;background:rgba(0,0,0,.48);font-size:11px;
+    }
+    body .profile-grid-count svg { width:14px;height:14px; }
+    body .profile-empty {
+      grid-column:1/-1;
+      min-height:250px;
+      display:flex;
+      flex-direction:column;
+      align-items:center;
+      justify-content:center;
+      gap:8px;
+      padding:24px;
+      color:#737373;
+      text-align:center;
+    }
+    body .profile-empty svg { width:52px;height:52px;margin-bottom:4px;fill:none;stroke:#262626;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round; }
+    body .profile-empty strong { color:#000;font-size:16px; }
+    body .profile-empty span { color:#737373;font-size:13px; }
+    body .profile-empty .outline-button { min-height:36px;margin-top:8px;padding:0 15px;border:0;border-radius:9px;color:#000;background:#efefef;font-weight:650; }
+    body .repo-profile-list { display:grid;gap:8px;padding-top:10px; }
+    body .activity-layout { min-height:calc(100vh - 124px); }
+    body .activity-layout>.page-heading { margin:18px 0 0; }
+    body .activity-empty {
+      min-height:calc(75vh - 60px);
+      display:flex;
+      flex-direction:column;
+      align-items:center;
+      justify-content:center;
+      padding:28px 20px;
+      text-align:center;
+    }
+    body .activity-empty-icon {
+      width:72px;height:72px;display:grid;place-items:center;margin-bottom:14px;
+      border:0;border-radius:50%;color:#737373;background:#efefef;box-shadow:none;
+    }
+    body .activity-empty-icon svg { width:32px;height:32px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round; }
+    body .activity-empty h2 { margin:0;color:#000;font-size:18px;font-weight:720; }
+    body .activity-empty p { max-width:290px;margin:7px 0 0;color:#737373;font-size:13px;line-height:1.5; }
+    body .activity-list { display:grid;gap:0;padding-top:12px; }
+    body .activity-row { display:flex;align-items:center;gap:12px;padding:13px 0;border-bottom:1px solid #efefef; }
+    body .activity-row>span:last-child { display:grid;gap:4px; }
+    body .activity-row strong { color:#000;font-size:13px; }
+    body .activity-row small { max-width:480px;overflow:hidden;color:#737373;font-size:12px;text-overflow:ellipsis;white-space:nowrap; }
+    body .activity-row-icon { width:38px;height:38px;display:grid;place-items:center;flex:0 0 38px;border-radius:50%;color:#262626;background:#efefef; }
+    body .activity-row-icon svg { width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linejoin:round; }
+    body .reels-layout>.page-heading { margin:18px 0 12px; }
+    body .reels-grid { padding:0; }
+    body .bottom-nav {
+      position:fixed;
+      z-index:40;
+      left:50%;
+      bottom:calc(18px + env(safe-area-inset-bottom));
+      width:min(420px,calc(100% - 32px));
+      max-width:420px;
+      height:64px;
+      display:grid;
+      grid-template-columns:repeat(5,minmax(0,1fr));
+      align-items:center;
+      gap:0;
+      padding:4px 8px;
+      border:1px solid rgba(255,255,255,.65);
+      border-radius:999px;
+      color:#000;
+      background:rgba(255,255,255,.35);
+      box-shadow:inset 0 1px 1px rgba(255,255,255,.9),inset 0 -1px 1px rgba(255,255,255,.35),0 12px 36px rgba(0,0,0,.14);
+      backdrop-filter:blur(24px) saturate(200%) brightness(1.08);
+      -webkit-backdrop-filter:blur(24px) saturate(200%) brightness(1.08);
+      transform:translateX(-50%);
+    }
+    body .bottom-nav .nav-item {
+      width:100%;
+      height:52px;
+      min-height:52px;
+      min-width:0;
+      display:grid;
+      place-items:center;
+      padding:0;
+      border:0;
+      border-radius:999px;
+      color:#000;
+      background:transparent;
+      font-size:0;
+      transform:none;
+      transition:none;
+    }
+    body .bottom-nav .nav-item span:not(.nav-profile-avatar) { display:none; }
+    body .bottom-nav .nav-item svg { width:26px;height:26px;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round; }
+    body .bottom-nav .nav-item.active { color:#000;background:transparent; }
+    body .bottom-nav .nav-item:hover,
+    body .bottom-nav .nav-item:active { color:#000;background:transparent;transform:none; }
+    body .bottom-nav .nav-item.active[data-page="home"] svg path { fill:#000; }
+    body .bottom-nav .nav-item.active[data-page="reels"] svg rect { fill:#000; }
+    body .bottom-nav .nav-item.active[data-page="reels"] svg path { fill:#fff;stroke:#fff; }
+    body .bottom-nav .nav-item[data-page="create"] svg rect { transition:none; }
+    body .bottom-nav .nav-item.active[data-page="create"] svg rect { fill:#000; }
+    body .bottom-nav .nav-item.active[data-page="create"] svg path { stroke:#fff; }
+    body .bottom-nav .nav-item.active[data-page="search"] svg circle { fill:#000; }
+    body .bottom-nav .nav-item.active[data-page="search"] svg path { stroke:#000; }
+    body .nav-profile-avatar {
+      width:28px;
+      height:28px;
+      display:grid;
+      place-items:center;
+      border:1.5px solid #000;
+      border-radius:50%;
+      color:#000;
+      background:#fff;
+      font-size:10px;
+      font-weight:700;
+    }
+    body .bottom-nav .nav-item .nav-profile-avatar { display:grid; }
+    body .bottom-nav .nav-item.active .nav-profile-avatar { color:#fff;border-color:#000;background:#000; }
+    body .avatar { position:relative;overflow:hidden; }
+    body .avatar-photo { position:absolute;inset:0;width:100%;height:100%;display:block;object-fit:cover;border-radius:50%; }
+    body .avatar-fallback { position:relative;z-index:1; }
+    body .post-menu-options { display:grid;gap:8px;padding:6px 0; }
+    body .post-menu-options .outline-button { min-height:42px;border:1px solid #dbdbdb;border-radius:10px;color:#000;background:#efefef;font-weight:650; }
+    body .post-menu-options .outline-button:hover { color:#000;background:#e5e5e5; }
+    body .modal-layer { background:rgba(0,0,0,.32); }
+    body .modal {
+      color:#000;
+      border:1px solid #dbdbdb;
+      border-radius:16px;
+      background:#fff;
+      box-shadow:0 12px 44px rgba(0,0,0,.16);
+    }
+    body .modal-title,body .field-label { color:#000; }
+    body .field,body .field-textarea,body .field-select { color:#000;border:1px solid #dbdbdb;background:#fff; }
+    body .modal-submit,body .composer-submit { color:#fff;border:0;border-radius:9px;background:#0095f6; }
+    body .modal-submit:hover,body .composer-submit:hover { color:#fff;background:#1877f2; }
+    body .composer-tool,body .composer-cancel { color:#262626;border-color:#dbdbdb;background:#fff; }
+    body .composer-type-choices { display:grid;grid-template-columns:1fr 1fr;gap:7px;margin:6px 0 14px; }
+    body .composer-type-choice { min-height:36px;padding:0 10px;border:1px solid #dbdbdb;border-radius:9px;color:#262626;background:#fff;font-size:12px;font-weight:600; }
+    body .composer-type-choice.active { color:#000;border-color:#dbdbdb;background:#efefef;font-weight:700; }
+    body .composer-type-choice:hover { color:#000;background:#f7f7f7; }
+    body .composer-tool svg { width:18px;height:18px; }
+    body .composer-toolbar { border-color:#efefef; }
+    body .toast { color:#fff;background:#262626; }
+    body button,body a,body input,body textarea,body select { font-family:-apple-system,system-ui,"Segoe UI",Helvetica,Arial,sans-serif; }
+    body button:hover { transition:none; }
+    body :focus-visible { outline-color:#0095f6; }
+    @media (max-width:600px) {
+      html,body { background:#fff; }
+      body .app { width:100%;max-width:620px;padding-bottom:calc(100px + env(safe-area-inset-bottom)); }
+      body .topbar { padding-right:7px;padding-left:7px;grid-template-columns:36px minmax(78px,1fr) max-content;gap:4px; }
+      body .round-control { width:36px;height:36px; }
+      body .round-control svg { width:22px;height:22px; }
+      body .brand-title { max-width:112px;min-height:30px;padding:0 11px;font-size:11px; }
+      body .header-feed-tab { min-height:32px;padding:0 6px;font-size:10px; }
+      body .home-layout,body .search-layout,body .github-layout,body .activity-layout,body .reels-layout,body .profile-layout { padding-right:12px;padding-left:12px; }
+      body .post { padding-top:12px;padding-bottom:12px; }
+      body .post-rail { top:12px; }
+      body .profile-header { gap:10px; }
+      body .profile-avatar-wrap,body .profile-avatar-wrap>.avatar { width:100px;height:100px;flex-basis:100px; }
+      body .profile-name { font-size:20px; }
+      body .profile-stats { gap:18px; }
+      body .bottom-nav { width:calc(100% - 32px); }
+    }
+    @media (max-width:360px) {
+      body .topbar { grid-template-columns:32px minmax(65px,1fr) max-content;gap:3px;padding-inline:5px; }
+      body .round-control { width:32px;height:32px; }
+      body .brand-title { max-width:100px;padding-inline:9px;font-size:10px; }
+      body .header-feed-tab { padding-inline:4px;font-size:9px; }
+    }
+    @media (prefers-reduced-motion:reduce) {
+      *,*::before,*::after { scroll-behavior:auto!important;animation:none!important;transition:none!important; }
+    }
   </style>
 </head>
 <body>
   <div class="app">
     <header class="topbar">
-      <button class="round-control glass" data-action="github" aria-label="Explore public GitHub repositories">
+      <button class="round-control" data-action="github" aria-label="Explore public GitHub repositories">
         <svg width="23" height="23" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.8"/><path d="M3.3 12h17.4M12 3a14.8 14.8 0 0 1 0 18M12 3a14.8 14.8 0 0 0 0 18M4.9 7.5h14.2M4.9 16.5h14.2" stroke="currentColor" stroke-width="1.5"/></svg>
       </button>
-      <div class="topbar-center glass" aria-label="GITTHREAD feed">
-        <button class="brand-title" data-action="home" aria-label="Go to home">brand lockkk</button><span class="center-divider"></span>
-        <div class="header-feed-tabs" role="tablist" aria-label="Feed filter"><button class="header-feed-tab active" role="tab" aria-selected="true" data-feed="for-you">For you</button><button class="header-feed-tab" role="tab" aria-selected="false" data-feed="following">Following</button></div>
+      <div class="topbar-brand-wrap">
+        <button class="brand-title" data-action="home" aria-label="Go to home">brand lockkk</button>
       </div>
-      <button class="round-control glass" data-action="menu" aria-label="Open menu">
-        <svg width="23" height="23" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 6.5h16M4 12h16M4 17.5h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
-      </button>
+      <div class="header-feed-tabs" role="tablist" aria-label="Feed filter"><button class="header-feed-tab active" role="tab" aria-selected="true" data-feed="for-you">For you</button><button class="header-feed-tab" role="tab" aria-selected="false" data-feed="following">Following</button></div>
     </header>
 
     <main>
@@ -1775,22 +2523,24 @@
       <section class="page" id="page-profile" aria-label="Profile">
         <div class="profile-layout" id="profile-content"></div>
       </section>
-      <section class="page page-activity" id="page-activity" aria-label="Activity">
-        <div class="activity-page-heading"><h1 class="page-title">Activity</h1></div>
-        <div class="activity-empty">
-          <div class="activity-empty-icon" aria-hidden="true"><svg width="34" height="34" viewBox="0 0 24 24" fill="none"><path d="M20.8 8.8c0 4.4-8.8 10.2-8.8 10.2S3.2 13.2 3.2 8.8a4.5 4.5 0 0 1 8.8-1.3 4.5 4.5 0 0 1 8.8 1.3Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg></div>
-          <h2>Activity will find you</h2><p>When people engage, updates will appear here. This local-only build keeps posts on this device and does not receive activity from other accounts yet.</p>
+      <section class="page" id="page-reels" aria-label="Reels">
+        <div class="reels-layout">
+          <div class="page-heading"><h1 class="page-title">Reels</h1></div>
+          <div class="reels-grid" id="reels-grid"></div>
         </div>
+      </section>
+      <section class="page page-activity" id="page-activity" aria-label="Activity">
+        <div class="activity-layout"><div class="page-heading"><h1 class="page-title">Activity</h1></div><div id="activity-content"></div></div>
       </section>
     </main>
   </div>
 
   <nav class="bottom-nav glass" aria-label="Main navigation">
-    <button class="nav-item active" data-page="home" aria-label="Home"><svg width="23" height="23" viewBox="0 0 24 24" fill="none"><path d="m3.5 10 8.5-7 8.5 7v9.5a1 1 0 0 1-1 1h-5.2v-6.2h-4.6v6.2H4.5a1 1 0 0 1-1-1V10Z" stroke="currentColor" stroke-width="1.65" stroke-linejoin="round"/></svg><span>Home</span></button>
-    <button class="nav-item" data-page="search" aria-label="Search"><svg width="23" height="23" viewBox="0 0 24 24" fill="none"><circle cx="10.8" cy="10.8" r="6.3" stroke="currentColor" stroke-width="1.65"/><path d="m15.5 15.5 4 4" stroke="currentColor" stroke-width="1.65" stroke-linecap="round"/></svg><span>Search</span></button>
-    <button class="nav-item create-nav" data-page="create" aria-label="Create post"><i class="create-glyph"><svg width="23" height="23" viewBox="0 0 24 24" fill="none"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></i><span>Create</span></button>
-    <button class="nav-item activity-nav" data-page="activity" aria-label="Activity"><svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M20.8 8.8c0 4.4-8.8 10.2-8.8 10.2S3.2 13.2 3.2 8.8a4.5 4.5 0 0 1 8.8-1.3 4.5 4.5 0 0 1 8.8 1.3Z" stroke="currentColor" stroke-width="1.65" stroke-linejoin="round"/></svg><span>Activity</span></button>
-    <button class="nav-item" data-page="profile" aria-label="Profile"><svg width="23" height="23" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="8" r="3.5" stroke="currentColor" stroke-width="1.65"/><path d="M4.5 20a7.5 7.5 0 0 1 15 0" stroke="currentColor" stroke-width="1.65" stroke-linecap="round"/></svg><span>Profile</span></button>
+    <button class="nav-item active" data-page="home" aria-label="Home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3.2 10.6 8.8-7.3 8.8 7.3v9.1a1.2 1.2 0 0 1-1.2 1.2h-5.2v-6.2h-4.8v6.2H4.4a1.2 1.2 0 0 1-1.2-1.2z" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" fill="none"/></svg><span>Home</span></button>
+    <button class="nav-item" data-page="reels" aria-label="Reels"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.1" y="3.1" width="17.8" height="17.8" rx="4.3" fill="none" stroke="currentColor" stroke-width="1.9"/><path d="m10 8.2 6.4 3.8-6.4 3.8z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg><span>Reels</span></button>
+    <button class="nav-item create-nav" data-page="create" aria-label="Create post"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.2" y="3.2" width="17.6" height="17.6" rx="5" fill="none" stroke="currentColor" stroke-width="1.9"/><path d="M12 7.5v9M7.5 12h9" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg><span>Create</span></button>
+    <button class="nav-item" data-page="search" aria-label="Search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.6" fill="none" stroke="currentColor" stroke-width="1.9"/><path d="m15.7 15.7 4.1 4.1" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg><span>Search</span></button>
+    <button class="nav-item" data-page="profile" aria-label="Profile"><span class="nav-profile-avatar" data-nav-avatar>BL</span><span>Profile</span></button>
   </nav>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
   <div id="modal-root"></div>
@@ -1807,7 +2557,7 @@
       const githubUsername = "a6y9loccx-boop";
       const githubProfileUrl = "https://github.com/" + githubUsername;
       const cleanHandle = value => String(value || "").replace(/^@+/, "").replace(/[^a-zA-Z0-9_-]/g, "").slice(0, 24) || githubUsername;
-      const defaultProfile = { name: githubUsername, handle: githubUsername, bio: "I build games and websites", avatarColor: "#111116", link: githubProfileUrl };
+      const defaultProfile = { name: githubUsername, handle: githubUsername, bio: "buildinpublic | type-design | photography", avatarColor: "#737373", link: githubProfileUrl };
       const legacyDefaultProfile = { name: "bylockkk", handle: "bylockkk", link: "github.com/bylockkk" };
       const legacySeededRepoSlugs = new Map([
         ["bylockkk/Pocket-Gizmo", githubUsername + "/Pocket-Gizmo"],
@@ -1847,7 +2597,7 @@
       const storageKey = "gitthread-luxury-v1";
       let state = { profile: Object.assign({}, defaultProfile), posts: starterPosts, following: [], starred: [], ownFollowed: false, githubResults: [], activityLog: [] };
       let githubUsers = [], githubMode = "repositories", githubPage = 1, githubTotalCount = 0, githubSearchHasRun = false, githubSearchMessage = "", githubSearchLoading = false, githubProfileData = null, githubProfileStatus = "idle", githubProfileError = "", githubProfileRequest = null, githubDetailsToken = 0;
-      let activePage = "home", feedFilter = "for-you", profileTab = "threads", searchQuery = "", searchScope = "all", postType = "normal", openComments = new Set(), toastTimer = 0, composerImageData = "", composerTagIndex = 0, composerPollEnabled = false;
+      let activePage = "home", feedFilter = "for-you", profileTab = "posts", searchQuery = "", searchScope = "all", postType = "normal", openComments = new Set(), toastTimer = 0, composerImageData = "", composerTagIndex = 0, composerPollEnabled = false;
 
       function loadState() {
         try {
@@ -1857,6 +2607,7 @@
           if (Array.isArray(stored.posts)) state.posts = stored.posts;
           let migratedIdentity = false;
           const removedCachedResults = Object.prototype.hasOwnProperty.call(stored, "githubResults");
+          if (state.profile.bio === "I build games and websites") { state.profile.bio = defaultProfile.bio; migratedIdentity = true; }
           if (state.profile.name === legacyDefaultProfile.name) { state.profile.name = defaultProfile.name; migratedIdentity = true; }
           if (state.profile.handle === legacyDefaultProfile.handle) { state.profile.handle = defaultProfile.handle; migratedIdentity = true; }
           if (state.profile.link === legacyDefaultProfile.link || state.profile.link === "https://github.com/bylockkk") {
@@ -1873,7 +2624,10 @@
           if (Array.isArray(stored.starred)) state.starred = stored.starred;
           if (Array.isArray(stored.activityLog)) state.activityLog = stored.activityLog.slice(0, 100);
           state.ownFollowed = Boolean(stored.ownFollowed);
-          if (state.profile.avatarColor === "#705b34") state.profile.avatarColor = defaultProfile.avatarColor;
+          if (state.profile.avatarColor === "#705b34" || state.profile.avatarColor === "#111116") {
+            state.profile.avatarColor = defaultProfile.avatarColor;
+            migratedIdentity = true;
+          }
           const featuredPhoto = state.posts.find(post => post.id === "seed-1");
           if (featuredPhoto) featuredPhoto.media = true;
           if (migratedIdentity || removedCachedResults) saveState();
@@ -1915,8 +2669,9 @@
         return (parts.length > 1 ? parts[0][0] + parts[1][0] : parts[0].slice(0, 2)).toUpperCase();
       }
       function avatar(person, extra = "") {
-        const custom = person.avatar === "avatar-me" ? ` style="background:linear-gradient(145deg,${escapeHTML(state.profile.avatarColor)},#17171b);border-color:rgba(255,255,255,.82)"` : "";
-        return `<span class="avatar ${escapeHTML(person.avatar || "avatar-me")} ${extra}"${custom} aria-hidden="true">${escapeHTML(person.initials)}</span>`;
+        const custom = person.avatar === "avatar-me" ? ` style="background:${escapeHTML(state.profile.avatarColor)};border-color:rgba(0,0,0,.08)"` : "";
+        const photo = person.avatar === "avatar-me" ? `<img class="avatar-photo" src="https://github.com/${githubUsername}.png?size=200" alt="" loading="lazy"><span class="avatar-fallback">${escapeHTML(person.initials)}</span>` : escapeHTML(person.initials);
+        return `<span class="avatar ${escapeHTML(person.avatar || "avatar-me")} ${extra}"${custom} aria-hidden="true">${photo}</span>`;
       }
       function formatCount(number) {
         const value = Number(number);
@@ -1949,13 +2704,15 @@
       }
       function navigate(page) {
         if (page === "create") { createModal(); return; }
-        if (!["home", "search", "github", "profile", "activity"].includes(page)) return;
+        if (!["home", "search", "github", "profile", "activity", "reels"].includes(page)) return;
         activePage = page;
         $$(".page").forEach(section => section.classList.toggle("active", section.id === "page-" + page));
         $$(".nav-item").forEach(button => button.classList.toggle("active", button.dataset.page === page));
         if (page === "profile") renderProfile();
         if (page === "search") renderSearch();
         if (page === "github") { renderGitHub(); loadGitHubProfile(); }
+        if (page === "reels") renderReels();
+        if (page === "activity") renderActivity();
         window.scrollTo({ top: 0, behavior: "smooth" });
       }
       const seedTags = {
@@ -1973,8 +2730,8 @@
         "seed-6": "https://images.unsplash.com/photo-1494438639946-1ebd1d20bf85?auto=format&fit=crop&w=1400&q=85"
       };
       function postTags(post) {
-        const fromText = Array.from(String(post.text || "").matchAll(/#([a-z0-9_]+)/gi), match => match[1].toLowerCase());
-        return Array.from(new Set((fromText.length ? fromText : (post.tags || seedTags[post.id] || [])).map(tag => String(tag).replace(/^#/, "").toLowerCase()).filter(Boolean)));
+        const fromText = Array.from(String(post.text || "").matchAll(/#([a-z0-9_-]+)/gi), match => match[1].toLowerCase());
+        return Array.from(new Set((fromText.length ? fromText : (post.tags || seedTags[post.id] || [])).map(tag => String(tag).replace(/^#/, "").toLowerCase()).map(tag => tag === "typedesign" ? "type-design" : tag).filter(Boolean)));
       }
       function pollHTML(post) {
         if (!post.poll || !Array.isArray(post.poll.options)) return "";
@@ -2006,14 +2763,13 @@
         return `<article class="post" data-post="${escapeHTML(post.id)}">
           <div class="post-rail"><button class="post-avatar-button" data-action="profile-person" data-person="${escapeHTML(post.author)}" aria-label="Open ${escapeHTML(person.name)} profile">${avatar(person)}${storyBadge}</button></div>
           <div class="post-content">
-            <div class="post-head"><div class="post-meta"><div class="author-line"><button class="author-name" data-action="profile-person" data-person="${escapeHTML(post.author)}">${escapeHTML(person.name)}${post.author === "me" ? verifiedBadge() : ""}</button><span class="handle">${escapeHTML(person.handle)}</span><span class="post-time">${escapeHTML(post.time || "now")}</span></div></div><button class="icon-button" style="width:30px;height:30px" data-action="share" data-id="${escapeHTML(post.id)}" aria-label="Share thread"><svg width="17" height="17" viewBox="0 0 24 24" fill="none"><path d="M12 15V3m0 0L7.5 7.5M12 3l4.5 4.5M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>
+            <div class="post-head"><div class="post-meta"><div class="author-line"><button class="author-name" data-action="profile-person" data-person="${escapeHTML(post.author)}">${escapeHTML(person.name)}${post.author === "me" ? verifiedBadge() : ""}</button><span class="handle">${escapeHTML(person.handle)}</span><span class="post-time">${escapeHTML(post.time || "now")}</span></div></div><button class="icon-button post-more" style="width:32px;height:32px" data-action="post-menu" data-id="${escapeHTML(post.id)}" aria-label="More thread options"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="5" cy="12" r="1" fill="currentColor"/><circle cx="12" cy="12" r="1" fill="currentColor"/><circle cx="19" cy="12" r="1" fill="currentColor"/></svg></button></div>
             <div class="post-text">${escapeHTML(post.text)}</div>${postTagHTML(post)}${media}${pollHTML(post)}${post.repo ? repoCard(post.repo, String(post.id).startsWith("seed-")) : ""}
             <div class="post-actions">
               <button class="post-action ${post.liked ? "liked" : ""}" data-action="like" data-id="${escapeHTML(post.id)}" aria-label="${post.liked ? "Unlike" : "Like"} · ${post.likes} likes"><svg viewBox="0 0 24 24" fill="${post.liked ? "currentColor" : "none"}"><path d="M20.8 8.8c0 4.4-8.8 10.2-8.8 10.2S3.2 13.2 3.2 8.8a4.5 4.5 0 0 1 8.8-1.3 4.5 4.5 0 0 1 8.8 1.3Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg><span>${formatCount(post.likes)}</span></button>
               <button class="post-action" data-action="comment" data-id="${escapeHTML(post.id)}" aria-label="Comment · ${post.comments} comments"><svg viewBox="0 0 24 24" fill="none"><path d="M20 11.6a7.8 7.8 0 0 1-8 7.6 8.8 8.8 0 0 1-3.3-.7L4 20l1.5-3.4a7.2 7.2 0 0 1-1.5-4.5 7.8 7.8 0 0 1 8-7.6 7.8 7.8 0 0 1 8 7.1Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg><span>${formatCount(post.comments)}</span></button>
               <button class="post-action ${post.reposted ? "reposted" : ""}" data-action="repost" data-id="${escapeHTML(post.id)}" aria-label="${post.reposted ? "Undo repost" : "Repost"} · ${post.reposts} reposts"><svg viewBox="0 0 24 24" fill="none"><path d="m17 2 4 4-4 4M3 11V9a3 3 0 0 1 3-3h15M7 22l-4-4 4-4m14-1v2a3 3 0 0 1-3 3H3" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg><span>${formatCount(post.reposts)}</span></button>
-              <button class="post-action ${post.saved ? "saved" : ""}" data-action="save" data-id="${escapeHTML(post.id)}" aria-label="${post.saved ? "Remove saved thread" : "Save thread"}"><svg viewBox="0 0 24 24" fill="${post.saved ? "currentColor" : "none"}"><path d="M6 4.8A1.8 1.8 0 0 1 7.8 3h8.4A1.8 1.8 0 0 1 18 4.8V21l-6-4-6 4V4.8Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg></button>
-              <button class="post-action share-action" data-action="share" data-id="${escapeHTML(post.id)}" aria-label="Share thread"><svg viewBox="0 0 24 24" fill="none"><path d="M12 15V3m0 0L7.5 7.5M12 3l4.5 4.5M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+              <button class="post-action share-action" data-action="share" data-id="${escapeHTML(post.id)}" aria-label="Share thread"><svg viewBox="0 0 24 24" fill="none"><path d="m21 3-7.5 18-3.8-7.7L2 9.5 21 3Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M21 3 9.7 13.3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
             </div><div class="post-summary">${formatCount(post.comments)} replies · ${formatCount(post.likes)} likes</div>${commentRows}
           </div>
         </article>`;
@@ -2025,7 +2781,7 @@
       }
       function renderHome() {
         $("#home-posts").innerHTML = filteredPosts(feedFilter).map(postHTML).join("") || '<div class="empty-state glass"><strong>A quiet moment.</strong><p>Share a thought or follow a creator to bring this feed to life.</p></div>';
-        const storyPeople = ["me"];
+        const storyPeople = ["me", "maya", "theo", "jules", "ari", "rin", "sam"];
         $("#stories").innerHTML = storyPeople.map((id, index) => {
           const person = personFor(id);
           return `<button class="story" data-action="${id === "me" ? "create" : "story"}" data-person="${escapeHTML(id)}" aria-label="${id === "me" ? "Add your story" : "View " + escapeHTML(person.name) + " story"}"><span class="story-ring ${id === "me" ? "story-add" : ""}">${avatar(person)}</span><span class="story-name">${id === "me" ? "Your story" : escapeHTML(person.name.split(" ")[0])}</span></button>`;
@@ -2196,12 +2952,11 @@
         loadMore.textContent = "Load more";
       }
       function renderGitHub() {
-        const initialsValue = initials(state.profile.name);
         const profileStats = githubProfileData
           ? [githubProfileData.followers, githubProfileData.following, githubProfileData.public_repos].map(value => formatCount(Number(value) || 0))
           : ["—", "—", "—"];
         const profileStatus = githubProfileStatus === "loading" ? "Loading live public GitHub stats…" : githubProfileStatus === "error" ? `Live profile stats unavailable: ${githubProfileError}` : githubProfileData ? "Live stats from GitHub’s public API." : "Public stats load when you open this page.";
-        $("#github-profile-card").innerHTML = `<div class="github-profile-main"><span class="avatar-ring"><span class="avatar avatar-me" style="background:linear-gradient(145deg,${escapeHTML(state.profile.avatarColor)},#17120b)">${escapeHTML(initialsValue)}</span></span><div class="github-profile-copy"><h2 class="github-profile-name">${escapeHTML(state.profile.name)} ${verifiedBadge()}</h2><div class="github-profile-handle">@${escapeHTML(cleanHandle(state.profile.handle))}</div><div class="github-profile-bio">${escapeHTML(state.profile.bio)}</div></div></div><div class="github-profile-actions"><a class="outline-button" href="${githubProfileUrl}" target="_blank" rel="noopener noreferrer">View GitHub ↗</a><button class="outline-button" data-action="copy-profile">Copy profile link</button></div><div class="github-stats"><div class="stat"><strong>${profileStats[0]}</strong><span>Followers</span></div><div class="stat"><strong>${profileStats[1]}</strong><span>Following</span></div><div class="stat"><strong>${profileStats[2]}</strong><span>Repositories</span></div></div><p class="github-source-note">${escapeHTML(profileStatus)}</p>`;
+        $("#github-profile-card").innerHTML = `<div class="github-profile-main"><span class="avatar-ring">${avatar(personFor("me"))}</span><div class="github-profile-copy"><h2 class="github-profile-name">brand lockkk ${verifiedBadge()}</h2><div class="github-profile-handle">@bylockkk</div><div class="github-profile-bio">${escapeHTML(state.profile.bio)}</div></div></div><div class="github-profile-actions"><a class="outline-button" href="${githubProfileUrl}" target="_blank" rel="noopener noreferrer">View GitHub ↗</a><button class="outline-button" data-action="copy-profile">Copy profile link</button></div><div class="github-stats"><div class="stat"><strong>${profileStats[0]}</strong><span>Followers</span></div><div class="stat"><strong>${profileStats[1]}</strong><span>Following</span></div><div class="stat"><strong>${profileStats[2]}</strong><span>Repositories</span></div></div><p class="github-source-note">${escapeHTML(profileStatus)}</p>`;
         const activityByDay = Array(364).fill(0);
         const now = Date.now();
         state.activityLog.forEach(activity => {
@@ -2413,54 +3168,79 @@
         $("#search-count").textContent = query ? `${results.length} match${results.length === 1 ? "" : "es"}` : "Explore";
         $("#search-heading").textContent = `${scopeLabels[searchScope]} results`;
         $("#search-category").textContent = scopeLabels[searchScope].toUpperCase();
-        const fallbackTags = ["buildinpublic", "filmphotography", "typedesign", "studio", "opensource", "brandidentity"];
+        const fallbackTags = ["buildinpublic", "filmphotography", "type-design", "studio"];
         const metrics = new Map(fallbackTags.map(tag => [tag, { tag, threads: 0, activity: 0 }]));
         state.posts.forEach(post => postTags(post).forEach(tag => {
-          const item = metrics.get(tag) || { tag, threads: 0, activity: 0 };
+          const normalizedTag = tag === "typedesign" ? "type-design" : tag;
+          const item = metrics.get(normalizedTag) || { tag: normalizedTag, threads: 0, activity: 0 };
           item.threads += 1;
           item.activity += Math.max(0, Number(post.likes) || 0) + Math.max(0, Number(post.comments) || 0) + Math.max(0, Number(post.reposts) || 0);
-          metrics.set(tag, item);
+          metrics.set(normalizedTag, item);
         }));
         const orderedTrends = Array.from(metrics.values()).sort((a, b) => b.threads - a.threads || fallbackTags.indexOf(a.tag) - fallbackTags.indexOf(b.tag)).slice(0, 6);
-        $("#trending-tags").innerHTML = orderedTrends.map((item, index) => `<button type="button" class="trending-row" data-action="search-tag" data-search-tag="${escapeHTML(item.tag)}"><span class="trend-rank">${String(index + 1).padStart(2, "0")}</span><span class="trend-copy"><span class="trend-tag">#${escapeHTML(item.tag)}</span><span class="trend-description">${item.threads} thread${item.threads === 1 ? "" : "s"} · ${formatCount(item.activity)} interactions</span></span><span class="trend-arrow">›</span></button>`).join("");
+        $("#trending-tags").innerHTML = orderedTrends.slice(0, 4).map((item, index) => `<button type="button" class="trending-row" data-action="search-tag" data-search-tag="${escapeHTML(item.tag)}"><span class="trend-rank">${String(index + 1).padStart(2, "0")}</span><span class="trend-copy"><span class="trend-tag">#${escapeHTML(item.tag)}</span><span class="trend-description">${item.threads} thread${item.threads === 1 ? "" : "s"} · ${formatCount(item.activity)} interactions</span></span><span class="trend-arrow">›</span></button>`).join("");
         const suggested = creators.slice(0, 5);
         $("#suggested-creators").innerHTML = suggested.map(item => {
           const person = people[item.id], followed = state.following.includes(item.id);
           return `<div class="suggested-person">${avatar(person)}<div class="suggested-info"><span class="suggested-name">${escapeHTML(person.name)}</span><span class="suggested-handle">${escapeHTML(person.handle)}</span><span class="suggested-bio">${escapeHTML(person.bio)}</span></div><button class="follow-button ${followed ? "following" : ""}" data-action="follow" data-person="${item.id}">${followed ? "Following" : "Follow"}</button></div>`;
         }).join("");
       }
+      function profilePostTile(post) {
+        const imageSource = post.imageDataUrl || post.mediaUrl || seededMedia[post.id] || "";
+        const art = imageSource
+          ? `<img src="${escapeHTML(imageSource)}" alt="" loading="lazy">`
+          : `<span class="profile-grid-art"><span>${escapeHTML(post.text.slice(0, 76))}</span></span>`;
+        return `<button type="button" class="profile-grid-tile" data-action="view-post" data-id="${escapeHTML(post.id)}" aria-label="Open post: ${escapeHTML(post.text.slice(0, 90))}">${art}<span class="profile-grid-count"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.8 8.8c0 4.4-8.8 10.2-8.8 10.2S3.2 13.2 3.2 8.8a4.5 4.5 0 0 1 8.8-1.3 4.5 4.5 0 0 1 8.8 1.3Z" fill="currentColor"/></svg>${formatCount(post.likes)}</span></button>`;
+      }
+      function renderReels() {
+        const posts = state.posts.filter(post => post.imageDataUrl || post.mediaUrl || post.media || seededMedia[post.id]);
+        $("#reels-grid").innerHTML = posts.length
+          ? posts.map(profilePostTile).join("")
+          : `<div class="profile-empty"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="7" y="7" width="34" height="34" rx="8"/><path d="m20 17 12 7-12 7z"/></svg><strong>No reels yet</strong><span>Share a photo or video to see it here.</span><button class="outline-button" data-page="create">Create a post</button></div>`;
+      }
+      function renderActivity() {
+        const describe = activity => {
+          const post = state.posts.find(item => item.id === activity.postId);
+          const person = people[activity.personId];
+          const repo = collectRepos().find(item => item.slug === activity.repoSlug);
+          const descriptions = {
+            post: ["You shared a post", post ? post.text : activity.text],
+            like: ["You liked a post", post ? personFor(post.author).name : activity.text],
+            unlike: ["You removed a like", activity.text],
+            comment: ["You commented", activity.text],
+            repost: ["You reposted a post", activity.text],
+            follow: [`You followed ${person ? person.name : "a creator"}`, person ? person.handle : ""],
+            unfollow: [`You unfollowed ${person ? person.name : "a creator"}`, person ? person.handle : ""],
+            star: [`You saved ${repo ? repo.name : "a repository"}`, activity.repoSlug]
+          };
+          return descriptions[activity.type] || null;
+        };
+        const entries = state.activityLog.map(describe).filter(Boolean).slice(0, 25);
+        const content = entries.length
+          ? `<div class="activity-list">${entries.map(([title, detail]) => `<article class="activity-row"><span class="activity-row-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.8 8.8c0 4.4-8.8 10.2-8.8 10.2S3.2 13.2 3.2 8.8a4.5 4.5 0 0 1 8.8-1.3 4.5 4.5 0 0 1 8.8 1.3Z"/></svg></span><span><strong>${escapeHTML(title)}</strong><small>${escapeHTML(detail || "Saved on this device")}</small></span></article>`).join("")}</div>`
+          : `<div class="activity-empty"><div class="activity-empty-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M20.8 8.8c0 4.4-8.8 10.2-8.8 10.2S3.2 13.2 3.2 8.8a4.5 4.5 0 0 1 8.8-1.3 4.5 4.5 0 0 1 8.8 1.3Z"/></svg></div><h2>Activity will find you</h2><p>Your likes, posts, follows, and saved repositories will appear here.</p></div>`;
+        $("#activity-content").innerHTML = content;
+      }
       function renderProfile() {
-        const mine = state.posts.filter(post => post.author === "me");
+        const mine = state.posts.filter(post => post.author === "me" && !String(post.id).startsWith("seed-"));
         const liked = state.posts.filter(post => post.liked);
-        const repliedPosts = state.posts.filter(post => Array.isArray(post.commentList) && post.commentList.some(comment => comment.author === "me"));
-        const mediaPosts = state.posts.filter(post => post.imageDataUrl || post.mediaUrl || post.media);
-        const savedPosts = state.posts.filter(post => post.saved);
-        const tabPosts = {
-          threads: mine,
-          replies: repliedPosts,
-          reels: mediaPosts,
-          saved: savedPosts,
-          liked,
-          repos: []
-        };
-        const emptyCopy = {
-          threads: ["Your first thread starts here.", "Share a thought or a project and it will live here."],
-          replies: ["No replies yet.", "Your replies to conversations will show up here."],
-          reels: ["No media threads yet.", "Threads with photos will show up here."],
-          saved: ["Nothing saved yet.", "Save a thread and it will be easy to find here."],
-          liked: ["No liked threads yet.", "Threads you like will show up here."],
-          repos: ["No repositories yet.", "Your GitHub projects are available in the GitHub tab."]
-        };
         const tabContent = profileTab === "repos"
           ? myRepos.map(repo => renderRepoRow(repo, false)).join("")
-          : (tabPosts[profileTab] || []).map(postHTML).join("") || `<div class="empty-state"><strong>${emptyCopy[profileTab][0]}</strong><p>${emptyCopy[profileTab][1]}</p></div>`;
+          : (profileTab === "liked" ? liked : mine).map(profilePostTile).join("");
+        const emptyGrid = `<div class="profile-empty"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M8 15.5A3.5 3.5 0 0 1 11.5 12h5l2.2-3h10.6l2.2 3h5a3.5 3.5 0 0 1 3.5 3.5v20a3.5 3.5 0 0 1-3.5 3.5h-26A3.5 3.5 0 0 1 7 35.5v-20Z"/><circle cx="24" cy="25" r="7"/><path d="M33 17h3"/></svg><strong>Create your first post</strong><span>Make this space your own</span><button class="outline-button" data-page="create">Create post</button></div>`;
         const link = state.profile.link.replace(/^https?:\/\//, "");
-        $("#profile-content").innerHTML = `<div class="page-heading"><h1 class="page-title">Profile</h1></div><div class="profile-card-main glass"><div class="profile-header"><div class="profile-head-copy"><h2 class="profile-name">${escapeHTML(state.profile.name)} ${verifiedBadge("profile-name-verified")}</h2><div class="profile-handle">@${escapeHTML(cleanHandle(state.profile.handle))}</div></div><div class="profile-avatar-wrap"><span class="avatar-ring">${avatar({ name: state.profile.name, initials: initials(state.profile.name), avatar: "avatar-me" })}</span>${verifiedBadge("profile-avatar-verified")}</div></div><p class="profile-bio">${escapeHTML(state.profile.bio)}</p><a class="profile-link" href="https://${escapeHTML(link)}" target="_blank" rel="noopener noreferrer">↗ ${escapeHTML(link)}</a><div class="profile-stats"><span><b>0</b> Followers</span><span><b>${state.following.length}</b> Following</span><span><b>${mine.length}</b> Threads</span></div><div class="profile-buttons"><button class="outline-button profile-edit" data-action="edit-profile">Edit profile</button><button class="outline-button profile-share" data-action="share-profile">Share</button></div></div><div class="profile-tabs" role="tablist" aria-label="Profile content"><button class="profile-tab ${profileTab === "threads" ? "active" : ""}" data-profile-tab="threads" role="tab" aria-selected="${profileTab === "threads"}">Threads</button><button class="profile-tab ${profileTab === "replies" ? "active" : ""}" data-profile-tab="replies" role="tab" aria-selected="${profileTab === "replies"}">Replies</button><button class="profile-tab ${profileTab === "reels" ? "active" : ""}" data-profile-tab="reels" role="tab" aria-selected="${profileTab === "reels"}">Reels</button><button class="profile-tab ${profileTab === "saved" ? "active" : ""}" data-profile-tab="saved" role="tab" aria-selected="${profileTab === "saved"}">Saved</button><button class="profile-tab ${profileTab === "liked" ? "active" : ""}" data-profile-tab="liked" role="tab" aria-selected="${profileTab === "liked"}">Liked</button><button class="profile-tab ${profileTab === "repos" ? "active" : ""}" data-profile-tab="repos" role="tab" aria-selected="${profileTab === "repos"}">Repos</button></div><div class="profile-posts">${tabContent}</div>`;
+        const navAvatar = $("[data-nav-avatar]");
+        if (navAvatar) navAvatar.textContent = initials(state.profile.name);
+        $("#profile-content").innerHTML = `<div class="profile-card-main"><div class="profile-header"><div class="profile-head-copy"><h1 class="profile-name">${escapeHTML(state.profile.name)} ${verifiedBadge("profile-name-verified")}</h1><div class="profile-handle">@${escapeHTML(cleanHandle(state.profile.handle))}</div><p class="profile-bio">${escapeHTML(state.profile.bio)}</p></div><div class="profile-avatar-wrap">${avatar({ name: state.profile.name, initials: initials(state.profile.name), avatar: "avatar-me" })}${verifiedBadge("profile-avatar-verified")}</div></div><div class="profile-stats"><span><b>0</b><small>Followers</small></span><span><b>${state.following.length}</b><small>Following</small></span><span><b>${myRepos.length}</b><small>Repos</small></span></div><div class="profile-buttons"><button class="outline-button profile-edit" data-action="edit-profile">Edit profile</button><button class="outline-button profile-share" data-action="share-profile">Share profile</button></div><div class="profile-dashboard"><div><strong>Creator dashboard</strong><span>${mine.length} posts · ${state.starred.length} saved repos</span></div><button type="button" data-page="activity">Activity <span aria-hidden="true">›</span></button></div><a class="profile-link" href="https://${escapeHTML(link)}" target="_blank" rel="noopener noreferrer">${escapeHTML(link)}</a></div><div class="profile-tabs" role="tablist" aria-label="Profile content"><button class="profile-tab ${profileTab === "posts" ? "active" : ""}" data-profile-tab="posts" role="tab" aria-selected="${profileTab === "posts"}">Posts</button><button class="profile-tab ${profileTab === "repos" ? "active" : ""}" data-profile-tab="repos" role="tab" aria-selected="${profileTab === "repos"}">Repos</button><button class="profile-tab ${profileTab === "liked" ? "active" : ""}" data-profile-tab="liked" role="tab" aria-selected="${profileTab === "liked"}">Liked</button></div><div class="profile-posts ${profileTab === "repos" ? "repo-profile-list" : "post-profile-grid"}">${tabContent || (profileTab === "posts" ? emptyGrid : `<div class="profile-empty"><strong>No liked posts yet</strong><span>Posts you like will be collected here.</span><button class="outline-button" data-page="home">Explore posts</button></div>`)}</div>`;
       }
       function renderAll() { renderHome(); renderSearch(); renderGitHub(); renderProfile(); }
       function modal(title, content) {
         $("#modal-root").innerHTML = `<div class="modal-layer" data-action="close-modal"><section class="modal glass" role="dialog" aria-modal="true" aria-label="${escapeHTML(title)}"><div class="modal-top"><h2 class="modal-title">${escapeHTML(title)}</h2><button class="icon-button modal-close" data-action="close-modal" aria-label="Close dialog"><svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="m6 6 12 12M18 6 6 18" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button></div>${content}</section></div>`;
         const first = $("input,textarea,button", $(".modal")); if (first) first.focus({ preventScroll: true });
+      }
+      function showPostDetails(id) {
+        const post = state.posts.find(item => item.id === id);
+        if (post) modal("Post", postHTML(post));
       }
       function openCreatorModal(id) {
         const person = people[id];
@@ -2469,8 +3249,8 @@
         modal("Creator profile", `<div class="creator-profile">${avatar(person)}<div class="creator-profile-copy"><h3 class="creator-profile-name">${escapeHTML(person.name)}</h3><div class="creator-profile-handle">${escapeHTML(person.handle)}</div></div></div><p class="creator-profile-bio">${escapeHTML(person.bio)}</p><p class="form-note">A thoughtful voice in your maker community.</p><button class="follow-button ${isFollowing ? "following" : ""}" style="width:100%;min-height:36px" data-action="follow" data-person="${escapeHTML(id)}">${isFollowing ? "Following" : "Follow"}</button>`);
       }
       function editProfileModal() {
-        const colors = ["#0d1117", "#22272e", "#454c56", "#6e7681", "#58a6ff"];
-        const colorNames = ["Ink", "Graphite", "Slate", "Steel", "Blue"];
+        const colors = ["#737373", "#525252", "#a3a3a3", "#d4d4d4", "#262626"];
+        const colorNames = ["Gray", "Charcoal", "Silver", "Light gray", "Ink"];
         if (!colors.includes(state.profile.avatarColor)) { colors.unshift(state.profile.avatarColor); colorNames.unshift("Current"); }
         modal("Edit your profile", `<form id="edit-profile-form"><label class="field-label" for="edit-name">Display name</label><input class="field" id="edit-name" name="name" maxlength="32" value="${escapeHTML(state.profile.name)}" required><label class="field-label" for="edit-bio">Bio</label><textarea class="field-textarea" id="edit-bio" name="bio" maxlength="180" required>${escapeHTML(state.profile.bio)}</textarea><label class="field-label" for="edit-link">Profile link</label><input class="field" id="edit-link" name="link" maxlength="80" value="${escapeHTML(state.profile.link)}"><label class="field-label" for="edit-color">Avatar color</label><select class="field-select" id="edit-color" name="color">${colors.map((color, index) => `<option value="${color}" ${state.profile.avatarColor === color ? "selected" : ""}>${colorNames[index]}</option>`).join("")}</select><button class="modal-submit" type="submit">Save changes</button></form>`);
       }
@@ -2479,6 +3259,7 @@
         composerPollEnabled = false;
         $("#modal-root").innerHTML = `<div class="modal-layer" data-action="close-modal"><section class="modal glass composer-modal" role="dialog" aria-modal="true" aria-label="New thread"><form id="modal-create-form">
           <div class="composer-modal-top"><button class="composer-cancel" type="button" data-action="close-modal">Cancel</button><h2 class="modal-title">New thread</h2><button class="composer-submit" id="composer-submit" type="submit" disabled>Post</button></div>
+          <div class="composer-type-choices" role="group" aria-label="Post type"><button type="button" class="composer-type-choice active" data-modal-type="normal">Normal post</button><button type="button" class="composer-type-choice" data-modal-type="repo">GitHub repo post</button></div>
           <div class="composer-author">${avatar(personFor("me"))}<div class="composer-author-info"><div class="composer-author-name">${escapeHTML(state.profile.name)} ${verifiedBadge()}</div><textarea class="composer-textarea" id="modal-post-text" maxlength="500" placeholder="What's new?" aria-label="Write your thread"></textarea></div></div>
           <div class="composer-image-preview" id="modal-image-preview" hidden><img id="modal-image-preview-img" alt="Selected image preview"><button class="composer-image-remove" type="button" data-action="remove-image" aria-label="Remove selected image">×</button></div>
           <div class="composer-poll-fields" id="modal-poll-fields" hidden><input id="modal-poll-one" maxlength="80" placeholder="Option 1" aria-label="Poll option one"><input id="modal-poll-two" maxlength="80" placeholder="Option 2" aria-label="Poll option two"></div>
@@ -2490,7 +3271,7 @@
             <button type="button" class="composer-tool" id="composer-poll-button" data-action="toggle-poll"><svg viewBox="0 0 24 24" fill="none"><path d="M5 6h14M5 12h9M5 18h6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><circle cx="18" cy="16.5" r="3" stroke="currentColor" stroke-width="1.6"/></svg>Poll</button>
             <button type="button" class="composer-tool" data-action="improve-draft"><svg viewBox="0 0 24 24" fill="none"><path d="m12 3 1.5 5.5L19 10l-5.5 1.5L12 17l-1.5-5.5L5 10l5.5-1.5L12 3ZM19 16l.8 2.2L22 19l-2.2.8L19 22l-.8-2.2L16 19l2.2-.8L19 16Z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></svg>Tidy text</button>
             <button type="button" class="composer-tool" data-action="add-tag"># Tags</button>
-            <button type="button" class="composer-tool" id="composer-repo-button" data-action="toggle-repo">⌘ Repo</button>
+            <button type="button" class="composer-tool" id="composer-repo-button" data-action="toggle-repo" aria-label="Show GitHub repository fields"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M8 3H5a2 2 0 0 0-2 2v3M16 3h3a2 2 0 0 1 2 2v3M8 21H5a2 2 0 0 1-2-2v-3m13 5h3a2 2 0 0 0 2-2v-3M8 12h8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>Repo</button>
           </div>
           <input type="file" id="modal-image-file" accept="image/*" hidden>
         </form></section></div>`;
@@ -2499,7 +3280,7 @@
       function postNew(text, repo, imageData, pollOptions) {
         const id = "post-" + Date.now();
         const poll = pollOptions ? { options: pollOptions, votes: pollOptions.map(() => 0), choice: null } : null;
-        state.posts.unshift({ id, author: "me", time: "now", text, likes: 0, comments: 0, reposts: 0, liked: false, reposted: false, saved: false, media: Boolean(imageData), imageDataUrl: imageData || "", tags: Array.from(new Set((text.match(/#([a-z0-9_]+)/gi) || []).map(tag => tag.slice(1).toLowerCase()))), repo: repo || null, poll, commentList: [] });
+        state.posts.unshift({ id, author: "me", time: "now", text, likes: 0, comments: 0, reposts: 0, liked: false, reposted: false, saved: false, media: Boolean(imageData), imageDataUrl: imageData || "", tags: Array.from(new Set((text.match(/#([a-z0-9_-]+)/gi) || []).map(tag => tag.slice(1).toLowerCase()))), repo: repo || null, poll, commentList: [] });
         recordActivity("post", { postId: id, text });
         saveState(); renderHome(); renderProfile(); renderSearch(); notify("Your thread is live."); navigate("home");
       }
@@ -2682,6 +3463,13 @@
         }
         if (action === "close-modal") { if (event.target === actionButton || actionButton.classList.contains("modal-close")) $("#modal-root").innerHTML = ""; return; }
         if (action === "about") { event.preventDefault(); notify("A quieter corner of the internet, built for makers."); return; }
+        if (action === "post-menu") {
+          const post = state.posts.find(item => item.id === actionButton.dataset.id);
+          if (!post) return;
+          modal("Post options", `<div class="post-menu-options"><button type="button" class="outline-button" data-action="share" data-id="${escapeHTML(post.id)}">Share post</button><button type="button" class="outline-button" data-action="save" data-id="${escapeHTML(post.id)}">${post.saved ? "Remove from saved" : "Save post"}</button></div>`);
+          return;
+        }
+        if (action === "view-post") { showPostDetails(actionButton.dataset.id); return; }
         if (action === "repo-details") { showRepoDetails(actionButton.dataset.repo); return; }
         if (action === "repo-issues") { showRepoIssues(actionButton.dataset.repo, actionButton); return; }
         if (action === "github-user-details") { showGitHubUserDetails(actionButton.dataset.user); return; }
@@ -2718,6 +3506,7 @@
         }
         if (action === "like" || action === "repost" || action === "comment" || action === "share" || action === "save") {
           const post = state.posts.find(item => item.id === actionButton.dataset.id); if (!post) return;
+          if (actionButton.closest(".modal")) $("#modal-root").innerHTML = "";
           if (action === "like") { post.liked = !post.liked; post.likes += post.liked ? 1 : -1; recordActivity(post.liked ? "like" : "unlike", { postId: post.id, text: post.text }); saveState(); renderHome(); renderProfile(); renderSearch(); notify(post.liked ? "A little love sent ✨" : "Like removed."); }
           if (action === "repost") { post.reposted = !post.reposted; post.reposts += post.reposted ? 1 : -1; recordActivity(post.reposted ? "repost" : "unrepost", { postId: post.id, text: post.text }); saveState(); renderHome(); renderProfile(); notify(post.reposted ? "Shared to your corner." : "Repost removed."); }
           if (action === "save") { post.saved = !post.saved; recordActivity(post.saved ? "save" : "unsave", { postId: post.id, text: post.text }); saveState(); renderHome(); renderProfile(); notify(post.saved ? "Saved to your corner." : "Removed from saved threads."); }
@@ -2740,6 +3529,7 @@
       });
       document.addEventListener("error", event => {
         if (event.target instanceof HTMLImageElement && event.target.closest(".post-media")) event.target.remove();
+        if (event.target instanceof HTMLImageElement && event.target.classList.contains("avatar-photo")) event.target.remove();
       }, true);
       document.addEventListener("change", async event => {
         if (["github-language-filter", "github-sort", "github-order"].includes(event.target.id)) {
