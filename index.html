@@ -968,8 +968,17 @@
       const $ = (selector, root = document) => root.querySelector(selector);
       const $$ = (selector, root = document) => Array.from(root.querySelectorAll(selector));
       const escapeHTML = value => String(value).replace(/[&<>"']/g, char => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[char]));
-      const cleanHandle = value => String(value || "").replace(/^@+/, "").replace(/[^a-zA-Z0-9_-]/g, "").slice(0, 24) || "bylockkk";
-      const defaultProfile = { name: "bylockkk", handle: "bylockkk", bio: "I build games and websites", avatarColor: "#111116", link: "github.com/bylockkk" };
+      const githubUsername = "a6y9loccx-boop";
+      const githubProfileUrl = "https://github.com/" + githubUsername;
+      const cleanHandle = value => String(value || "").replace(/^@+/, "").replace(/[^a-zA-Z0-9_-]/g, "").slice(0, 24) || githubUsername;
+      const defaultProfile = { name: githubUsername, handle: githubUsername, bio: "I build games and websites", avatarColor: "#111116", link: githubProfileUrl };
+      const legacyDefaultProfile = { name: "bylockkk", handle: "bylockkk", link: "github.com/bylockkk" };
+      const legacySeededRepoSlugs = new Map([
+        ["bylockkk/Pocket-Gizmo", githubUsername + "/Pocket-Gizmo"],
+        ["bylockkk/Dont-Get-Caught-Game", githubUsername + "/Dont-Get-Caught-Game"],
+        ["bylockkk/Lock-Arena", githubUsername + "/Lock-Arena"],
+        ["bylockkk/brandlockkk", githubUsername + "/brandlockkk"]
+      ]);
       const people = {
         maya: { name: "Maya Chen", handle: "@mayamakes", initials: "MC", avatar: "avatar-maya", bio: "Design engineer making the web feel a little more like home. Sharing the little details and the in-between." },
         theo: { name: "Theo Brooks", handle: "@theobuilds", initials: "TB", avatar: "avatar-theo", bio: "Indie maker building small things for people who care. Currently shipping something new." },
@@ -980,10 +989,10 @@
         lena: { name: "Lena Park", handle: "@lenapark", initials: "LP", avatar: "avatar-lena", bio: "Making collaborative software at the speed of trust. Here for the little wins." }
       };
       const myRepos = [
-        { name: "Don't-Get-Caught-Game", slug: "bylockkk/Dont-Get-Caught-Game", description: "A fast little stealth game about timing, patience, and not getting caught.", language: "Lua", stars: 248, forks: 37, own: true },
-        { name: "Lock-Arena", slug: "bylockkk/Lock-Arena", description: "A tiny arena game with big energy. Built for friends and friendly rivalries.", language: "JavaScript", stars: 184, forks: 22, own: true },
-        { name: "brandlockkk", slug: "bylockkk/brandlockkk", description: "A home for visual experiments, brand systems, and bits of the process.", language: "HTML", stars: 96, forks: 11, own: true },
-        { name: "Pocket-Gizmo", slug: "bylockkk/Pocket-Gizmo", description: "Useful little utilities that fit right in your pocket.", language: "Python", stars: 73, forks: 9, own: true }
+        { name: "Don't-Get-Caught-Game", slug: githubUsername + "/Dont-Get-Caught-Game", description: "A fast little stealth game about timing, patience, and not getting caught.", language: "Lua", stars: 248, forks: 37, own: true },
+        { name: "Lock-Arena", slug: githubUsername + "/Lock-Arena", description: "A tiny arena game with big energy. Built for friends and friendly rivalries.", language: "JavaScript", stars: 184, forks: 22, own: true },
+        { name: "brandlockkk", slug: githubUsername + "/brandlockkk", description: "A home for visual experiments, brand systems, and bits of the process.", language: "HTML", stars: 96, forks: 11, own: true },
+        { name: "Pocket-Gizmo", slug: githubUsername + "/Pocket-Gizmo", description: "Useful little utilities that fit right in your pocket.", language: "Python", stars: 73, forks: 9, own: true }
       ];
       const trendingRepos = [
         { name: "tiny-ship", slug: "sarahdev/tiny-ship", description: "A minimal launch checklist for indie makers who'd rather build than plan.", language: "JavaScript", stars: 1824, forks: 118 },
@@ -991,7 +1000,7 @@
         { name: "pixel-garden", slug: "mayachen/pixel-garden", description: "Grow a tiny pixel garden while you work through your open tabs.", language: "HTML", stars: 672, forks: 51 }
       ];
       const starterPosts = [
-        { id: "seed-0", author: "me", time: "8m", text: "A little progress on Pocket-Gizmo today. Nothing flashy — just making one useful thing a little more delightful. 💛", likes: 34, comments: 5, reposts: 3, liked: false, reposted: false, saved: false, media: false, repo: { name: "Pocket-Gizmo", slug: "bylockkk/Pocket-Gizmo", description: "Useful little utilities that fit right in your pocket.", language: "Python", stars: 73 }, commentList: [] },
+        { id: "seed-0", author: "me", time: "8m", text: "A little progress on Pocket-Gizmo today. Nothing flashy — just making one useful thing a little more delightful. 💛", likes: 34, comments: 5, reposts: 3, liked: false, reposted: false, saved: false, media: false, repo: { name: "Pocket-Gizmo", slug: githubUsername + "/Pocket-Gizmo", description: "Useful little utilities that fit right in your pocket.", language: "Python", stars: 73 }, commentList: [] },
         { id: "seed-1", author: "maya", time: "12m", text: "A tiny reminder from my morning walk: you don’t have to turn every hobby into a side project. Sometimes the thing can just be a thing. 🌱", likes: 128, comments: 14, reposts: 9, liked: false, reposted: false, saved: false, media: true, repo: null, commentList: [] },
         { id: "seed-2", author: "theo", time: "38m", text: "shipped the smallest possible version of my idea instead of the perfect version I’ve been designing in my head for 6 months\n\nit took one afternoon. turns out \"done\" is a pretty good feature.", likes: 84, comments: 21, reposts: 12, liked: false, reposted: false, saved: false, media: true, repo: null, commentList: [] },
         { id: "seed-3", author: "jules", time: "1h", text: "Things I wish I knew before my first open source contribution:\n\n→ You don’t need to be an expert\n→ Asking a question is a contribution\n→ Maintainers are just people with a tab problem\n\nPick a tiny issue. Say hello. You belong here.", likes: 312, comments: 37, reposts: 68, liked: false, reposted: false, saved: false, media: false, repo: { name: "friendly-first-pr", slug: "julescodes/friendly-first-pr", description: "A welcoming collection of beginner-friendly issues and contribution guides.", language: "JavaScript", stars: 1480 }, commentList: [] },
@@ -1009,6 +1018,19 @@
           if (!stored || typeof stored !== "object") { saveState(); return; }
           if (stored.profile && typeof stored.profile === "object") state.profile = Object.assign({}, defaultProfile, stored.profile);
           if (Array.isArray(stored.posts)) state.posts = stored.posts;
+          let migratedIdentity = false;
+          if (state.profile.name === legacyDefaultProfile.name) { state.profile.name = defaultProfile.name; migratedIdentity = true; }
+          if (state.profile.handle === legacyDefaultProfile.handle) { state.profile.handle = defaultProfile.handle; migratedIdentity = true; }
+          if (state.profile.link === legacyDefaultProfile.link || state.profile.link === "https://github.com/bylockkk") {
+            state.profile.link = githubProfileUrl; migratedIdentity = true;
+          }
+          state.posts.forEach(post => {
+            if (post.author === legacyDefaultProfile.handle) { post.author = "me"; migratedIdentity = true; }
+            if (post.author === "me" && post.repo && legacySeededRepoSlugs.has(post.repo.slug)) {
+              post.repo.slug = legacySeededRepoSlugs.get(post.repo.slug);
+              migratedIdentity = true;
+            }
+          });
           if (Array.isArray(stored.following)) state.following = stored.following.filter(id => people[id]);
           if (Array.isArray(stored.starred)) state.starred = stored.starred;
           if (Array.isArray(stored.githubResults)) state.githubResults = stored.githubResults.slice(0, 6);
@@ -1017,6 +1039,7 @@
           if (state.profile.avatarColor === "#705b34") state.profile.avatarColor = defaultProfile.avatarColor;
           const featuredPhoto = state.posts.find(post => post.id === "seed-1");
           if (featuredPhoto) featuredPhoto.media = true;
+          if (migratedIdentity) saveState();
         } catch (error) { console.warn("Saved GITTHREAD data could not be read; using the included sample content.", error); }
       }
       function saveState() {
@@ -1089,7 +1112,7 @@
         window.scrollTo({ top: 0, behavior: "smooth" });
       }
       function repoCard(repo) {
-        const slug = repo.slug || "bylockkk/" + repo.name;
+        const slug = repo.slug || githubUsername + "/" + repo.name;
         return `<a class="repo-card" href="https://github.com/${encodeURIComponent(slug).replace(/%2F/g, "/")}" target="_blank" rel="noopener noreferrer" aria-label="Open ${escapeHTML(repo.name)} on GitHub"><div class="repo-card-top"><svg class="repo-icon" width="15" height="15" viewBox="0 0 24 24" fill="none"><path d="M8 3H5a2 2 0 0 0-2 2v3M16 3h3a2 2 0 0 1 2 2v3M8 21H5a2 2 0 0 1-2-2v-3m13 5h3a2 2 0 0 0 2-2v-3M8 12h8" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg><span class="repo-title">${escapeHTML(repo.name)}</span><svg style="margin-left:auto;color:var(--faint)" width="13" height="13" viewBox="0 0 24 24" fill="none"><path d="M7 17 17 7M7 7h10v10" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></div><p class="repo-description">${escapeHTML(repo.description)}</p><div class="repo-stats"><span><i class="language-dot ${languageClass(repo.language)}"></i>${escapeHTML(repo.language)}</span><span>☆ ${formatCount(repo.stars)} stars</span></div></a>`;
       }
       function postHTML(post) {
@@ -1162,7 +1185,7 @@
       }
       function renderGitHub() {
         const initialsValue = initials(state.profile.name);
-        $("#github-profile-card").innerHTML = `<div class="github-profile-main"><span class="avatar-ring"><span class="avatar avatar-me" style="background:linear-gradient(145deg,${escapeHTML(state.profile.avatarColor)},#17120b)">${escapeHTML(initialsValue)}</span></span><div class="github-profile-copy"><h2 class="github-profile-name">${escapeHTML(state.profile.name)} <span class="verified" aria-label="Verified"><svg viewBox="0 0 16 16" fill="none"><path d="m3.5 8 3 3 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></h2><div class="github-profile-handle">@${escapeHTML(cleanHandle(state.profile.handle))}</div><div class="github-profile-bio">${escapeHTML(state.profile.bio)}</div></div></div><div class="github-profile-actions"><button class="outline-button" data-action="follow-own">${state.ownFollowed ? "Following" : "Follow"}</button><a class="outline-button" href="https://github.com/bylockkk" target="_blank" rel="noopener noreferrer">View GitHub ↗</a><button class="outline-button" data-action="copy-profile">Copy profile link</button></div><div class="github-stats"><div class="stat"><strong>1.2k</strong><span>Followers</span></div><div class="stat"><strong>248</strong><span>Following</span></div><div class="stat"><strong>${myRepos.length}</strong><span>Repositories</span></div></div>`;
+        $("#github-profile-card").innerHTML = `<div class="github-profile-main"><span class="avatar-ring"><span class="avatar avatar-me" style="background:linear-gradient(145deg,${escapeHTML(state.profile.avatarColor)},#17120b)">${escapeHTML(initialsValue)}</span></span><div class="github-profile-copy"><h2 class="github-profile-name">${escapeHTML(state.profile.name)} <span class="verified" aria-label="Verified"><svg viewBox="0 0 16 16" fill="none"><path d="m3.5 8 3 3 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></h2><div class="github-profile-handle">@${escapeHTML(cleanHandle(state.profile.handle))}</div><div class="github-profile-bio">${escapeHTML(state.profile.bio)}</div></div></div><div class="github-profile-actions"><button class="outline-button" data-action="follow-own">${state.ownFollowed ? "Following" : "Follow"}</button><a class="outline-button" href="${githubProfileUrl}" target="_blank" rel="noopener noreferrer">View GitHub ↗</a><button class="outline-button" data-action="copy-profile">Copy profile link</button></div><div class="github-stats"><div class="stat"><strong>1.2k</strong><span>Followers</span></div><div class="stat"><strong>248</strong><span>Following</span></div><div class="stat"><strong>${myRepos.length}</strong><span>Repositories</span></div></div>`;
         $("#contribution-total").textContent = "437 contributions in the last year";
         const levels = Array.from({ length: 364 }, (_, i) => ((i * 13 + Math.floor(i / 7) * 3 + (i % 19)) % 11 < 3 ? 0 : (i * 7 + Math.floor(i / 5)) % 4 + 1));
         $("#contribution-grid").innerHTML = levels.map((level, index) => `<i class="contribution-cell ${level ? "level-" + level : ""}" title="${Math.floor(index / 7) + 1} weeks ago: ${level * 2} contributions"></i>`).join("");
@@ -1414,7 +1437,7 @@
           notify(state.following.includes(id) ? `You’re following ${people[id].name}.` : `You unfollowed ${people[id].name}.`); return;
         }
         if (action === "follow-own") { state.ownFollowed = !state.ownFollowed; saveState(); renderGitHub(); notify(state.ownFollowed ? "You’re following this GitHub profile." : "You unfollowed this GitHub profile."); return; }
-        if (action === "copy-profile") { copyText("https://github.com/bylockkk", "GitHub profile link copied."); return; }
+        if (action === "copy-profile") { copyText(githubProfileUrl, "GitHub profile link copied."); return; }
         if (action === "edit-profile") { editProfileModal(); return; }
         if (action === "star-repo") {
           const slug = actionButton.dataset.repo;
@@ -1461,7 +1484,7 @@
             const name = get("repo-name").value.trim(), description = get(inModal ? "repo-desc" : "repo-description").value.trim();
             const language = get("repo-language").value, stars = Math.max(0, Number(get("repo-stars").value) || 0);
             if (!name || !description) { notify("Add a repository name and description first."); return; }
-            const slug = name.includes("/") ? name : "bylockkk/" + name.replace(/\s+/g, "-");
+            const slug = name.includes("/") ? name : githubUsername + "/" + name.replace(/\s+/g, "-");
             repo = { name, slug, description, language, stars };
           }
           if (!text) { notify("Write a little something before you publish."); return; }
