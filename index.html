@@ -615,6 +615,203 @@
       *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
     }
   </style>
+  <style id="github-dark-theme">
+    :root {
+      color-scheme: dark;
+      --bg: #0d1117;
+      --surface: rgba(22,27,34,.76);
+      --surface-solid: #161b22;
+      --surface-soft: rgba(22,27,34,.56);
+      --line: rgba(240,246,252,.1);
+      --line-strong: rgba(240,246,252,.18);
+      --gold: #8b949e;
+      --gold-bright: #f0f6fc;
+      --gold-dim: #30363d;
+      --white: #e6edf3;
+      --muted: #9da7b3;
+      --faint: #7d8590;
+      --red: #f85149;
+      --green: #3fb950;
+      --accent: #58a6ff;
+    }
+    html, body { background: #0d1117; }
+    body {
+      color-scheme: dark; color: #e6edf3;
+      background: radial-gradient(ellipse at 12% 0%,rgba(48,64,83,.2),transparent 42%),
+        radial-gradient(ellipse at 92% 100%,rgba(38,54,70,.16),transparent 38%),#0d1117;
+      font-family: -apple-system,BlinkMacSystemFont,"SF Pro Display","Inter","Segoe UI",sans-serif;
+      letter-spacing: -.01em;
+    }
+    body .app {
+      width: min(1120px,calc(100% - 24px)); min-height: calc(100vh - 24px); margin: 12px auto;
+      padding: 14px 22px 112px; overflow: hidden; color: #e6edf3;
+      border: 1px solid rgba(240,246,252,.08); border-radius: 28px;
+      background: linear-gradient(155deg,rgba(17,22,29,.98),rgba(13,17,23,.98) 58%,rgba(16,21,28,.98));
+      box-shadow: 0 20px 70px rgba(0,0,0,.32);
+    }
+    body .glass {
+      color: #e6edf3; border-color: rgba(240,246,252,.1);
+      background: rgba(22,27,34,.68);
+      box-shadow: inset 0 1px 0 rgba(255,255,255,.035),0 8px 26px rgba(0,0,0,.2);
+      backdrop-filter: blur(18px) saturate(115%); -webkit-backdrop-filter: blur(18px) saturate(115%);
+    }
+    body button, body a {
+      transition: color .18s ease,border-color .18s ease,background-color .18s ease,box-shadow .18s ease,transform .18s ease;
+    }
+    body button:active { transform: scale(.975); }
+    body .page { animation: page-in .22s cubic-bezier(.2,.7,.25,1) both; }
+    body .topbar { margin-bottom: 18px; }
+    body .round-control, body .topbar-center {
+      color: #e6edf3; border-color: rgba(240,246,252,.12); background: rgba(22,27,34,.76);
+      box-shadow: inset 0 1px 0 rgba(255,255,255,.04),0 6px 20px rgba(0,0,0,.18);
+      backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px);
+    }
+    body .round-control:hover, body .topbar-center:hover { background: rgba(33,40,49,.92); }
+    body .brand-title { color: #f0f6fc; font-weight: 720; letter-spacing: -.035em; }
+    body .brand-subtitle { color: #8b949e; }
+    body .center-divider { background: rgba(240,246,252,.18); }
+    body .section-label, body .story-name, body .post-time, body .handle { color: #8b949e; }
+    body .story-ring {
+      border-color: rgba(240,246,252,.24); background: linear-gradient(145deg,#454d58,#20262e);
+      box-shadow: 0 2px 8px rgba(0,0,0,.22);
+    }
+    body .avatar-ring { border-color: rgba(240,246,252,.34); background: linear-gradient(145deg,#56616e,#2a3038); box-shadow: 0 2px 9px rgba(0,0,0,.24); }
+    body .avatar-ring .avatar, body .story-ring .avatar { border-color: #161b22; }
+    body .avatar { color: #f0f6fc; border-color: rgba(240,246,252,.18); background: #30363d; }
+    body .avatar-me { background: #21262d; }
+    body .avatar-maya { background: #76505b; }
+    body .avatar-theo { background: #405877; }
+    body .avatar-jules { background: #72563f; }
+    body .avatar-rin { background: #5b536f; }
+    body .avatar-ari { background: #3d665d; }
+    body .avatar-sam { background: #72515f; }
+    body .avatar-lena { background: #53654f; }
+    body .post-story-plus { color: #f0f6fc; border-color: #161b22; background: #30363d; box-shadow: none; }
+    body .composer-trigger { color: #8b949e; }
+    body .composer-trigger:hover { border-color: rgba(240,246,252,.2); background: rgba(33,40,49,.72); }
+    body .composer-plus { color: #c9d1d9; background: rgba(48,54,61,.85); box-shadow: none; }
+    body .feed-tabs { border-bottom-color: rgba(240,246,252,.1); }
+    body .feed-tab { color: #8b949e; }
+    body .feed-tab.active { color: #f0f6fc; border-bottom-color: #58a6ff; }
+    body .post-list { display: grid; gap: 11px; }
+    body .post {
+      margin: 0; padding: 15px; border: 1px solid rgba(240,246,252,.09) !important;
+      border-radius: 18px; background: rgba(22,27,34,.58) !important;
+      box-shadow: inset 0 1px 0 rgba(255,255,255,.025),0 7px 22px rgba(0,0,0,.16) !important;
+      backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+      animation: page-in .2s cubic-bezier(.2,.7,.25,1) both;
+      transition: border-color .18s ease,background-color .18s ease,transform .18s ease;
+    }
+    body .post:hover { border-color: rgba(240,246,252,.16) !important; transform: translateY(-1px); }
+    body .post-rail::after { background: linear-gradient(180deg,rgba(139,148,158,.42),rgba(139,148,158,.12)); }
+    body .author-name { color: #f0f6fc; }
+    body .author-name:hover, body .repo-title, body .repo-row-title, body .profile-link,
+    body .github-profile-handle, body .profile-handle, body .trend-name, body .subtle-link { color: #79b8ff; }
+    body .handle { display: inline; }
+    body .verified { color: #fff; background: #1f6feb; box-shadow: 0 0 0 2px rgba(31,111,235,.16); }
+    body .post-head > .icon-button { color: #8b949e; }
+    body .icon-button:hover { color: #f0f6fc; background: rgba(139,148,158,.1); border-color: rgba(240,246,252,.12); }
+    body .post-text, body .comment b { color: #e6edf3; }
+    body .post-media {
+      border-color: rgba(240,246,252,.12);
+      background: radial-gradient(ellipse at 72% 20%,rgba(139,148,158,.18),transparent 34%),
+        linear-gradient(135deg,#17212d,#303b49 52%,#202831);
+      box-shadow: inset 0 1px 0 rgba(255,255,255,.04),0 8px 22px rgba(0,0,0,.24);
+    }
+    body .post-media::before { border-color: rgba(240,246,252,.9); background: linear-gradient(#687589 0 42%,#786b68 43% 65%,#454f5a 66%); box-shadow: 0 5px 18px rgba(0,0,0,.26); }
+    body .post-media::after { background: #d3d5d2; box-shadow: 0 0 18px rgba(211,213,210,.16); }
+    body .media-title { color: #f0f6fc; border-color: rgba(240,246,252,.18); background: rgba(13,17,23,.72); }
+    body .repo-card { border-color: rgba(240,246,252,.1); background: rgba(13,17,23,.52); box-shadow: inset 0 1px 0 rgba(255,255,255,.025); }
+    body .repo-description, body .repo-stats { color: #9da7b3; }
+    body .language-javascript { background: #8b949e; }
+    body .language-python { background: #6f9fcf; }
+    body .language-lua { background: #8e87b2; }
+    body .language-html { background: #b97d66; }
+    body .post-action { color: #8b949e; }
+    body .post-action:hover { color: #c9d1d9; background: rgba(139,148,158,.12); }
+    body .post-action.liked { color: #f47067; }
+    body .post-action.reposted { color: #56d364; }
+    body .post-action.saved { color: #79b8ff; }
+    body .post-summary, body .creator-handle, body .side-subtitle, body .trend-meta, body .trend-count, body .side-footer { color: #8b949e; }
+    body .comment-list { border-top-color: rgba(240,246,252,.1); }
+    body .comment-form input, body .search-box input, body .field, body .field-select, body .field-textarea,
+    body .github-search input {
+      color: #e6edf3; border-color: rgba(240,246,252,.12); background: rgba(13,17,23,.72);
+    }
+    body .comment-form input::placeholder, body .search-box input::placeholder, body .field::placeholder,
+    body .field-textarea::placeholder, body .github-search input::placeholder { color: #6e7681; }
+    body .comment-form button { color: #c9d1d9; border-color: rgba(240,246,252,.14); background: rgba(48,54,61,.46); }
+    body .side-card, body .search-box, body .search-result, body .github-profile-card, body .contribution,
+    body .repo-row, body .profile-card-main {
+      color: #e6edf3; border-color: rgba(240,246,252,.1);
+      background: rgba(22,27,34,.64); box-shadow: inset 0 1px 0 rgba(255,255,255,.03),0 8px 24px rgba(0,0,0,.2);
+    }
+    body .side-title, body .side-card-title, body .creator-name, body .page-title,
+    body .github-profile-name, body .stat strong, body .section-heading h2, body .profile-name { color: #f0f6fc; }
+    body .trend-item, body .creator-row { border-top-color: rgba(240,246,252,.09); }
+    body .follow-button, body .open-link, body .outline-button, body .star-button {
+      color: #c9d1d9; border-color: rgba(240,246,252,.16); background: rgba(33,40,49,.72);
+    }
+    body .follow-button:hover, body .open-link:hover, body .outline-button:hover,
+    body .star-button:hover, body .star-button.starred {
+      color: #f0f6fc; border-color: rgba(121,184,255,.42); background: rgba(56,66,79,.78);
+    }
+    body .follow-button.following { color: #8b949e; border-color: rgba(240,246,252,.1); background: rgba(22,27,34,.58); }
+    body .search-count, body .search-result-text, body .repo-row-desc, body .repo-row-stats,
+    body .profile-bio, body .github-profile-bio, body .page-description, body .field-label,
+    body .form-note, body .creator-profile-bio { color: #9da7b3; }
+    body .eyebrow { color: #8b949e; }
+    body .contribution-top, body .contribution-legend, body .stat span, body .profile-stats, body .profile-stats b { color: #8b949e; }
+    body .contribution-cell { border-color: rgba(240,246,252,.05); background: #21262d; }
+    body .contribution-cell.level-1 { background: #183b2b; }
+    body .contribution-cell.level-2 { background: #1f6b3f; }
+    body .contribution-cell.level-3 { background: #2d8a4e; }
+    body .contribution-cell.level-4 { background: #3fb950; box-shadow: none; }
+    body .profile-cover { background: radial-gradient(ellipse at 70% 8%,rgba(73,91,112,.45),transparent 35%),linear-gradient(125deg,#202a36,#161b22 58%,#25313d); }
+    body .profile-cover::before { border-color: rgba(240,246,252,.13); box-shadow: 0 0 0 22px rgba(240,246,252,.025),0 0 0 50px rgba(240,246,252,.018); }
+    body .profile-tabs { border-bottom-color: rgba(240,246,252,.1); }
+    body .profile-tab { color: #8b949e; }
+    body .profile-tab.active { color: #f0f6fc; border-bottom-color: #58a6ff; }
+    body .modal-layer { background: rgba(1,4,9,.72); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); }
+    body .modal { color: #e6edf3; border-color: rgba(240,246,252,.13); background: rgba(22,27,34,.94); box-shadow: 0 20px 56px rgba(0,0,0,.42),inset 0 1px 0 rgba(255,255,255,.035); }
+    body .modal-title, body .creator-profile-name { color: #f0f6fc; }
+    body .menu-link { color: #e6edf3; border-color: rgba(240,246,252,.1); background: rgba(33,40,49,.66); }
+    body .menu-link:hover { background: rgba(48,54,61,.8); }
+    body .menu-link span { color: #8b949e; }
+    body .type-choice { color: #9da7b3; border-color: rgba(240,246,252,.12); background: rgba(13,17,23,.52); }
+    body .type-choice.active { color: #f0f6fc; border-color: rgba(88,166,255,.38); background: rgba(31,111,235,.16); }
+    body .modal-submit, body .github-search-button {
+      color: #fff; border: 1px solid rgba(240,246,252,.08); background: #1f6feb; box-shadow: 0 4px 12px rgba(0,0,0,.2);
+    }
+    body .modal-submit:hover, body .github-search-button:hover { background: #388bfd; }
+    body .toast { color: #e6edf3; border-color: rgba(240,246,252,.12); background: rgba(22,27,34,.94); box-shadow: 0 8px 28px rgba(0,0,0,.36); backdrop-filter: blur(16px); }
+    body .empty-state { color: #9da7b3; }
+    body .empty-state strong { color: #f0f6fc; }
+    body .github-search > svg { color: #8b949e; }
+    body .api-status { color: #8b949e; }
+    body .api-status.loading::before { border-color: rgba(139,148,158,.2); border-top-color: #79b8ff; }
+    body .bottom-nav {
+      border-color: rgba(240,246,252,.13); color: #8b949e; background: rgba(22,27,34,.82);
+      box-shadow: 0 10px 28px rgba(0,0,0,.36),inset 0 1px 0 rgba(255,255,255,.04);
+      backdrop-filter: blur(20px) saturate(112%); -webkit-backdrop-filter: blur(20px) saturate(112%);
+    }
+    body .nav-item { color: #8b949e; }
+    body .nav-item.active { color: #f0f6fc; background: rgba(139,148,158,.14); }
+    body .nav-item.create-nav, body .create-glyph { color: #c9d1d9; }
+    body .create-glyph {
+      border: 1px solid rgba(240,246,252,.1); border-radius: 9px;
+      background: rgba(48,54,61,.82); background-image: none;
+      box-shadow: inset 0 1px 0 rgba(255,255,255,.045);
+    }
+    body .nav-item.create-nav .create-glyph { background: rgba(48,54,61,.82); background-image: none; }
+    body .nav-item.create-nav:hover .create-glyph { transform: scale(1.04); }
+    body .activity-badge { border-color: #161b22; background: #da3633; }
+    body .side-footer a { color: #8b949e; }
+    @media (max-width: 560px) {
+      body .app { width: min(100%,520px); min-height: 100vh; margin: 0 auto; padding: 9px 13px 104px; border-radius: 22px; }
+      body .post { padding: 12px; }
+    }
+  </style>
 </head>
 <body>
   <div class="app">
@@ -831,7 +1028,7 @@
         const comments = Array.isArray(post.commentList) ? post.commentList : [];
         const commentRows = openComments.has(post.id) ? `<div class="comment-list">${comments.map(comment => `<div class="comment">${avatar(personFor(comment.author))}<span><b>${escapeHTML(personFor(comment.author).name)}</b>${escapeHTML(comment.text)}</span></div>`).join("")}${comments.length ? "" : '<span class="form-note">Be the first to add a thoughtful note.</span>'}</div><form class="comment-form" data-comment-form="${escapeHTML(post.id)}"><input name="comment" maxlength="240" required placeholder="Leave a kind comment..." aria-label="Write a comment"><button type="submit">Send</button></form>` : "";
         const storyBadge = post.author === "maya" ? '<span class="post-story-plus" aria-hidden="true">+</span>' : "";
-        const media = post.media ? '<div class="post-media" role="img" aria-label="Colorful Big Sur sunset artwork"><div class="media-center" aria-hidden="true"><svg viewBox="0 0 56 56" fill="none"><path d="M8 36h40M14 36a14 14 0 0 1 28 0" stroke="#fff4d8" stroke-width="2.5" stroke-linecap="round"/><path d="M28 10v5M12 18l4 4m28-4-4 4M6 29h5m34 0h5" stroke="#fff4d8" stroke-width="2" stroke-linecap="round"/></svg></div><div class="media-caption"><span class="media-title">Big Sur, California</span></div></div>' : "";
+        const media = post.media ? '<div class="post-media" role="img" aria-label="Muted Big Sur sunset artwork"><div class="media-center" aria-hidden="true"><svg viewBox="0 0 56 56" fill="none"><path d="M8 36h40M14 36a14 14 0 0 1 28 0" stroke="#f0f6fc" stroke-width="2.5" stroke-linecap="round"/><path d="M28 10v5M12 18l4 4m28-4-4 4M6 29h5m34 0h5" stroke="#f0f6fc" stroke-width="2" stroke-linecap="round"/></svg></div><div class="media-caption"><span class="media-title">Big Sur, California</span></div></div>' : "";
         return `<article class="post" data-post="${escapeHTML(post.id)}">
           <div class="post-rail"><button class="post-avatar-button" data-action="profile-person" data-person="${escapeHTML(post.author)}" aria-label="Open ${escapeHTML(person.name)} profile">${avatar(person)}${storyBadge}</button></div>
           <div class="post-content">
@@ -974,8 +1171,9 @@
         modal("Creator profile", `<div class="creator-profile">${avatar(person)}<div class="creator-profile-copy"><h3 class="creator-profile-name">${escapeHTML(person.name)}</h3><div class="creator-profile-handle">${escapeHTML(person.handle)}</div></div></div><p class="creator-profile-bio">${escapeHTML(person.bio)}</p><p class="form-note">A thoughtful voice in your maker community.</p><button class="follow-button ${isFollowing ? "following" : ""}" style="width:100%;min-height:36px" data-action="follow" data-person="${escapeHTML(id)}">${isFollowing ? "Following" : "Follow"}</button>`);
       }
       function editProfileModal() {
-        const colors = ["#111116", "#e643a8", "#5a88df", "#8d66c1", "#e0794a"];
-        const colorNames = ["Ink", "Rose", "Sky", "Iris", "Coral"];
+        const colors = ["#0d1117", "#22272e", "#454c56", "#6e7681", "#58a6ff"];
+        const colorNames = ["Ink", "Graphite", "Slate", "Steel", "Blue"];
+        if (!colors.includes(state.profile.avatarColor)) { colors.unshift(state.profile.avatarColor); colorNames.unshift("Current"); }
         modal("Edit your profile", `<form id="edit-profile-form"><label class="field-label" for="edit-name">Display name</label><input class="field" id="edit-name" name="name" maxlength="32" value="${escapeHTML(state.profile.name)}" required><label class="field-label" for="edit-bio">Bio</label><textarea class="field-textarea" id="edit-bio" name="bio" maxlength="180" required>${escapeHTML(state.profile.bio)}</textarea><label class="field-label" for="edit-link">Profile link</label><input class="field" id="edit-link" name="link" maxlength="80" value="${escapeHTML(state.profile.link)}"><label class="field-label" for="edit-color">Avatar color</label><select class="field-select" id="edit-color" name="color">${colors.map((color, index) => `<option value="${color}" ${state.profile.avatarColor === color ? "selected" : ""}>${colorNames[index]}</option>`).join("")}</select><button class="modal-submit" type="submit">Save changes</button></form>`);
       }
       function createModal() {
